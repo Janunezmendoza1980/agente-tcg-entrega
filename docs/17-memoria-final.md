@@ -2,7 +2,7 @@
 
 ## Asistente conversacional para juegos de cartas
 
-**Autor:** Janunezmendoza1980. **Fecha:** 14 de diciembre de 2026. **Base:** práctica 12 del curso AI Engineer. **Demo:** https://d3q15r9f33zw25.cloudfront.net/ . El acceso está protegido y se facilita por separado.
+**Autor:** Janunezmendoza1980. **Fecha:** 14 de diciembre de 2026. **Base:** práctica 12 del curso AI Engineer. **Repositorio:** https://github.com/Janunezmendoza1980/agente-tcg-entrega . **Demo:** https://d3q15r9f33zw25.cloudfront.net/ . El acceso está protegido y se facilita por separado.
 
 ## 1. Objetivo y alcance
 

@@ -4,7 +4,7 @@ Proyecto final basado en la práctica 12. Combina un grafo LangGraph, memoria Po
 
 **Estado:** demostración desplegada en [AWS](https://d3q15r9f33zw25.cloudfront.net/) con acceso mediante Cognito. Se han probado inicio y cierre de sesión, una consulta MCP de banlist y una consulta de reglamento. El aislamiento de conversaciones por identidad se ha comprobado con dos cuentas Cognito reales y datos sintéticos. Por ahora solo está autorizada la identidad original. El acceso se entrega por separado y no debe publicarse junto al código.
 
-La [memoria final](docs/17-memoria-final.md) recoge arquitectura, evaluación, costes y limitaciones.
+La memoria final está disponible en [Markdown](docs/17-memoria-final.md) y [PDF](docs/Memoria_proyecto_final.pdf), con arquitectura, evaluación, costes y limitaciones.
 
 ## Arquitectura
 
