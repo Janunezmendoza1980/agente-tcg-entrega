@@ -71,7 +71,7 @@ Navegador → CloudFront → EC2 / Streamlit → LangGraph
 | Vertex AI y Langfuse | Inferencia y embeddings; trazas y experimentos, respectivamente. |
 | AWS | CloudFront, EC2, Cognito, Secrets Manager, ECR y Systems Manager. |
 
-La interfaz presenta una cabecera compacta con una ilustración original y una barra lateral para conversaciones, ajustes y cierre de sesión. El diseño no utiliza cartas ni personajes oficiales y su ambientación no amplía por sí sola la cobertura funcional.
+La interfaz presenta una cabecera compacta con una ilustración original y el nombre de la aplicación centrado, y una barra lateral con conversaciones identificadas mediante iconos discretos, ajustes y cierre de sesión. En el chat, etiquetas de texto distinguen las preguntas y respuestas; las conclusiones en negrita se resaltan en violeta y las explicaciones se mantienen claras en blanco. La presentación de conclusiones depende también del formato generado por el modelo; se comprobó una consulta real con respuesta validada. El diseño no utiliza cartas ni personajes oficiales y su ambientación no amplía por sí sola la cobertura funcional.
 
 ## 4. Recorrido de una consulta
 

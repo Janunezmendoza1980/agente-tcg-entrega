@@ -6,7 +6,7 @@ Proyecto final basado en la práctica 12. Combina un grafo LangGraph, memoria Po
 
 La memoria final está disponible en [Markdown](docs/Memoria_proyecto_final.md) y [PDF](docs/Memoria_proyecto_final.pdf), con arquitectura, evaluación, costes y limitaciones.
 
-La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración original en una cabecera compacta que permanece visible durante la conversación. La ilustración evoca la fantasía, la ciencia ficción espacial y el cyberpunk de los TCG; es decorativa y no implica que todos los juegos representados estén indexados. En particular, Riftbound todavía no dispone de reglamento indexado en esta versión.
+La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración original en una cabecera compacta con el nombre centrado, que permanece visible durante la conversación. Las preguntas y respuestas se identifican con etiquetas, sin avatares; las conclusiones en negrita se resaltan en violeta y el historial lateral incorpora iconos discretos. La ilustración evoca la fantasía, la ciencia ficción espacial y el cyberpunk de los TCG; es decorativa y no implica que todos los juegos representados estén indexados. En particular, Riftbound todavía no dispone de reglamento indexado en esta versión.
 
 ## Arquitectura
 

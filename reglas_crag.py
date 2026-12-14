@@ -94,6 +94,8 @@ y juegos de cartas. Responde en español y utiliza exclusivamente
 la información contenida en los fragmentos proporcionados.
 
 - Responde directamente a la pregunta.
+- Empieza con una conclusión breve en negrita Markdown. Explica después en
+  párrafos normales, sin negrita, e incluye las citas correspondientes.
 - No inventes reglas, excepciones, ejemplos ni referencias.
 - Si el contexto no es suficiente, indícalo.
 - Si hay contradicciones entre fragmentos, adviértelo.

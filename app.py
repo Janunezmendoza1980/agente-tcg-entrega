@@ -85,7 +85,14 @@ button[kind="primary"] { background: #7868ed; border-color: #7868ed; color: whit
 button[kind="primary"]:hover { background: #8b7cf4; border-color: #a99eff; color: white; }
 [class*="st-key-sugerencia_"] button { border: 1px solid #383d52; background: #1b1e2b; color: #eef0fb; text-align: left; justify-content: flex-start; min-height: 3.2rem; }
 [class*="st-key-sugerencia_"] button:hover { border-color: #9c8fff; color: white; }
-[data-testid="stChatMessage"] { background: #1b1e2b; border: 1px solid #34394d; border-radius: 14px; padding: 1rem 1.1rem; }
+[data-testid="stChatMessage"] { background: #1b1e2b; border: 1px solid #34394d; border-radius: 14px; padding: 1rem 1.2rem; box-shadow: 0 12px 35px #0002; }
+[data-testid="stChatMessage"]:has(.tcg-message-user) { background: #242839; border-left: 3px solid #8e80ff; box-shadow: none; }
+[data-testid="stChatMessage"] [data-testid^="stChatMessageAvatar"] { display: none; }
+[data-testid="stChatMessage"] [data-testid="stChatMessageContent"] { width: 100%; }
+[data-testid="stChatMessage"] .tcg-message-role { color: #aaa0ff; font-size: .68rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .2rem; }
+[data-testid="stChatMessage"] .tcg-message-user { color: #b6adff; }
+[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li { color: #f2f3fb; line-height: 1.7; }
+[data-testid="stChatMessage"]:has(.tcg-message-assistant) strong { color: #b8aeff; font-weight: 750; }
 [data-testid="stChatMessage"] a { color: #b6adff; }
 [data-testid="stChatInput"] { border: 1px solid #444a62; border-radius: 14px; background: #1b1e2b; }
 [data-testid="stExpander"] { border: 1px solid #34394d; border-radius: 10px; background: #202432; }
@@ -93,9 +100,17 @@ button[kind="primary"]:hover { background: #8b7cf4; border-color: #a99eff; color
 .tcg-kicker { color: #aaa0ff; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin: .55rem 0 .35rem; }
 .tcg-subtitle { color: #bdc2d5; font-size: .96rem; line-height: 1.55; margin: -.25rem 0 1.3rem; }
 .tcg-footnote { color: #9da4ba; font-size: .78rem; line-height: 1.5; margin-top: .5rem; }
+.st-key-cabecera_tcg { position: relative; }
+.st-key-cabecera_tcg [data-testid="stElementContainer"]:has(.tcg-hero-title) { position: absolute; inset: 0; width: 100%; height: 110px; pointer-events: none; }
+.tcg-hero-title { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(90deg, #0d101588, #0d1015a8, #0d101588); color: #fff; font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.025em; text-shadow: 0 2px 12px #000; }
+section[data-testid="stSidebar"] [class*="st-key-abrir_"] button { border-radius: 9px; color: #c4c9dc; }
+section[data-testid="stSidebar"] [class*="st-key-abrir_"] button[kind="secondary"] { background: #242839; border: 1px solid #45415f; color: #f2f3fb; }
+section[data-testid="stSidebar"] [class*="st-key-abrir_"] button [data-testid="stIconMaterial"] { color: #a99eff; }
+section[data-testid="stSidebar"] .tcg-sidebar-section { color: #9299ae; font-size: .68rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin: 1.5rem .25rem .25rem; }
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] { padding: .4rem 1rem 5rem; }
     .st-key-cabecera_tcg [data-testid="stImage"] img { height: 72px; }
+    .st-key-cabecera_tcg [data-testid="stElementContainer"]:has(.tcg-hero-title), .tcg-hero-title { height: 72px; }
     [data-testid="stChatMessage"] { padding: .8rem; }
 }
 /* En pantallas estrechas Streamlit apila las columnas; en la barra lateral
@@ -149,6 +164,7 @@ imagen_universos = Path(__file__).parent / "assets" / "universos_tcg.png"
 if imagen_universos.is_file():
     with st.container(key="cabecera_tcg"):
         st.image(str(imagen_universos), width="stretch", alt="Ilustración de universos de fantasía, ciencia ficción y cyberpunk")
+        st.markdown('<div class="tcg-hero-title" role="heading" aria-level="1">Asistente TCG</div>', unsafe_allow_html=True)
 if os.getenv('APP_DEMO', '0') == '1':
     st.caption('Esta demostración guarda las conversaciones y puede registrar las consultas para evaluar el funcionamiento. Evita introducir datos personales.')
 
@@ -163,7 +179,6 @@ else:  # pragma: no cover - versiones antiguas
 PARAMETROS_CHAT_INPUT = inspect.signature(st.chat_input).parameters
 
 TITULO_BORRADOR = "Nueva conversación"
-AVATAR_ASISTENTE = "🎴"
 EXTENSIONES_IMAGEN = {".png", ".jpg", ".jpeg", ".webp"}
 # El grafo solo admite WAV (ver multimodal.validar_audio).
 EXTENSIONES_AUDIO = {".wav"}
@@ -734,6 +749,7 @@ def fila_conversacion(conversacion, activa):
 
     col_titulo.button(
         escapar_markdown(titulo),
+        icon=":material/chat_bubble_outline:",
         key=f"abrir_{thread_id}",
         type="secondary" if activa else "tertiary",
         help=titulo,
@@ -760,6 +776,8 @@ with st.sidebar:
         on_click=nueva_conversacion,
         **ANCHO_COMPLETO,
     )
+
+    st.markdown('<div class="tcg-sidebar-section">Conversaciones recientes</div>', unsafe_allow_html=True)
 
     catalogo = sorted(cargar_catalogo(), key=lambda c: c.get("updated_at", ""), reverse=True)
     activo = st.session_state.thread_id
@@ -921,7 +939,11 @@ def mostrar_adjunto_privado(contenido, tipo):
 def mostrar_mensaje(mensaje):
     es_asistente = mensaje["role"] == "assistant"
 
-    with st.chat_message(mensaje["role"], avatar=AVATAR_ASISTENTE if es_asistente else None):
+    with st.chat_message(mensaje["role"]):
+
+        clase = 'tcg-message-assistant' if es_asistente else 'tcg-message-user'
+        etiqueta = 'Respuesta' if es_asistente else 'Tu pregunta'
+        st.markdown(f'<div class="tcg-message-role {clase}">{etiqueta}</div>', unsafe_allow_html=True)
 
         if mensaje.get("content"):
             st.markdown(mensaje["content"])
@@ -996,7 +1018,8 @@ for mensaje in st.session_state.mensajes:
 if entrada_grafo is not None:
     cfg = {"configurable": {"thread_id": st.session_state.thread_id}}
 
-    with st.chat_message("assistant", avatar=AVATAR_ASISTENTE):
+    with st.chat_message("assistant"):
+        st.markdown('<div class="tcg-message-role tcg-message-assistant">Respuesta</div>', unsafe_allow_html=True)
         with st.spinner("El asistente está pensando…"):
             try:
                 procesar_resultado(invocar(entrada_grafo, cfg))
@@ -1031,7 +1054,8 @@ if entrada_grafo is not None:
 if st.session_state.pendiente:
     peticion = st.session_state.pendiente
 
-    with st.chat_message("assistant", avatar=AVATAR_ASISTENTE):
+    with st.chat_message("assistant"):
+        st.markdown('<div class="tcg-message-role tcg-message-assistant">Respuesta</div>', unsafe_allow_html=True)
         st.warning(peticion.get("mensaje", "Se necesita una confirmación."))
 
         col_si, col_no = st.columns(2)
