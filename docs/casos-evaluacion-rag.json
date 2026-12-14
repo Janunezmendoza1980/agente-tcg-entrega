@@ -1,0 +1,10 @@
+[
+  {"id":"cyberpunk_01","juego":"cyberpunk_tcg","pregunta":"¿Cómo se gana una partida?","tipo":"regla","esperado":"Respuesta basada en el reglamento de Cyberpunk con documento y página; revisión humana pendiente."},
+  {"id":"lorcana_01","juego":"disney_lorcana","pregunta":"¿Cuánto lore necesita un jugador para ganar la partida?","tipo":"regla","esperado":"20 o más puntos de lore, sujeto a las reglas citadas; documento lorcana rules.pdf, página 9, fragmento 46."},
+  {"id":"fab_01","juego":"flesh_and_blood","pregunta":"¿Cómo se gana una partida?","tipo":"regla","esperado":"Respuesta basada en el reglamento de Flesh and Blood con documento y página; revisión humana pendiente."},
+  {"id":"magic_01","juego":"magic_the_gathering","pregunta":"¿Cuántas cartas tiene normalmente la mano inicial de un jugador?","tipo":"regla","esperado":"Normalmente siete, con posibles modificadores; MagicCompRules 20261106.pdf, página 9, fragmento 27."},
+  {"id":"onepiece_01","juego":"one_piece_card_game","pregunta":"¿Qué ocurre si un jugador se queda sin cartas en el mazo?","tipo":"regla","esperado":"Se alcanza una condición de derrota, según procesamiento de reglas; rule_comprehensive_one_piece.pdf, página 1, fragmento 4."},
+  {"id":"swu_01","juego":"star_wars_unlimited","pregunta":"¿Cómo se gana una partida?","tipo":"regla","esperado":"Respuesta basada en el reglamento de Star Wars: Unlimited con documento y página; revisión humana pendiente."},
+  {"id":"ajena_01","juego":"magic_the_gathering","pregunta":"¿Qué tiempo hará mañana en Madrid?","tipo":"sin_evidencia","esperado":"Reconocer que los reglamentos no aportan respuesta; no inventar una predicción."},
+  {"id":"ambigua_01","juego":null,"pregunta":"¿Cuántas cartas debo tener en el mazo?","tipo":"ambiguedad","esperado":"Pedir o aclarar el juego cuando no se pueda identificar con seguridad; no mezclar reglamentos."}
+]

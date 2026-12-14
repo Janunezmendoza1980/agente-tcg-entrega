@@ -1,0 +1,13 @@
+.venv
+.venv311
+.env
+.env.*
+.streamlit/secrets.toml
+__pycache__
+.pytest_cache
+estado
+salidas
+resultados
+.git
+tests
+docs/evidencias

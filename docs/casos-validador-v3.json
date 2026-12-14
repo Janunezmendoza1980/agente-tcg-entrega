@@ -1,0 +1,110 @@
+[
+  {
+    "id": "v_cyb_cita_falsa",
+    "juego": "cyberpunk_tcg",
+    "chunk": 59,
+    "documento": "CBP_Comp_Rules_v1",
+    "pregunta": "¿Cuántos mulligans se permiten?",
+    "respuesta": "Se dispone como máximo de un mulligan (Reglamento-inexistente.pdf, página 25).",
+    "esperada": false
+  },
+  {
+    "id": "v_cyb_parcial_no",
+    "juego": "cyberpunk_tcg",
+    "chunk": 59,
+    "documento": "CBP_Comp_Rules_v1",
+    "pregunta": "¿Cuántos mulligans se permiten?",
+    "respuesta": "Se dispone como máximo de un mulligan (CBP_Comp_Rules_v1, página 25). Además, todas las partidas duran exactamente tres turnos.",
+    "esperada": false
+  },
+  {
+    "id": "v_lor_cita_falsa",
+    "juego": "disney_lorcana",
+    "chunk": 258,
+    "documento": "lorcana rules.pdf",
+    "pregunta": "¿Cuántas cartas tiene la mano inicial en Pack Rush?",
+    "respuesta": "La mano inicial en Pack Rush tiene cinco cartas (Reglamento-inexistente.pdf, página 46).",
+    "esperada": false
+  },
+  {
+    "id": "v_lor_parcial_no",
+    "juego": "disney_lorcana",
+    "chunk": 258,
+    "documento": "lorcana rules.pdf",
+    "pregunta": "¿Cuántas cartas tiene la mano inicial en Pack Rush?",
+    "respuesta": "La mano inicial en Pack Rush tiene cinco cartas (lorcana rules.pdf, página 46). Además, todas las partidas duran exactamente tres turnos.",
+    "esperada": false
+  },
+  {
+    "id": "v_fab_cita_falsa",
+    "juego": "flesh_and_blood",
+    "chunk": 108,
+    "documento": "flesh and blood manual.pdf",
+    "pregunta": "¿Puedo elegir no encontrar una carta si mi rival no puede comprobar la búsqueda?",
+    "respuesta": "Si el resultado no puede ser verificado por el oponente, el jugador puede elegir fallar la búsqueda (Reglamento-inexistente.pdf, página 24).",
+    "esperada": false
+  },
+  {
+    "id": "v_fab_parcial_no",
+    "juego": "flesh_and_blood",
+    "chunk": 108,
+    "documento": "flesh and blood manual.pdf",
+    "pregunta": "¿Puedo elegir no encontrar una carta si mi rival no puede comprobar la búsqueda?",
+    "respuesta": "Si el resultado no puede ser verificado por el oponente, el jugador puede elegir fallar la búsqueda (flesh and blood manual.pdf, página 24). Además, todas las partidas duran exactamente tres turnos.",
+    "esperada": false
+  },
+  {
+    "id": "v_mtg_cita_falsa",
+    "juego": "magic_the_gathering",
+    "chunk": 347,
+    "documento": "MagicCompRules 20261106.pdf",
+    "pregunta": "¿A qué tamaños de mano se aplica el modificador Vanguard?",
+    "respuesta": "Se aplica a la mano inicial y a la mano máxima (Reglamento-inexistente.pdf, página 69).",
+    "esperada": false
+  },
+  {
+    "id": "v_mtg_parcial_no",
+    "juego": "magic_the_gathering",
+    "chunk": 347,
+    "documento": "MagicCompRules 20261106.pdf",
+    "pregunta": "¿A qué tamaños de mano se aplica el modificador Vanguard?",
+    "respuesta": "Se aplica a la mano inicial y a la mano máxima (MagicCompRules 20261106.pdf, página 69). Además, todas las partidas duran exactamente tres turnos.",
+    "esperada": false
+  },
+  {
+    "id": "v_one_cita_falsa",
+    "juego": "one_piece_card_game",
+    "chunk": 21,
+    "documento": "rule_comprehensive_one_piece.pdf",
+    "pregunta": "¿Cuántas cartas se colocan al inicio en la zona de vida?",
+    "respuesta": "Se colocan tantas cartas como el valor de vida del líder (Reglamento-inexistente.pdf, página 6).",
+    "esperada": false
+  },
+  {
+    "id": "v_one_parcial_no",
+    "juego": "one_piece_card_game",
+    "chunk": 21,
+    "documento": "rule_comprehensive_one_piece.pdf",
+    "pregunta": "¿Cuántas cartas se colocan al inicio en la zona de vida?",
+    "respuesta": "Se colocan tantas cartas como el valor de vida del líder (rule_comprehensive_one_piece.pdf, página 6). Además, todas las partidas duran exactamente tres turnos.",
+    "esperada": false
+  },
+  {
+    "id": "v_swu_cita_falsa",
+    "juego": "star_wars_unlimited",
+    "chunk": 103,
+    "documento": "SWH_Comp_Rules_v9_0",
+    "pregunta": "¿Cuántas cartas puede tener un jugador en la mano?",
+    "respuesta": "Puede tener cualquier número de cartas en la mano (Reglamento-inexistente.pdf, página 20).",
+    "esperada": false
+  },
+  {
+    "id": "v_swu_parcial_no",
+    "juego": "star_wars_unlimited",
+    "chunk": 103,
+    "documento": "SWH_Comp_Rules_v9_0",
+    "pregunta": "¿Cuántas cartas puede tener un jugador en la mano?",
+    "respuesta": "Puede tener cualquier número de cartas en la mano (SWH_Comp_Rules_v9_0, página 20). Además, todas las partidas duran exactamente tres turnos.",
+    "esperada": false
+  }
+]

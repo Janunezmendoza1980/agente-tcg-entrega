@@ -1,0 +1,66 @@
+# Agente conversacional para juegos de cartas
+
+Proyecto final basado en la práctica 12. Combina un grafo LangGraph, memoria PostgreSQL, recuperación CRAG, una banlist expuesta por MCP, observabilidad en Langfuse y entrada y salida multimodal. La documentación y las evidencias del trabajo están en [`docs/00-hoja-de-ruta.md`](docs/00-hoja-de-ruta.md).
+
+**Estado:** demostración desplegada en [AWS](https://d3q15r9f33zw25.cloudfront.net/) con acceso mediante Cognito. Se han probado inicio y cierre de sesión, una consulta MCP de banlist y una consulta de reglamento. El aislamiento de conversaciones por identidad se ha comprobado con dos cuentas Cognito reales y datos sintéticos. Por ahora solo está autorizada la identidad original. El acceso se entrega por separado y no debe publicarse junto al código.
+
+La [memoria final](docs/17-memoria-final.md) recoge arquitectura, evaluación, costes y limitaciones.
+
+## Arquitectura
+
+```text
+Navegador ── HTTPS ── CloudFront ── origen VPC ── EC2 / Streamlit
+                                                   │
+                                      Cognito ── LangGraph
+                                                   │
+                         ┌─────────────────────────┼──────────────────────┐
+                         │                         │                      │
+                    CRAG / pgvector          MCP banlist          Modelos Vertex
+                         └────────────────── Neon ─┘             identidad federada
+                                                   └── Langfuse (opcional)
+```
+
+CloudFront termina HTTPS; el tramo hacia el origen utiliza HTTP dentro de la red privada de AWS. La instancia solo acepta el tráfico del grupo administrado de CloudFront y no tiene SSH abierto. Vertex utiliza una cuenta de servicio de Google mediante identidad federada, sin clave privada persistente. Las imágenes y los audios de las conversaciones se guardan en PostgreSQL. El acceso a Neon en la demo usa dos roles limitados y un esquema de memoria independiente.
+
+El router aplica reglas y, si no bastan, clasificación estructurada. El CRAG evalúa fragmentos y valida respuestas contra las fuentes. Se midió un umbral de distancia experimental, pero **no se activa** porque dejó pasar preguntas ficticias; falta una calibración independiente. La banlist es una selección parcial de Magic, Digimon, One Piece y Star Wars Unlimited; una carta no registrada no se considera automáticamente legal y no se modelan las prohibiciones por parejas.
+
+Para preparar la base desde cero y cargar PDF propios, consulta [reproducir el corpus](docs/21-reproducir-corpus.md). La ingesta se ha comprobado con un PDF ficticio y un embedding real en un esquema temporal.
+
+## Instalación local
+
+Requisitos: Python 3.11, PostgreSQL compatible con pgvector y credenciales configuradas para los servicios que se quieran utilizar. Los créditos de AWS, Google Cloud, Neon y Langfuse tienen condiciones independientes.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-verificados.txt
+Copy-Item .env.example .env
+# Edita .env con las credenciales y opciones propias; nunca lo subas al repositorio.
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+En Linux/macOS, sustituye `.\.venv\Scripts\python.exe` por `.venv/bin/python` y usa `cp .env.example .env`. Por defecto, Streamlit escucha únicamente en `127.0.0.1`; el modo local no autentica y **no debe exponerse a Internet**. Para configurar y comprobar OIDC, consulta [`docs/16-acceso-privacidad-borrado.md`](docs/16-acceso-privacidad-borrado.md). Los reglamentos de origen no están incluidos en una distribución pública de código: deben obtenerse de sus titulares y cargarse en la base siguiendo la documentación del proyecto.
+
+La aplicación emplea `DATABASE_URL` para reglamentos y banlist. `MEMORIA_DATABASE_URL` puede apuntar a otra base o esquema para la memoria; debe tener permisos de creación y escritura. La banlist se inicializa con `python scripts/inicializar_banlist.py`; `--actualizar` aplica únicamente los registros revisados del JSON y no detecta retiradas automáticas. Revisar la fecha y las fuentes antes de ejecutar la actualización.
+
+## Pruebas y evaluación
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+La batería de entrega pasó con 172 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
+
+## Despliegue, privacidad y costes
+
+La plantilla y scripts de AWS se encuentran en `despliegue/`. La arquitectura, comprobaciones, recursos en las tres plataformas, operaciones y límites están en [`docs/18-despliegue-costes.md`](docs/18-despliegue-costes.md). La instancia, el almacenamiento y otros servicios pueden generar cargos mientras permanezcan activos. No se ha podido verificar el saldo de créditos de AWS porque la política de la organización deniega la consulta.
+
+Borrar una conversación en PostgreSQL elimina transaccionalmente su historial, adjuntos y estado del grafo, pero no borra automáticamente trazas en Langfuse, copias de seguridad ni datos retenidos por otros proveedores. Consulta [`docs/16-acceso-privacidad-borrado.md`](docs/16-acceso-privacidad-borrado.md).
+
+## Limitaciones y operación
+
+- La demo requiere una identidad autorizada; el acceso se proporciona por separado.
+- Las evaluaciones usan muestras pequeñas y el umbral vectorial experimental no se aplica.
+- La banlist no es exhaustiva ni se actualiza automáticamente; las prohibiciones por parejas no están modeladas.
+- Vertex puede devolver errores transitorios 504. La reversión de la imagen no deshace migraciones de base de datos.
+- La integración y el despliegue continuos funcionan en GitHub y AWS; ver [`docs/19-ci-cd.md`](docs/19-ci-cd.md).
+- Para consultar, detener o arrancar la instancia usa `python despliegue/control_demo.py estado`, `detener` o `arrancar`. Detenerla no elimina almacenamiento ni otros recursos facturables; consulta [`docs/18-despliegue-costes.md`](docs/18-despliegue-costes.md).

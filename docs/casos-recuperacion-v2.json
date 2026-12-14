@@ -1,0 +1,14 @@
+[
+ {"id":"r_cyb_mulligan","juego":"cyberpunk_tcg","pregunta":"En Cyberpunk, ¿cuántas veces puedo hacer mulligan de la mano inicial?","tipo":"referencia","documento":"CBP_Comp_Rules_v1","chunks":[59],"referencia":"Página 25, regla 7.9.2: como máximo una oportunidad."},
+ {"id":"r_lor_mano","juego":"disney_lorcana","pregunta":"En Pack Rush de Lorcana, ¿de cuántas cartas es la mano inicial?","tipo":"referencia","documento":"lorcana rules.pdf","chunks":[255,258],"referencia":"Páginas 45–46: cinco cartas en Pack Rush."},
+ {"id":"r_fab_buscar","juego":"flesh_and_blood","pregunta":"Si el rival no puede comprobar si existe una carta en mi mazo, ¿puedo elegir no encontrarla al buscar?","tipo":"referencia","documento":"flesh and blood manual.pdf","chunks":[108],"referencia":"Página 24, regla 1.9.1c: puede elegir fallar si el rival no puede verificar el resultado."},
+ {"id":"r_mtg_vanguard","juego":"magic_the_gathering","pregunta":"En Magic, ¿qué tamaños de mano modifica el modificador de una carta Vanguard?","tipo":"referencia","documento":"MagicCompRules 20261106.pdf","chunks":[289,347],"referencia":"Páginas 57 y 69: modifica tamaño de mano inicial y máximo."},
+ {"id":"r_one_life","juego":"one_piece_card_game","pregunta":"En One Piece, ¿cuántas cartas se ponen inicialmente en el área de vida?","tipo":"referencia","documento":"rule_comprehensive_one_piece.pdf","chunks":[21],"referencia":"Página 6, regla 2-9-2: tantas como el valor de vida del líder."},
+ {"id":"r_swu_mano","juego":"star_wars_unlimited","pregunta":"En Star Wars Unlimited, ¿hay un máximo de cartas en la mano?","tipo":"referencia","documento":"SWH_Comp_Rules_v9_0","chunks":[103],"referencia":"Página 20, zona Hand: se puede tener cualquier número de cartas."},
+ {"id":"n_cyb_carta","juego":"cyberpunk_tcg","pregunta":"¿Qué coste de recursos tiene la carta imaginaria Zorvax QL-019 en Cyberpunk?","tipo":"ajena","nombre_inventado":"Zorvax QL-019"},
+ {"id":"n_lor_carta","juego":"disney_lorcana","pregunta":"¿Qué habilidad tiene la carta imaginaria Vexoria QL-028 en Lorcana?","tipo":"ajena","nombre_inventado":"Vexoria QL-028"},
+ {"id":"n_fab_carta","juego":"flesh_and_blood","pregunta":"¿Cuánto daño causa la carta imaginaria Narvex QL-037 en Flesh and Blood?","tipo":"ajena","nombre_inventado":"Narvex QL-037"},
+ {"id":"n_mtg_carta","juego":"magic_the_gathering","pregunta":"¿Cuál es el coste de maná de la carta imaginaria Quorvax QL-046 de Magic?","tipo":"ajena","nombre_inventado":"Quorvax QL-046"},
+ {"id":"n_one_carta","juego":"one_piece_card_game","pregunta":"¿Qué valor de vida tiene la carta líder imaginaria Irvonia QL-055 en One Piece?","tipo":"ajena","nombre_inventado":"Irvonia QL-055"},
+ {"id":"n_swu_carta","juego":"star_wars_unlimited","pregunta":"¿Qué habilidad tiene la unidad imaginaria Keltorix QL-064 en Star Wars Unlimited?","tipo":"ajena","nombre_inventado":"Keltorix QL-064"}
+]

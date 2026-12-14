@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+.venv/
+.venv311/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+estado/
+salidas/
+resultados/
+*.sqlite*
+.streamlit/secrets.toml

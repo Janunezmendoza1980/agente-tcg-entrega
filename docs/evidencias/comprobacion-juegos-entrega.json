@@ -1,0 +1,192 @@
+{
+  "casos": [
+    {
+      "caso": {
+        "id": "r_cyb_mulligan",
+        "juego": "cyberpunk_tcg",
+        "pregunta": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan de la mano inicial?",
+        "tipo": "referencia",
+        "documento": "CBP_Comp_Rules_v1",
+        "chunks": [
+          59
+        ],
+        "referencia": "Página 25, regla 7.9.2: como máximo una oportunidad."
+      },
+      "respuesta": "De acuerdo con el reglamento, tienes hasta **una (1) sola oportunidad** para hacer mulligan de tu mano inicial.\n\n**Fuente:**\n* *CBP_Comp_Rules_v1*, regla 7.9.2, página 25.",
+      "validacion": "respaldada",
+      "fuentes": [
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "paginas": "25",
+          "chunk": 59,
+          "distancia": 0.2915
+        }
+      ],
+      "segundos": 67.1
+    },
+    {
+      "caso": {
+        "id": "r_lor_mano",
+        "juego": "disney_lorcana",
+        "pregunta": "En Pack Rush de Lorcana, ¿de cuántas cartas es la mano inicial?",
+        "tipo": "referencia",
+        "documento": "lorcana rules.pdf",
+        "chunks": [
+          255,
+          258
+        ],
+        "referencia": "Páginas 45–46: cinco cartas en Pack Rush."
+      },
+      "respuesta": "En la variante Pack Rush de Disney Lorcana, el tamaño de la mano inicial es de **5 cartas** (regla 10.2.3 y ejemplo de la regla 10.1.2).\n\n**Fuente:**\n* *lorcana rules.pdf*, páginas 45 y 46.",
+      "validacion": "respaldada",
+      "fuentes": [
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "46",
+          "chunk": 258,
+          "distancia": 0.2741
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "45",
+          "chunk": 255,
+          "distancia": 0.286
+        }
+      ],
+      "segundos": 120.3
+    },
+    {
+      "caso": {
+        "id": "r_fab_buscar",
+        "juego": "flesh_and_blood",
+        "pregunta": "Si el rival no puede comprobar si existe una carta en mi mazo, ¿puedo elegir no encontrarla al buscar?",
+        "tipo": "referencia",
+        "documento": "flesh and blood manual.pdf",
+        "chunks": [
+          108
+        ],
+        "referencia": "Página 24, regla 1.9.1c: puede elegir fallar si el rival no puede verificar el resultado."
+      },
+      "respuesta": "**Sí, puedes elegir no encontrarla (fallar la búsqueda).**\n\nDe acuerdo con las reglas proporcionadas:\n\n1. Si un evento incluye una instrucción donde el oponente no puede verificar el fallo basándose en el estado actual del juego, el jugador puede elegir fallar dicha instrucción (Regla 1.9.1c). Se incluye explícitamente el ejemplo de buscar en el mazo una carta específica: dado que el mazo es una zona privada para el jugador y el oponente no puede comprobar si la carta está allí, el jugador puede optar por no encontrarla (*fail to find*) aunque realmente se encuentre en su mazo.\n2. Específicamente sobre las búsquedas, si la búsqueda especifica alguna propiedad de la carta elegible, se realiza en una zona no vacía y no hay cartas públicas con esas propiedades en dicha zona, el jugador puede elegir fallar la búsqueda, incluso si hay una carta privada con esas propiedades en esa zona (Regla 8.5.19a).\n\n**Fuentes:**\n* *flesh and blood manual.pdf*, página 24 (Regla 1.9.1c).\n* *flesh and blood manual.pdf*, página 97 (Regla 8.5.19a).\n\nNo se pudo completar la búsqueda adicional; la consulta puede estar incompleta.",
+      "validacion": "respaldada",
+      "fuentes": [
+        {
+          "documento": "flesh and blood manual.pdf",
+          "paginas": "24",
+          "chunk": 108,
+          "distancia": 0.2935
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "paginas": "97",
+          "chunk": 424,
+          "distancia": 0.2993
+        }
+      ],
+      "segundos": 75.3
+    },
+    {
+      "caso": {
+        "id": "r_mtg_vanguard",
+        "juego": "magic_the_gathering",
+        "pregunta": "En Magic, ¿qué tamaños de mano modifica el modificador de una carta Vanguard?",
+        "tipo": "referencia",
+        "documento": "MagicCompRules 20261106.pdf",
+        "chunks": [
+          289,
+          347
+        ],
+        "referencia": "Páginas 57 y 69: modifica tamaño de mano inicial y máximo."
+      },
+      "respuesta": "Según los fragmentos del reglamento proporcionados, el modificador de mano (*hand modifier*) de una carta Vanguard modifica dos tamaños de mano del jugador propietario:\n\n1. **El tamaño de la mano inicial** (*starting hand size*), que normalmente es siete (reglas 211.1, 313.6, 902.5 y 103.5a).\n2. **El tamaño máximo de mano** (*maximum hand size*), que normalmente es siete (reglas 211.1, 313.6 y 902.5b).\n\n**Fuentes:** \n*MagicCompRules 20261106.pdf*, páginas 9 (regla 103.5a), 57 (regla 211.1), 69 (regla 313.6) y 250 (reglas 902.5 y 902.5b).",
+      "validacion": "respaldada",
+      "fuentes": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "250",
+          "chunk": 1294,
+          "distancia": 0.227
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "250",
+          "chunk": 1295,
+          "distancia": 0.249
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "69",
+          "chunk": 347,
+          "distancia": 0.26
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "9",
+          "chunk": 28,
+          "distancia": 0.261
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "57",
+          "chunk": 289,
+          "distancia": 0.2983
+        }
+      ],
+      "segundos": 33.2
+    },
+    {
+      "caso": {
+        "id": "r_one_life",
+        "juego": "one_piece_card_game",
+        "pregunta": "En One Piece, ¿cuántas cartas se ponen inicialmente en el área de vida?",
+        "tipo": "referencia",
+        "documento": "rule_comprehensive_one_piece.pdf",
+        "chunks": [
+          21
+        ],
+        "referencia": "Página 6, regla 2-9-2: tantas como el valor de vida del líder."
+      },
+      "respuesta": "Inicialmente, se coloca un número de cartas igual al **valor de Vida (*Life value*) indicado en la carta de Líder** del jugador. \n\nEstas cartas se toman de la parte superior del mazo y se colocan boca abajo en el área de vida (*Life area*), de modo que la carta que estaba en la parte superior del mazo quede en el fondo del área de vida (y sin mirar su contenido).\n\n**Fuente:**\n* *rule_comprehensive_one_piece.pdf*, páginas 6 (reglas 2-9-1 y 2-9-2) y 13 (regla 5-2-1-7).",
+      "validacion": "respaldada",
+      "fuentes": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "13",
+          "chunk": 47,
+          "distancia": 0.282
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "6",
+          "chunk": 21,
+          "distancia": 0.2942
+        }
+      ],
+      "segundos": 81.6
+    },
+    {
+      "caso": {
+        "id": "r_swu_mano",
+        "juego": "star_wars_unlimited",
+        "pregunta": "En Star Wars Unlimited, ¿hay un máximo de cartas en la mano?",
+        "tipo": "referencia",
+        "documento": "SWH_Comp_Rules_v9_0",
+        "chunks": [
+          103
+        ],
+        "referencia": "Página 20, zona Hand: se puede tener cualquier número de cartas."
+      },
+      "respuesta": "No, no hay un límite máximo de cartas en la mano. De acuerdo con el reglamento, un jugador puede tener cualquier cantidad de cartas en su mano (*«A player can have any number of cards in their hand»*).\n\n**Fuente:**\n* *SWH_Comp_Rules_v9_0*, página 20 (Sección 7. HAND, regla 1).",
+      "validacion": "respaldada",
+      "fuentes": [
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "paginas": "20",
+          "chunk": 103,
+          "distancia": 0.3091
+        }
+      ],
+      "segundos": 88.0
+    }
+  ]
+}

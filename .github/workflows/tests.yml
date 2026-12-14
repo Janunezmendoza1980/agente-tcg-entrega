@@ -1,0 +1,24 @@
+name: Pruebas
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-verificados.txt
+      - run: python -m pip install -r requirements-verificados.txt
+      - run: python -m pytest -q
+        env:
+          LANGFUSE_ENABLED: '0'
+          APP_AUTH_MODE: local
+          MEMORIA_BACKEND: sqlite

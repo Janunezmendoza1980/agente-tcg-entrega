@@ -1,0 +1,325 @@
+{
+  "_aviso": "Selección parcial verificada el 2026-12-14; no determina la legalidad de otras cartas, formatos ni parejas.",
+  "magic_the_gathering": {
+    "the one ring": {
+      "nombre": "The One Ring",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "amped raptor": {
+      "nombre": "Amped Raptor",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "jegantha the wellspring": {
+      "nombre": "Jegantha, the Wellspring",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "ancient den": {
+      "nombre": "Ancient Den",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "arcum s astrolabe": {
+      "nombre": "Arcum's Astrolabe",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "birthing pod": {
+      "nombre": "Birthing Pod",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "bridge from below": {
+      "nombre": "Bridge From Below",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "chrome mox": {
+      "nombre": "Chrome Mox",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "deathrite shaman": {
+      "nombre": "Deathrite Shaman",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "field of the dead": {
+      "nombre": "Field of the Dead",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "fury": {
+      "nombre": "Fury",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "grief": {
+      "nombre": "Grief",
+      "restricciones": [
+        {
+          "formato": "Modern",
+          "estado": "prohibida",
+          "fuente": "https://magic.wizards.com/en/banned-restricted-list",
+          "consultado": "2026-12-14"
+        }
+      ]
+    }
+  },
+  "digimon_card_game": {
+    "bt15 003 nyaromon": {
+      "nombre": "BT15-003 Nyaromon",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales (construido)",
+          "estado": "prohibida",
+          "fuente": "https://world.digimoncard.com/rule/restriction_card/",
+          "consultado": "2026-12-14",
+          "desde": "2026-09-01"
+        }
+      ]
+    },
+    "bt5 109 mega digimon fusion": {
+      "nombre": "BT5-109 Mega Digimon Fusion!",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales (construido)",
+          "estado": "prohibida",
+          "fuente": "https://world.digimoncard.com/rule/restriction_card/",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "bt2 090 matt ishida": {
+      "nombre": "BT2-090 Matt Ishida",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales (construido)",
+          "estado": "prohibida",
+          "fuente": "https://world.digimoncard.com/rule/restriction_card/",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "ex5 065 sayo koh": {
+      "nombre": "EX5-065 Sayo & Koh",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales (construido)",
+          "estado": "prohibida",
+          "fuente": "https://world.digimoncard.com/rule/restriction_card/",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "ex1 066 analog youth": {
+      "nombre": "EX1-066 Analog Youth",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales (construido)",
+          "estado": "restringida a 1 copia",
+          "fuente": "https://world.digimoncard.com/rule/restriction_card/",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "ex8 012 growlmon x antibody": {
+      "nombre": "EX8-012 Growlmon (X Antibody)",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales (construido)",
+          "estado": "restringida a 1 copia",
+          "fuente": "https://world.digimoncard.com/rule/restriction_card/",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "bt14 033 patamon": {
+      "nombre": "BT14-033 Patamon",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales (construido)",
+          "estado": "restringida a 1 copia",
+          "fuente": "https://world.digimoncard.com/rule/restriction_card/",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "bt23 032 shakkoumon": {
+      "nombre": "BT23-032 Shakkoumon",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales (construido)",
+          "estado": "restringida a 1 copia",
+          "fuente": "https://world.digimoncard.com/rule/restriction_card/",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "bt3 092 malomyotismon": {
+      "nombre": "BT3-092 MaloMyotismon",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales (construido)",
+          "estado": "restringida a 1 copia",
+          "fuente": "https://world.digimoncard.com/rule/restriction_card/",
+          "consultado": "2026-12-14"
+        }
+      ]
+    }
+  },
+  "pokemon_tcg": {},
+  "disney_lorcana": {},
+  "star_wars_unlimited": {
+    "triple dark raid": {
+      "nombre": "Triple Dark Raid",
+      "restricciones": [
+        {
+          "formato": "Premier",
+          "estado": "no legal por rotación de Shadows of the Galaxy, salvo reimpresión legal",
+          "fuente": "https://starwarsunlimited.com/articles/eternally-unlimited",
+          "consultado": "2026-12-14",
+          "desde": "2026-03-13"
+        }
+      ]
+    }
+  },
+  "one_piece_card_game": {
+    "op06 047 charlotte pudding": {
+      "nombre": "OP06-047 Charlotte Pudding",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales y autorizados",
+          "estado": "prohibida",
+          "fuente": "https://en.onepiece-cardgame.com/news/restriction.html",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "op03 040 nami": {
+      "nombre": "OP03-040 Nami",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales y autorizados",
+          "estado": "prohibida",
+          "fuente": "https://en.onepiece-cardgame.com/news/restriction.html",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "op06 086 gecko moria": {
+      "nombre": "OP06-086 Gecko Moria",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales y autorizados",
+          "estado": "prohibida",
+          "fuente": "https://en.onepiece-cardgame.com/news/restriction.html",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "st10 001 trafalgar law": {
+      "nombre": "ST10-001 Trafalgar Law",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales y autorizados",
+          "estado": "prohibida",
+          "fuente": "https://en.onepiece-cardgame.com/news/restriction.html",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "op06 116 reject": {
+      "nombre": "OP06-116 Reject",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales y autorizados",
+          "estado": "prohibida",
+          "fuente": "https://en.onepiece-cardgame.com/news/restriction.html",
+          "consultado": "2026-12-14"
+        }
+      ]
+    },
+    "op14 020 dracule mihawk": {
+      "nombre": "OP14-020 Dracule Mihawk",
+      "restricciones": [
+        {
+          "formato": "torneos oficiales y autorizados",
+          "estado": "prohibida",
+          "fuente": "https://en.onepiece-cardgame.com/news/restriction.html",
+          "consultado": "2026-12-14"
+        }
+      ]
+    }
+  },
+  "flesh_and_blood": {},
+  "cyberpunk_tcg": {}
+}

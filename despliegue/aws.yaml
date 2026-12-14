@@ -1,0 +1,238 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Demostracion TCG con servidor sin puertos publicos, entrada HTTPS CloudFront,
+  Cognito y acceso administrativo mediante Systems Manager. Neon permanece externo.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC con gateway a Internet y salida para el servidor
+  SubnetId:
+    Type: AWS::EC2::Subnet::Id
+    Description: Subred de la instancia
+  LatestAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64
+  InstanceType:
+    Type: String
+    Default: t3.small
+    AllowedValues: [t3.small, t3.medium]
+Resources:
+  RuntimeSecret:
+    Type: AWS::SecretsManager::Secret
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Credenciales de ejecucion y configuracion OIDC privadas para la demo.
+        must: Nunca incorporar valores en plantilla, logs, imagen o UserData.
+    Properties:
+      Description: Configuracion privada de la demostracion TCG
+      GenerateSecretString:
+        PasswordLength: 40
+        ExcludePunctuation: true
+  InstanceRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Identidad temporal para administrar la instancia y acceder al secreto y la imagen.
+        must: Limitar secretos al recurso de esta pila y usar IMDSv2.
+    Properties:
+      RoleName: !Sub '${AWS::StackName}-instance'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ec2.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub 'arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore'
+      Policies:
+        - PolicyName: LeerImagenDeEstaDemo
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action: [ecr:BatchCheckLayerAvailability, ecr:GetDownloadUrlForLayer, ecr:BatchGetImage]
+                Resource: !Sub 'arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/agente-tcg-final'
+        - PolicyName: LeerSecretoDeEstaDemo
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref RuntimeSecret
+  InstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Entrega credenciales de corta duracion a EC2.
+        must: Asociar solamente el rol de la demostracion.
+    Properties:
+      Roles: [!Ref InstanceRole]
+  HostSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Impide conexiones de Internet directamente al servidor.
+        must: Sin puertos publicos; se concede 8501 solo al grupo administrado de CloudFront.
+    Properties:
+      GroupDescription: Sin entrada publica; origen privado para CloudFront
+      VpcId: !Ref VpcId
+      SecurityGroupEgress:
+        - IpProtocol: '-1'
+          CidrIp: 0.0.0.0/0
+  Host:
+    Type: AWS::EC2::Instance
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Aloja el contenedor y obtiene credenciales temporales de su perfil.
+        must: Sin SSH, IMDSv2 obligatorio, disco cifrado y acceso web solo por CloudFront.
+    Properties:
+      ImageId: !Ref LatestAmi
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref InstanceProfile
+      MetadataOptions:
+        HttpTokens: required
+        HttpEndpoint: enabled
+        HttpPutResponseHopLimit: 2
+      BlockDeviceMappings:
+        - DeviceName: /dev/xvda
+          Ebs:
+            VolumeSize: 20
+            VolumeType: gp3
+            Encrypted: true
+            DeleteOnTermination: true
+      NetworkInterfaces:
+        - DeviceIndex: 0
+          AssociatePublicIpAddress: true
+          SubnetId: !Ref SubnetId
+          GroupSet: [!Ref HostSecurityGroup]
+      Tags:
+        - Key: Name
+          Value: !Sub '${AWS::StackName}-host'
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -euxo pipefail
+          dnf install -y docker
+          systemctl enable --now docker
+  VpcOrigin:
+    Type: AWS::CloudFront::VpcOrigin
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Entrada de CloudFront al servidor mediante interfaz privada administrada.
+        must: El servidor no admite conexiones directas de Internet.
+    Properties:
+      VpcOriginEndpointConfig:
+        Name: !Sub '${AWS::StackName}-origin'
+        Arn: !Sub 'arn:${AWS::Partition}:ec2:${AWS::Region}:${AWS::AccountId}:instance/${Host}'
+        HTTPPort: 8501
+        HTTPSPort: 443
+        OriginProtocolPolicy: http-only
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Proporciona HTTPS publico y transporte WebSocket para Streamlit.
+        must: HTTPS obligatorio, cache desactivada, reenviar cookies y cabeceras requeridas.
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        HttpVersion: http2
+        IPV6Enabled: true
+        PriceClass: PriceClass_100
+        DefaultRootObject: ''
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+        Origins:
+          - Id: servidor
+            DomainName: !GetAtt Host.PrivateDnsName
+            VpcOriginConfig:
+              VpcOriginId: !GetAtt VpcOrigin.Id
+              OriginReadTimeout: 60
+        DefaultCacheBehavior:
+          TargetOriginId: servidor
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: 216adef6-5c7f-47e4-b989-5492eafa07d3
+          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+          Compress: true
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Identidad cerrada para la presentacion.
+        must: Solo se crean cuentas de demostracion por administracion; no se permite registro publico.
+    Properties:
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: true
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 14
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+      UserPoolName: !Sub '${AWS::StackName}-usuarios'
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Alojamiento HTTPS de inicio de sesion gestionado por Cognito.
+        must: Solo para el grupo de usuarios de esta pila.
+    Properties:
+      Domain: !Sub '${AWS::StackName}-${AWS::AccountId}'
+      UserPoolId: !Ref UserPool
+      ManagedLoginVersion: 1
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Cliente confidencial OIDC para el servidor Streamlit.
+        must: Authorization code, secreto en servidor y callback HTTPS exacto.
+    Properties:
+      UserPoolId: !Ref UserPool
+      GenerateSecret: true
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [openid, profile, email]
+      SupportedIdentityProviders: [COGNITO]
+      CallbackURLs: [!Sub 'https://${Distribution.DomainName}/oauth2callback']
+      LogoutURLs: [!Sub 'https://${Distribution.DomainName}/']
+      EnableTokenRevocation: true
+      PreventUserExistenceErrors: ENABLED
+Outputs:
+  Url:
+    Description: URL HTTPS de la demostracion
+    Value: !Sub 'https://${Distribution.DomainName}'
+  InstanceId:
+    Description: Identificador de la instancia administrada por SSM
+    Value: !Ref Host
+  InstanceRoleArn:
+    Description: Rol de la instancia para identidad federada
+    Value: !GetAtt InstanceRole.Arn
+  SecurityGroup:
+    Description: Grupo de seguridad del origen
+    Value: !Ref HostSecurityGroup
+  SecretArn:
+    Description: Identificador del secreto de ejecucion
+    Value: !Ref RuntimeSecret
+  UserPoolId:
+    Description: Grupo de usuarios de la demostracion
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Description: Cliente OIDC de la demostracion
+    Value: !Ref UserPoolClient
+  VpcOriginId:
+    Description: Origen VPC administrado por CloudFront
+    Value: !GetAtt VpcOrigin.Id

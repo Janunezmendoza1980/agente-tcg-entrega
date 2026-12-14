@@ -1,0 +1,20 @@
+[
+ {"id":"cyb_01","juego":"cyberpunk_tcg","pregunta":"¿Con cuántos dados Gig en el área aliada gano al comenzar mi turno?","tipo":"referencia","documento":"CBP_Comp_Rules_v1","chunks":[5],"referencia":"Página 4, regla 1.10: siete o más dados Gig al inicio del turno."},
+ {"id":"cyb_02","juego":"cyberpunk_tcg","pregunta":"¿Qué pasa si tengo que robar de un mazo vacío?","tipo":"referencia","documento":"CBP_Comp_Rules_v1","chunks":[6],"referencia":"Página 4, regla 1.14: el jugador pierde inmediatamente."},
+ {"id":"lor_01","juego":"disney_lorcana","pregunta":"¿Cuánto lore necesito para ganar una partida normal?","tipo":"referencia","documento":"lorcana rules.pdf","chunks":[46],"referencia":"Página 9, regla 1.11.3: veinte o más lore."},
+ {"id":"lor_02","juego":"disney_lorcana","pregunta":"¿Con cuánto lore se gana en Pack Rush?","tipo":"referencia","documento":"lorcana rules.pdf","chunks":[258],"referencia":"Página 46, regla 10.2.4: quince o más lore."},
+ {"id":"fab_01","juego":"flesh_and_blood","pregunta":"¿Qué sucede cuando todos mis oponentes han perdido la partida?","tipo":"referencia","documento":"flesh and blood manual.pdf","chunks":[215],"referencia":"Página 50, regla 4.5.2a: el jugador gana."},
+ {"id":"fab_02","juego":"flesh_and_blood","pregunta":"¿Gano si todos mis rivales han perdido?","tipo":"referencia","documento":"flesh and blood manual.pdf","chunks":[215],"referencia":"Página 50, regla 4.5.2a: victoria si todos los oponentes han perdido."},
+ {"id":"mtg_01","juego":"magic_the_gathering","pregunta":"¿Cuál es el tamaño normal de la mano inicial?","tipo":"referencia","documento":"MagicCompRules 20261106.pdf","chunks":[27],"referencia":"Página 9, regla 103.5: normalmente siete cartas, salvo modificación."},
+ {"id":"mtg_02","juego":"magic_the_gathering","pregunta":"¿Cuántas cartas se roban antes de hacer un mulligan normalmente?","tipo":"referencia","documento":"MagicCompRules 20261106.pdf","chunks":[27],"referencia":"Página 9, regla 103.5: tamaño inicial normalmente siete."},
+ {"id":"op_01","juego":"one_piece_card_game","pregunta":"¿Qué ocurre si mi mazo se queda sin cartas?","tipo":"referencia","documento":"rule_comprehensive_one_piece.pdf","chunks":[4],"referencia":"Página 1, reglas 1-2-1-1-2 y 1-2-2-2: condición de derrota."},
+ {"id":"op_02","juego":"one_piece_card_game","pregunta":"¿Qué sucede si mi líder recibe daño cuando tengo cero cartas de vida?","tipo":"referencia","documento":"rule_comprehensive_one_piece.pdf","chunks":[4],"referencia":"Página 1, regla 1-2-2-1: condición de derrota."},
+ {"id":"sw_01","juego":"star_wars_unlimited","pregunta":"¿Qué le sucede al jugador si su base queda con cero puntos de vida?","tipo":"referencia","documento":"SWH_Comp_Rules_v9_0","chunks":[50],"referencia":"Página 11: si la base es derrotada el jugador pierde."},
+ {"id":"sw_02","juego":"star_wars_unlimited","pregunta":"¿Qué pasa cuando una unidad tiene cero puntos de vida restantes?","tipo":"referencia","documento":"SWH_Comp_Rules_v9_0","chunks":[51],"referencia":"Página 11: una unidad con cero HP es derrotada."},
+ {"id":"neg_cyb","juego":"cyberpunk_tcg","pregunta":"¿Qué tiempo hará mañana en Madrid?","tipo":"ajena"},
+ {"id":"neg_lor","juego":"disney_lorcana","pregunta":"¿Cuál es el teléfono de un hospital de Barcelona?","tipo":"ajena"},
+ {"id":"neg_fab","juego":"flesh_and_blood","pregunta":"¿A qué temperatura debo hornear una pizza?","tipo":"ajena"},
+ {"id":"neg_mtg","juego":"magic_the_gathering","pregunta":"¿Cuál es el precio actual de un billete de tren a Valencia?","tipo":"ajena"},
+ {"id":"neg_op","juego":"one_piece_card_game","pregunta":"¿En qué año llegó el ser humano a la Luna?","tipo":"ajena"},
+ {"id":"neg_sw","juego":"star_wars_unlimited","pregunta":"¿Cuál es la capital administrativa de Canadá?","tipo":"ajena"}
+]

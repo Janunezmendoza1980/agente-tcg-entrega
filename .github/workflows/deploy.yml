@@ -1,0 +1,83 @@
+name: Despliegue AWS
+on:
+  workflow_run:
+    workflows: [Pruebas]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: despliegue-produccion
+  cancel-in-progress: false
+jobs:
+  desplegar:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && vars.AWS_GITHUB_ROLE_ARN != '' && vars.AWS_INSTANCE_ID != '' && vars.DEMO_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AWS_REGION: eu-north-1
+      ECR_REPOSITORY: agente-tcg-final
+      INSTANCE_ID: ${{ vars.AWS_INSTANCE_ID }}
+      DEMO_URL: ${{ vars.DEMO_URL }}
+      SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: Evitar despliegues de revisiones obsoletas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+          test "$actual" = "$SOURCE_SHA"
+      - name: Obtener credenciales temporales de AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_GITHUB_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Autenticar registro privado
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Construir y publicar versión identificada por commit
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          docker build -t "$REGISTRY/$ECR_REPOSITORY:sha-$SOURCE_SHA" .
+          docker push "$REGISTRY/$ECR_REPOSITORY:sha-$SOURCE_SHA"
+      - name: Actualizar la instancia y comprobar su salud
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          set -euo pipefail
+          test -n "$INSTANCE_ID" && test -n "$DEMO_URL"
+          python - <<'PY'
+          import json, os
+          image = f"{os.environ['REGISTRY']}/{os.environ['ECR_REPOSITORY']}:sha-{os.environ['SOURCE_SHA']}"
+          script = f'''set -euo pipefail
+          unit=/etc/systemd/system/agente-tcg.service
+          cp "$unit" /run/agente-tcg-unit.bak
+          rollback() {{ cp /run/agente-tcg-unit.bak "$unit"; systemctl daemon-reload; systemctl restart agente-tcg.service || true; }}
+          trap rollback ERR
+          sed -i 's|^Environment=IMAGE_URI=.*|Environment=IMAGE_URI={image}|' "$unit"
+          systemctl daemon-reload
+          systemctl restart agente-tcg.service
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8501/_stcore/health && exit 0; sleep 2; done
+          exit 1
+          '''
+          with open('/tmp/tcg-command.json','w') as f:
+              json.dump({'commands': [script]}, f)
+          PY
+          command_id=$(aws ssm send-command --instance-ids "$INSTANCE_ID" --document-name AWS-RunShellScript --parameters file:///tmp/tcg-command.json --timeout-seconds 900 --query Command.CommandId --output text)
+          status=Pending
+          for attempt in $(seq 1 120); do
+            status=$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$INSTANCE_ID" --query Status --output text 2>/dev/null || true)
+            case "$status" in Success) break;; Failed|Cancelled|TimedOut|Cancelling) exit 1;; esac
+            sleep 5
+          done
+          test "$status" = Success
+          curl --fail --silent --show-error --max-time 20 "$DEMO_URL/_stcore/health"
