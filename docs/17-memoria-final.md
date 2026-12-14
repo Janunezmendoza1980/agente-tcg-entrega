@@ -1,55 +1,188 @@
-# Memoria del proyecto final
+# Asistente conversacional para juegos de cartas
 
-## Asistente conversacional para juegos de cartas
+## Resumen ejecutivo
 
-**Autor:** Janunezmendoza1980. **Fecha:** 14 de diciembre de 2026. **Base:** práctica 12 del curso AI Engineer. **Repositorio:** https://github.com/Janunezmendoza1980/agente-tcg-entrega . **Demo:** https://d3q15r9f33zw25.cloudfront.net/ . El acceso está protegido y se facilita por separado.
+Este proyecto transforma la práctica 12 en un asistente capaz de responder preguntas sobre reglamentos y consultar una selección de restricciones de cartas. La solución combina un grafo de conversación, recuperación documental con CRAG, memoria persistente, una herramienta MCP y observabilidad. La aplicación está desplegada en AWS y dispone de integración y despliegue continuos.
 
-## 1. Objetivo y alcance
+El resultado es una demostración funcional, no un árbitro oficial ni una base exhaustiva de cartas. Cuando consulta un reglamento, el agente muestra las fuentes disponibles y valida la respuesta generada contra los fragmentos utilizados. Cuando consulta una banlist, distingue entre una restricción registrada y una carta para la que no tiene información. La información de legalidad está limitada a una selección parcial y debe contrastarse con el editor del juego.
 
-El proyecto desarrolla un agente que responde preguntas sobre reglamentos y consultas de restricciones de cartas. Se ha conservado la base de la práctica 12 y se han añadido memoria persistente, una herramienta MCP respaldada por PostgreSQL, observabilidad, validación de respuestas, router mixto, aislamiento por usuario y despliegue automatizado en AWS. El alcance incluye el ejercicio básico y el reto avanzado de la sesión 20.
+La batería local más reciente finalizó con 174 pruebas aprobadas. En una comprobación con el grafo y servicios reales, una pregunta por cada uno de los seis reglamentos indexados obtuvo una respuesta principal coherente con la referencia anotada. La muestra era pequeña, ya se había utilizado durante el desarrollo y fijó el juego y la ruta para aislar el CRAG; por tanto, no permite estimar la precisión general del sistema. [E1](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/20-comprobacion-entrega.md)
 
-## 2. Arquitectura y flujo
+**Repositorio:** [github.com/Janunezmendoza1980/agente-tcg-entrega](https://github.com/Janunezmendoza1980/agente-tcg-entrega)
+**Demostración:** [Abrir el asistente](https://d3q15r9f33zw25.cloudfront.net/)
+**Acceso:** la URL está protegida con Cognito; las credenciales se facilitan por separado.
+**Autor:** Jose Antonio Núñez Mendoza. **Fecha del proyecto y las mediciones:** 14 de diciembre de 2026.
 
-La interfaz Streamlit recibe una pregunta y, opcionalmente, imágenes o audio. Cognito autentica al usuario y el catálogo identifica al propietario mediante emisor y sujeto OIDC. LangGraph dirige el turno. El router aplica primero reglas y utiliza una clasificación estructurada del modelo cuando no son suficientes. Las preguntas de reglamento recorren el CRAG: generan un embedding, recuperan fragmentos en Neon/pgvector, evalúan su relevancia y pueden realizar búsquedas correctivas. Un nodo adicional comprueba la respuesta contra la evidencia. Si no puede validarla por un error técnico, no la presenta como verificada. Las consultas de banlist utilizan una herramienta MCP de solo lectura conectada a tablas PostgreSQL.
+## 1. Objetivo y requisitos
 
-La interfaz se ha renovado con un diseño oscuro de estilo torneo y una ilustración original de universos de fantasía, ciencia ficción y cyberpunk. La cabecera es compacta y permanece visible durante la conversación; la barra lateral reúne las conversaciones y sitúa el cierre de sesión al final. Es una imagen decorativa y no representa personajes ni cartas oficiales. Riftbound es una referencia visual solicitada para el diseño, pero su reglamento no está indexado y la ilustración no implica soporte funcional.
+El objetivo es construir una aplicación conversacional propia sobre un dominio reconocible y verificable: reglas y restricciones de juegos de cartas coleccionables. Una respuesta útil debe identificar el juego, recuperar evidencia pertinente y ofrecer al usuario una explicación que pueda contrastar. El proyecto parte de la práctica 12 y cubre el ejercicio básico y el reto avanzado de la sesión 20. [E2](https://github.com/Janunezmendoza1980/agente-tcg-entrega)
 
-La memoria de LangGraph, el historial y los bytes de imágenes y audios se guardan en PostgreSQL. Las operaciones de acceso comprueban el propietario; los medios se entregan en la sesión autorizada. Langfuse registra trazas cuando está habilitado. Los modelos y embeddings usados en las pruebas se ejecutan en Vertex AI.
+| Requisito | Solución y evidencia | Alcance comprobado |
+| --- | --- | --- |
+| Grafo conversacional | LangGraph coordina preparación, rutas, herramientas y respuesta. | Pruebas automatizadas y consultas reales. |
+| Memoria persistente | PostgreSQL conserva checkpoints, historial y adjuntos por hilo y propietario. | Reinicio, recuperación y aislamiento con dos identidades. |
+| RAG y umbral medido | pgvector recupera fragmentos; se evaluó un umbral de distancia. | El umbral 0,35 se midió, pero no se activó por sus falsos positivos exploratorios. |
+| Herramienta MCP | Servidor MCP de banlist conectado a tablas de Neon. | Consultas de restricciones y casos no registrados. |
+| Langfuse | Trazas por invocación y dataset de seis casos. | Experimento real: 6/6 rutas y 3/3 nombres de documento esperados. |
+| Reto avanzado | Router mixto y validación posterior de la respuesta. | Pruebas simuladas y casos reales; sin garantía de exactitud general. |
+| Tests, CI y despliegue | pytest, GitHub Actions y demo HTTPS en AWS. | 174 pruebas locales y ejecución remota de CI/CD. |
 
-El acceso público HTTPS termina en CloudFront y se dirige mediante un origen VPC a Streamlit en una instancia EC2 sin SSH público. El tráfico entre CloudFront y el origen utiliza HTTP en la red privada de AWS. La instancia obtiene configuración de Secrets Manager y usa identidad federada para Vertex, sin clave privada persistente de Google. Neon permanece fuera de AWS; se utilizan roles separados para lectura del corpus y para memoria.
+El enunciado solicita un repositorio público, una URL de demostración y un README con arquitectura, costes y apagado. El repositorio es público; por decisión de privacidad, la demostración exige una identidad autorizada y no tiene registro público. El acceso se entrega al evaluador por un canal privado. [E3](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/README.md)
 
-## 3. Datos y herramienta MCP
+## 2. Contexto y alcance funcional
 
-La base contiene seis reglamentos indexados: Cyberpunk TCG, Disney Lorcana, Flesh and Blood, Magic: The Gathering, One Piece y Star Wars: Unlimited. El reglamento de Digimon presente en la práctica no quedó indexado porque no se extrajo texto útil. El repositorio no redistribuye los PDF: cada persona debe obtener los documentos de sus titulares. Se incluyen herramientas para inicializar una base propia, fragmentar PDF con texto y generar embeddings; se comprobó la ingesta con un PDF ficticio y un esquema temporal de Neon.
+Una pregunta de reglas puede depender del juego, el formato, la versión del reglamento y los efectos de una carta. La aplicación intenta reducir respuestas sin fundamento consultando reglamentos indexados, pero no reemplaza el juicio de un árbitro ni garantiza que un documento siga siendo el más reciente. Su utilidad depende de la cobertura y calidad de los documentos cargados.
 
-La banlist es una selección parcial con referencias oficiales y fecha de consulta. Incluye datos de Magic, Digimon, One Piece y Star Wars: Unlimited. No se actualiza automáticamente y no modela prohibiciones por parejas. La ausencia de una carta se comunica como legalidad desconocida, no como permiso para jugarla.
+### Reglamentos disponibles
 
-## 4. Evaluación y resultados
+El inventario de Neon registró 2.909 fragmentos distribuidos en seis reglamentos. Una consulta por juego se probó posteriormente; esto demuestra el funcionamiento de esos ejemplos concretos, no el de todas las reglas de cada juego. [E4](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/02-inventario-reglamentos.md)
 
-El dataset inicial de Langfuse contiene seis casos de reglas, banlist y ambigüedad. En el experimento inicial la ruta esperada coincidió en 6/6 casos y el nombre de documento esperado apareció en 3/3 casos de reglamento. Estas métricas comprueban señales mecánicas; no miden por sí solas la corrección semántica completa.
+| Juego | Fragmentos indexados | Alcance observado en la comprobación |
+| --- | --- | --- |
+| Cyberpunk TCG | 132 | Oportunidades de mulligan. |
+| Disney Lorcana | 307 | Mano inicial de Pack Rush. |
+| Flesh and Blood | 542 | Posibilidad de fallar una búsqueda no verificable. |
+| Magic: The Gathering | 1.521 | Modificador de mano de Vanguard. |
+| One Piece Card Game | 104 | Cartas iniciales de vida. |
+| Star Wars: Unlimited | 303 | Límite máximo de cartas en mano. |
 
-Para la entrega se ejecutó una pregunta por cada uno de los seis reglamentos indexados con recuperación y Vertex reales. Las seis respuestas principales coincidieron con las referencias anotadas y fueron marcadas como respaldadas. La ruta y el juego se fijaron para aislar el CRAG; las preguntas ya se habían usado para evaluar la recuperación, por lo que la muestra no es independiente ni representativa. Los tiempos oscilaron entre 33,2 y 120,3 segundos. Hubo errores 504 transitorios y, en un caso, la respuesta advirtió de que no se pudo completar una búsqueda adicional. Los resultados detallados figuran en `20-comprobacion-entrega.md` y en la evidencia JSON correspondiente.
+Digimon dispone de entradas parciales de banlist, pero el PDF de reglamento de la práctica no quedó indexado porque no se extrajo texto útil. Riftbound aparece únicamente como referencia visual en la interfaz: su reglamento tampoco está indexado. Los reglamentos no se redistribuyen en el repositorio; quien reproduzca el proyecto debe obtener documentos que tenga derecho a utilizar.
 
-Se midió un umbral vectorial exploratorio de 0,35: en una segunda muestra cuatro de seis preguntas sobre cartas ficticias recuperaron algún candidato dentro de ese umbral. Por ello no se activó como filtro automático; una distancia pequeña no demuestra que un fragmento responda la pregunta. La evaluación semántica y la validación posterior se mantienen separadas.
+## 3. Arquitectura de la solución
 
-El aislamiento se probó con la cuenta original y otra cuenta Cognito temporal en sesiones distintas. Cada una vio su propio historial y no pudo abrir por URL la conversación ajena. En ambos sentidos se bloquearon lectura, escritura, borrado y acceso a imagen y audio ajenos sobre datos sintéticos. El control de audio inició la reproducción de un archivo silencioso. Se retiraron cuenta y datos de prueba; se verificó la conservación de la conversación original, sus dos imágenes y 48 checkpoints. Estas pruebas no son una auditoría de seguridad completa.
+La aplicación presenta una interfaz Streamlit protegida por Cognito. Un grafo LangGraph recibe el turno y decide si responde directamente, consulta reglas, usa la herramienta MCP o sigue otra ruta disponible. Neon proporciona PostgreSQL para los datos y pgvector para la recuperación semántica. Vertex AI aporta los modelos y embeddings; Langfuse recoge las trazas cuando está habilitado.
 
-## 5. Integración y despliegue continuos
+```text
+Navegador → CloudFront → EC2 / Streamlit → LangGraph
+                            │             ├─ Neon / PostgreSQL
+                            ├─ Cognito    ├─ Vertex AI
+                            └─ Secrets    └─ Langfuse
+```
 
-GitHub Actions ejecuta pruebas en cada push y pull request. Tras un push a `main` que supera CI, otro flujo autentica en AWS mediante OIDC, construye una imagen etiquetada con el SHA y actualiza la instancia mediante Systems Manager. La confianza IAM restringe el repositorio y la rama. El usuario autorizó expresamente los permisos de Systems Manager, que permiten ejecutar comandos en esa instancia y deben mantenerse protegidos. La canalización y la salud local y pública se han comprobado en ejecuciones reales.
+**Figura 1.** Componentes principales y límites entre servicios. CloudFront termina HTTPS; la conexión hacia el origen utiliza HTTP dentro de la red privada de AWS. La autenticación de Vertex se realiza mediante identidad federada, sin una clave privada persistente de Google.
 
-La batería local completa finalizó con 174 pruebas aprobadas; incluye comprobaciones del preparador de documentos y de la interfaz. CI ejecuta la misma batería en Linux.
+| Componente | Responsabilidad |
+| --- | --- |
+| Streamlit y Cognito | Interfaz, autenticación e identificación del propietario. |
+| LangGraph | Estado del turno, selección de ruta, validación y respuesta. |
+| CRAG y pgvector | Recuperación de fragmentos, evaluación de relevancia y búsquedas correctivas. |
+| Servidor MCP | Consulta de solo lectura a las tablas de restricciones. |
+| Neon / PostgreSQL | Corpus, banlist, checkpoints, historial y medios. |
+| Vertex AI y Langfuse | Inferencia y embeddings; trazas y experimentos, respectivamente. |
+| AWS | CloudFront, EC2, Cognito, Secrets Manager, ECR y Systems Manager. |
 
-El reinicio intenta restaurar la imagen anterior si falla la actualización o la salud local; no garantiza recuperación ante una instancia inaccesible ni ante un fallo únicamente de salud pública. Volver a una imagen antigua no revierte la migración de base de datos. El flujo no sustituye una prueba funcional de inicio de sesión y preguntas reales.
+La interfaz presenta una cabecera compacta con una ilustración original y una barra lateral para conversaciones, ajustes y cierre de sesión. El diseño no utiliza cartas ni personajes oficiales y su ambientación no amplía por sí sola la cobertura funcional.
 
-## 6. Reproducción, costes y apagado
+## 4. Recorrido de una consulta
 
-El README describe instalación, variables de entorno y arranque. `21-reproducir-corpus.md` explica cómo preparar una base pgvector y cargar documentos autorizados. Los secretos se configuran fuera del repositorio. La reproducción exige cuentas, credenciales y acceso a modelos y documentos propios; los resultados pueden diferir por modelo, versión, extracción y fragmentación.
+### 4.1 Entrada y decisión de ruta
 
-La instancia y otros servicios pueden generar cargos. La consulta del saldo de créditos de AWS fue denegada por una política de organización, por lo que no se puede afirmar que el coste final sea cero. Como referencia histórica documentada durante el proyecto, se consultó un precio de 0,0216 USD/h para una instancia Linux t3.small en la región elegida, sin incluir almacenamiento, red ni otros servicios. Vertex, Neon y Langfuse tienen condiciones y facturación propias.
+La aplicación acepta texto y, cuando se utilizan, imágenes o audio. Tras preparar el turno, el router intenta reconocer primero patrones inequívocos mediante reglas. Si no encuentra uno, solicita al modelo una clasificación estructurada. Una salida no válida o un fallo de clasificación puede llevar al agente a pedir una aclaración. Las reglas no pretenden cubrir todas las formulaciones posibles. [E5](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/08-router-mixto.md)
 
-Con AWS CLI autenticado, `python despliegue/control_demo.py estado` consulta la instancia; las acciones `detener` y `arrancar` controlan exclusivamente la instancia identificada por la pila y su etiqueta. Detenerla reduce el coste de cómputo, pero no elimina EBS, CloudFront, Cognito, ECR, Secrets Manager ni recursos de Google o Neon. La retirada completa requiere revisar los recursos y datos descritos en `18-despliegue-costes.md`.
+### 4.2 Reglamentos: recuperación y validación
 
-## 7. Limitaciones
+Para una consulta de reglas, el sistema genera un embedding de la pregunta y busca fragmentos cercanos en pgvector, con filtro de juego cuando corresponde. El CRAG evalúa la relevancia de los candidatos y puede reformular la consulta y recuperar más evidencia si considera insuficiente el primer conjunto. La respuesta se redacta con los fragmentos seleccionados y sus referencias.
 
-La demo requiere una identidad autorizada y el acceso se proporciona por separado. La banlist es parcial y no se mantiene automáticamente. Digimon no dispone de reglamento indexado. Las muestras de evaluación son pequeñas y el router no se evaluó en la prueba aislada de seis juegos. Pueden producirse errores 504 y latencias elevadas. El borrado en Neon no elimina automáticamente trazas en Langfuse, copias de seguridad ni datos retenidos por otros proveedores. El umbral vectorial, las pruebas bajo carga y una revisión de seguridad más amplia quedan como trabajo futuro.
+Después interviene un nodo de validación. Si considera que la respuesta está respaldada, se conserva. Si detecta afirmaciones o citas no respaldadas, o si no puede completar la comprobación, el usuario recibe un mensaje explícito en lugar de la respuesta no verificada. Un fallo técnico del proveedor se distingue de una respuesta no respaldada. El validador admite un reintento limitado para errores transitorios; no constituye una garantía matemática de verdad porque también usa un modelo de lenguaje. [E6](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/06-validacion-respuestas.md)
+
+### 4.3 Restricciones: herramienta MCP
+
+La ruta de banlist llama a un servidor que expone herramientas mediante MCP y consulta las tablas de Neon. En la configuración de la demo se usa el transporte local por procesos estándar; el cliente también admite HTTP si se configura por separado. El resultado identifica el juego, la carta o el formato cuando están disponibles, junto con estado, fuente y fecha de consulta. Si falta un dato o una carta no está en la selección, no se infiere que sea legal.
+
+La selección contiene entradas para Magic, Digimon, One Piece y Star Wars: Unlimited. No es exhaustiva, no actualiza automáticamente las listas oficiales y no modela prohibiciones por parejas. La fecha de consulta describe cuándo se revisó la fuente, no garantiza que siga vigente. [E7](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/15-ampliacion-banlist.md)
+
+## 5. Persistencia, aislamiento y privacidad
+
+El checkpointer de LangGraph conserva el estado asociado a un hilo de conversación en PostgreSQL. El catálogo web guarda los mensajes y asigna cada conversación a una identidad derivada del emisor y del sujeto OIDC. Las operaciones de lectura, escritura y borrado verifican ese propietario antes de acceder al historial y a la memoria.
+
+Las imágenes y los audios de entrada y salida se guardan como bytes en PostgreSQL; el historial conserva referencias a esos archivos. En la web, la lectura de un adjunto comprueba la pertenencia de la conversación y envía los bytes a la sesión autorizada. Algunos pasos de procesamiento utilizan archivos locales temporales; guardar los medios en base de datos no implica que no existan copias temporales. [E8](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/12-archivos-en-base-de-datos.md)
+
+El aislamiento se probó con la cuenta original y una cuenta Cognito temporal en sesiones distintas. Cada identidad vio su propio historial y no pudo abrir por URL la conversación ajena. Sobre conversaciones sintéticas se bloquearon en ambos sentidos la lectura, la escritura, el borrado y el acceso a imagen y audio ajenos. El control de reproducción se probó con audio silencioso; no se evaluó la calidad acústica. Los datos y la cuenta temporales se retiraron. La comprobación no equivale a una auditoría de seguridad completa. [E9](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/16-acceso-privacidad-borrado.md)
+
+Al borrar una conversación web en PostgreSQL se eliminan de forma transaccional el historial, los adjuntos y el estado del grafo asociado. Esto no borra automáticamente las trazas en Langfuse, las copias de seguridad de Neon ni los datos retenidos por otros proveedores. El acceso de demostración es individual: compartir una cuenta implica compartir su historial.
+
+## 6. Evaluación y resultados
+
+### 6.1 Dataset de Langfuse
+
+El dataset inicial reúne seis casos de reglas, banlist y ambigüedad. La evaluación automática registró 6/6 coincidencias de ruta y, para los tres casos de reglamento, 3/3 coincidencias del nombre de documento esperado. Una coincidencia de nombre no demuestra que la página citada o todas las afirmaciones sean correctas. Las preguntas no forman un conjunto independiente y los resultados no representan una tasa de precisión general. [E10](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/10-dataset-langfuse.md)
+
+### 6.2 Una consulta por reglamento
+
+Se ejecutaron seis preguntas con recuperación y Vertex reales. Para centrarse en la ruta de reglas se fijaron el juego y la ruta, de modo que esta comprobación no evaluó el router. Las respuestas principales coincidieron con las referencias anotadas y el validador las marcó como respaldadas. [E1](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/20-comprobacion-entrega.md)
+
+| Juego | Pregunta resumida | Resultado principal | Tiempo |
+| --- | --- | --- | --- |
+| Cyberpunk TCG | Oportunidades de mulligan | Una oportunidad. | 67,1 s |
+| Disney Lorcana | Mano inicial en Pack Rush | Cinco cartas. | 120,3 s |
+| Flesh and Blood | Fallar una búsqueda no verificable | Posible bajo las condiciones indicadas. | 75,3 s |
+| Magic: The Gathering | Modificador de mano Vanguard | Afecta a mano inicial y máxima. | 33,2 s |
+| One Piece | Cartas iniciales de vida | Tantas como el valor de vida del líder. | 81,6 s |
+| Star Wars: Unlimited | Máximo de cartas en mano | No hay límite máximo. | 88,0 s |
+
+Durante estas ejecuciones hubo errores 504 transitorios de Vertex y una búsqueda adicional quedó incompleta; en ese caso la respuesta incorporó un aviso. Los tiempos son de una ejecución por caso, no percentiles ni una medición de disponibilidad. La evidencia completa, incluidas las fuentes devueltas, está en el JSON del repositorio. [E11](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/evidencias/comprobacion-juegos-entrega.json)
+
+### 6.3 Recuperación y umbral
+
+En una primera muestra de 18 preguntas se recuperó el fragmento exacto anotado entre los cinco primeros en 8/12 casos con referencia y entre los diez primeros en 10/12. Las otras seis preguntas eran ajenas al corpus. La coincidencia exacta con un fragmento anotado es una señal limitada: otro fragmento podría contener una respuesta válida. [E12](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/07-evaluacion-recuperacion.md)
+
+Se exploró una distancia coseno máxima de 0,35. En una segunda muestra, cuatro de seis preguntas sobre cartas ficticias tuvieron algún candidato dentro de ese umbral. Como la cercanía no garantiza que el fragmento responda la pregunta, el umbral no se activó en el producto. La decisión prioriza no presentar una calibración insuficiente como si fuera fiable. [E13](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/13-evaluacion-ampliada.md)
+
+### 6.4 Validador y fallo 504
+
+En una prueba sintética con fragmentos reales, el validador aceptó seis respuestas respaldadas y rechazó seis contradictorias. Otra prueba derivada introdujo citas inexistentes o afirmaciones adicionales no respaldadas y rechazó los doce casos. Las formulaciones eran sencillas y compartían fragmentos con casos anteriores: son comprobaciones dirigidas, no una estimación de la tasa de error. [E13](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/13-evaluacion-ampliada.md)
+
+Una traza real reveló que Vertex devolvió un 504 durante la validación de una respuesta. El mensaje anterior podía confundirse con un rechazo por falta de evidencia. Se diferenciaron ambos estados y se añadió un reintento limitado para fallos transitorios. En una comprobación posterior desde AWS, el primer intento recibió un 504 y el segundo devolvió una validación favorable. El cambio reduce el efecto de algunos fallos temporales, pero puede aumentar la espera y no garantiza disponibilidad. [E19](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/14-latencia-reintentos.md)
+
+### 6.5 Pruebas automatizadas
+
+La batería local más reciente pasó con 174 pruebas. Incluye navegación de Streamlit, persistencia, aislamiento, adjuntos, router, MCP, validación, reintentos y preparación del corpus. La CI ejecuta la batería en Linux con servicios simulados y sin exportar conversaciones de prueba a Langfuse. Estas pruebas detectan regresiones concretas; no garantizan la disponibilidad de los proveedores ni la corrección de toda respuesta generada. [E14](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49356565026)
+
+## 7. Despliegue, CI/CD y operación
+
+### 7.1 Arquitectura desplegada
+
+CloudFront ofrece la URL HTTPS y se conecta mediante un origen VPC a una instancia EC2 en `eu-north-1`. El puerto de aplicación acepta tráfico del grupo de seguridad administrado de CloudFront y no se abrió SSH público. Cognito gestiona las identidades; Secrets Manager proporciona la configuración sensible al arrancar. La imagen se almacena en ECR. El acceso a Neon se separa entre un rol de lectura del corpus y otro de memoria.
+
+La instancia utiliza una identidad federada para invocar Vertex AI sin guardar una clave privada de Google en el contenedor. Esta separación disminuye la necesidad de credenciales de larga duración, pero no elimina los riesgos de permisos excesivos o configuración incorrecta. [E15](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/18-despliegue-costes.md)
+
+### 7.2 Del cambio al despliegue
+
+Cada push y pull request ejecuta la CI. Tras un push a `main` que supera las pruebas, el flujo de despliegue usa OIDC para obtener credenciales temporales de AWS, comprueba el SHA, construye y publica una imagen identificada por commit y actualiza la instancia mediante Systems Manager. La confianza IAM restringe el repositorio y la rama. El usuario autorizó expresamente el permiso de ejecución mediante SSM, que es sensible porque permite ejecutar comandos en el servidor. [E16](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/19-ci-cd.md)
+
+El flujo comprueba la salud local y pública e intenta restaurar la configuración anterior si falla la actualización o la salud local. No garantiza una reversión si la instancia queda inaccesible o si solo falla la comprobación pública. Revertir la imagen tampoco deshace migraciones de base de datos. El último despliegue documentado del rediseño concluyó correctamente. [E17](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49356755470)
+
+### 7.3 Costes y apagado
+
+El saldo de créditos de AWS no pudo verificarse porque una política de organización denegó la consulta. No se puede afirmar que el coste final sea cero. Como referencia histórica obtenida durante el proyecto, una instancia Linux t3.small en la región elegida figuraba a 0,0216 USD por hora de cómputo, equivalente a 0,5184 USD por 24 horas; no incluye almacenamiento, red ni otros servicios y no debe interpretarse como precio actual o factura. Vertex AI, Neon y Langfuse tienen condiciones y facturación propias.
+
+Con AWS CLI autenticado, `python despliegue/control_demo.py estado` consulta la instancia; las acciones `detener` y `arrancar` controlan la instancia de la pila tras comprobar su etiqueta. Detenerla reduce el coste de cómputo, pero no elimina EBS, CloudFront, Cognito, ECR, Secrets Manager ni recursos de Google o Neon. La retirada completa requiere revisar los recursos y decidir qué datos conservar. [E15](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/18-despliegue-costes.md)
+
+## 8. Reproducción de la práctica
+
+La reproducción requiere Python 3.11, una base PostgreSQL con pgvector, credenciales propias y documentos obtenidos de sus titulares. El README proporciona los comandos de instalación y arranque; la guía del corpus explica cómo inicializar las tablas, extraer texto de un PDF y cargar sus fragmentos con embeddings. La ingesta se verificó con un PDF ficticio, una llamada real de embeddings y un esquema temporal de Neon que después se eliminó. [E18](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/21-reproducir-corpus.md)
+
+1. Crear un entorno virtual e instalar `requirements-verificados.txt`.
+2. Copiar `.env.example` a `.env` y configurar base de datos, modelo y, si se desea, Langfuse con credenciales propias.
+3. Inicializar el corpus y la banlist; preparar y cargar los PDF autorizados siguiendo la guía del repositorio.
+4. Ejecutar las pruebas con `python -m pytest -q` y arrancar la interfaz con `streamlit run app.py`.
+5. En una instalación local, mantener la interfaz en `127.0.0.1`; el modo local no autentica y no debe exponerse directamente a Internet.
+
+Los reglamentos, fragmentos y credenciales de la demostración no se distribuyen en el repositorio. Una nueva extracción puede diferir en fragmentación, versión de documento o modelo, y por tanto producir resultados distintos.
+
+## 9. Limitaciones y conclusiones
+
+El proyecto reúne todos los componentes principales solicitados: grafo, memoria persistente, RAG/CRAG, herramienta MCP, observabilidad, tests y despliegue. El reto avanzado se aborda con validación posterior, router mixto y dataset en Langfuse. La demo y el código están disponibles, con acceso autenticado para el evaluador.
+
+Sus principales límites son la cobertura parcial de la banlist, la ausencia de reglamentos indexados para Digimon y Riftbound, las muestras pequeñas y no independientes, la latencia variable y los errores 504 del proveedor. El umbral exploratorio no se aplica; la evaluación semántica no garantiza exactitud. La política de retención externa y la retirada definitiva de recursos requieren una decisión específica cuando termine el uso de la demo.
+
+Como trabajo posterior se propone ampliar el corpus y la banlist con fuentes verificadas, construir un conjunto de evaluación independiente con varias referencias válidas por pregunta, revisar la recuperación y el validador frente a errores sutiles y medir carga, costes y retención. Estas líneas son mejoras futuras y no se presentan como realizadas.
+
+## 10. Fuentes y evidencias
+
+- [Enunciado de la sesión 20](https://s3.us-east-1.amazonaws.com/staticcontent.thepowermba/TECH+SCHOOL/IA+Engineer/AI+Engineer+Directo/AI+Engineer_S20_Proyectofinal_Agente_conversacional.pdf), ejercicio básico y reto avanzado, páginas 92 y 93.
+- [Repositorio público y README del proyecto](https://github.com/Janunezmendoza1980/agente-tcg-entrega), código, instrucciones y documentación.
+- [Comprobación de los seis juegos](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/20-comprobacion-entrega.md) y [resultados individuales](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/evidencias/comprobacion-juegos-entrega.json).
+- [Evaluación de recuperación y umbral](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/13-evaluacion-ampliada.md) y [dataset Langfuse](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/10-dataset-langfuse.md).
+- [Aislamiento y privacidad](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/16-acceso-privacidad-borrado.md), [despliegue y costes](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/18-despliegue-costes.md) y [CI/CD](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/19-ci-cd.md).
+- [Documentación de persistencia de LangGraph](https://langchain-ai.github.io/langgraph/concepts/persistence/), [introducción a MCP](https://modelcontextprotocol.io/docs/getting-started/intro) y [datasets de Langfuse](https://langfuse.com/docs/evaluation/experiments/datasets).
