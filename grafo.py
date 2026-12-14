@@ -34,6 +34,7 @@ from herramienta import formatear_banlist
 from modelos import ESTADOS_FINALES
 from multimodal import ErrorEntrada, limitar_frases
 from servicios import RUTAS, Servicios
+from seguridad_prompt import MENSAJE_BLOQUEO, MARCA_HISTORIAL, intento_inyeccion
 
 AFIRMATIVOS = {"s", "si", "sí", "y", "yes", "ok", "vale"}
 
@@ -70,6 +71,7 @@ class Estado(TypedDict, total=False):
     resumen_voz: str | None
     ruta_audio_salida: str | None
     error: str | None
+    bloqueado_seguridad: bool
 
 
 def _en_curso(estado):
@@ -105,10 +107,15 @@ def construir_grafo(s: Servicios, checkpointer=None):
             "resumen_voz": None,
             "ruta_audio_salida": None,
             "error": None,
+            "bloqueado_seguridad": False,
         }
 
     def leer_imagen(estado):
         """Procesa todas las imágenes adjuntadas en el mensaje."""
+
+        if intento_inyeccion(estado.get('pregunta', '')):
+            return {'bloqueado_seguridad': True, 'error': MENSAJE_BLOQUEO,
+                    'respuesta': MENSAJE_BLOQUEO}
 
         rutas = estado.get("rutas_imagenes") or []
 
@@ -177,6 +184,10 @@ def construir_grafo(s: Servicios, checkpointer=None):
             )
 
         consulta = "\n\n".join(partes)
+
+        if intento_inyeccion(consulta):
+            return {'consulta': MARCA_HISTORIAL, 'bloqueado_seguridad': True,
+                    'ruta': 'seguridad', 'respuesta': MENSAJE_BLOQUEO}
 
         if not consulta:
             msg = "No he recibido ninguna pregunta, imagen ni audio."
@@ -471,7 +482,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
     def cerrar(estado):
         """Guarda el turno en la memoria de la conversación."""
 
-        usuario = (
+        usuario = MARCA_HISTORIAL if estado.get('bloqueado_seguridad') else (
             estado.get("consulta")
             or estado.get("pregunta")
             or ""
@@ -499,6 +510,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
     def segun_ruta(estado):
         return {
+            "seguridad": "cerrar",
             "directo": "directo",
             "aclarar": "aclarar",
             "reglas": "reglas",

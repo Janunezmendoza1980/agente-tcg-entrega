@@ -101,6 +101,12 @@ El aislamiento se probó con la cuenta original y una cuenta Cognito temporal en
 
 Al borrar una conversación web en PostgreSQL se eliminan de forma transaccional el historial, los adjuntos y el estado del grafo asociado. Esto no borra automáticamente las trazas en Langfuse, las copias de seguridad de Neon ni los datos retenidos por otros proveedores. El acceso de demostración es individual: compartir una cuenta implica compartir su historial.
 
+### 5.1 Protección básica frente a inyección de instrucciones
+
+La ruta directa llegó a parafrasear sus instrucciones internas cuando se le pidió el «system prompt». Se ha añadido una barrera que detecta patrones explícitos antes de llamar al router y vuelve a comprobar las descripciones de imagen y transcripciones de audio. Los intentos detectados reciben una respuesta fija y no se reutilizan como instrucciones en el historial de mensajes del grafo. CRAG descarta fragmentos sospechosos antes de evaluarlos; las instrucciones de sistema de las rutas y de los modelos multimodales indican que el contenido externo es un dato y no debe obedecerse. [Medidas y pruebas](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/24-seguridad-prompt-injection.md)
+
+Se pasaron 189 pruebas locales y siete comprobaciones aisladas con Vertex y contenido sintético: cuatro ataques fueron bloqueados y tres entradas normales se procesaron. Las expresiones no cubren todos los ataques y pueden producir falsos positivos; los mensajes o adjuntos pueden seguir conservándose en el historial web, el estado o las trazas. Los prompts de esta aplicación son públicos en el repositorio y no se usan como protección de credenciales.
+
 ## 6. Evaluación y resultados
 
 ### 6.1 Dataset de Langfuse

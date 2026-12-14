@@ -51,9 +51,11 @@ La aplicación emplea `DATABASE_URL` para reglamentos y banlist. `MEMORIA_DATABA
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-La batería pasó con 174 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
+La batería pasó con 189 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse inicial contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
 
 La [comparación de modelos multimodales](docs/23-resultados-comparacion-modelos.md) documenta 86 mediciones de velocidad y calidad, sus datos de prueba sintéticos y la decisión de conservar el modelo desplegado.
+
+La [protección básica frente a inyección de instrucciones](docs/24-seguridad-prompt-injection.md) detalla las barreras, pruebas y limitaciones; no garantiza bloquear todos los ataques.
 
 ## Despliegue, privacidad y costes
 
