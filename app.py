@@ -744,7 +744,7 @@ with st.sidebar:
     st.caption("REGLAS · CARTAS · BANLISTS")
     imagen_universos = Path(__file__).parent / "assets" / "universos_tcg.png"
     if imagen_universos.is_file():
-        st.image(str(imagen_universos), use_container_width=True)
+        st.image(str(imagen_universos), width="stretch", alt="Ilustración de universos de fantasía, ciencia ficción y cyberpunk")
 
     st.button(
         "✏️ Nueva conversación",
@@ -857,7 +857,7 @@ conversacion_vacia = not st.session_state.mensajes
 
 if conversacion_vacia:
     if imagen_universos.is_file():
-        st.image(str(imagen_universos), use_container_width=True)
+        st.image(str(imagen_universos), width="stretch", alt="Ilustración de universos de fantasía, ciencia ficción y cyberpunk")
     st.markdown('<div class="tcg-kicker">Centro de consultas</div>', unsafe_allow_html=True)
     st.markdown("# Tu pregunta, con fundamento.")
     st.markdown(
