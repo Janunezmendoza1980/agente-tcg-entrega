@@ -70,6 +70,33 @@ if os.getenv('APP_DEMO', '0') == '1':
 st.markdown(
     """
 <style>
+/* Torneo profesional: superficies oscuras, contraste alto y acento violeta. */
+[data-testid="stAppViewContainer"] { background: #0e1018; color: #f2f3fb; }
+[data-testid="stHeader"] { background: rgba(14, 16, 24, .96); }
+section[data-testid="stSidebar"] { background: #151722; border-right: 1px solid #303448; }
+section[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top: 1.1rem; }
+[data-testid="stMainBlockContainer"] { max-width: 860px; padding-top: 2rem; padding-bottom: 5rem; }
+h1, h2, h3 { letter-spacing: -.035em; color: #f2f3fb; }
+p, label, [data-testid="stCaptionContainer"] { color: #d3d5e2; }
+section[data-testid="stSidebar"] h2 { font-size: 1.28rem; margin-bottom: .1rem; }
+section[data-testid="stSidebar"] [data-testid="stImage"] img { border-radius: 10px; opacity: .9; }
+div[data-testid="stButton"] button { border-radius: 10px; transition: border-color .15s, background .15s; }
+button[kind="primary"] { background: #7868ed; border-color: #7868ed; color: white; font-weight: 700; }
+button[kind="primary"]:hover { background: #8b7cf4; border-color: #a99eff; color: white; }
+[class*="st-key-sugerencia_"] button { border: 1px solid #383d52; background: #1b1e2b; color: #eef0fb; text-align: left; justify-content: flex-start; min-height: 3.2rem; }
+[class*="st-key-sugerencia_"] button:hover { border-color: #9c8fff; color: white; }
+[data-testid="stChatMessage"] { background: #1b1e2b; border: 1px solid #34394d; border-radius: 14px; padding: 1rem 1.1rem; }
+[data-testid="stChatMessage"] a { color: #b6adff; }
+[data-testid="stChatInput"] { border: 1px solid #444a62; border-radius: 14px; background: #1b1e2b; }
+[data-testid="stExpander"] { border: 1px solid #34394d; border-radius: 10px; background: #202432; }
+[data-testid="stImage"] img { border-radius: 14px; }
+.tcg-kicker { color: #aaa0ff; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin: .55rem 0 .35rem; }
+.tcg-subtitle { color: #bdc2d5; font-size: .96rem; line-height: 1.55; margin: -.25rem 0 1.3rem; }
+.tcg-footnote { color: #9da4ba; font-size: .78rem; line-height: 1.5; margin-top: .5rem; }
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"] { padding: 1.1rem 1rem 5rem; }
+    [data-testid="stChatMessage"] { padding: .8rem; }
+}
 /* En pantallas estrechas Streamlit apila las columnas; en la barra lateral
    el título y la papelera deben seguir en la misma fila. */
 section[data-testid="stSidebar"] [data-testid="stHorizontalBlock"] {
@@ -134,9 +161,9 @@ EXTENSIONES_IMAGEN = {".png", ".jpg", ".jpeg", ".webp"}
 EXTENSIONES_AUDIO = {".wav"}
 
 SUGERENCIAS = [
-    "¿Puede una criatura atacar el turno en que entra al campo?",
-    "¿Está prohibido el Dragón de Cristal en Magic?",
-    "¿Cuántas cartas debe tener un mazo?",
+    "En Star Wars: Unlimited, ¿una unidad rescatada puede activar Emboscada?",
+    "En Magic, ¿está prohibida Ancient Den en Modern?",
+    "En Cyberpunk TCG, ¿cuántas veces puedo hacer mulligan?",
 ]
 
 
@@ -714,6 +741,10 @@ def fila_conversacion(conversacion, activa):
 
 with st.sidebar:
     st.markdown("## 🎴 Asistente TCG")
+    st.caption("REGLAS · CARTAS · BANLISTS")
+    imagen_universos = Path(__file__).parent / "assets" / "universos_tcg.png"
+    if imagen_universos.is_file():
+        st.image(str(imagen_universos), use_container_width=True)
 
     st.button(
         "✏️ Nueva conversación",
@@ -763,7 +794,7 @@ with st.sidebar:
         )
         st.caption("Identificador del hilo")
         st.code(st.session_state.thread_id, language=None)
-        st.caption("La memoria de cada conversación se conserva en SQLite.")
+        st.caption("Cada conversación tiene su propia memoria.")
 
 
 # ------------------------------------------------------------
@@ -825,10 +856,13 @@ titulo_actual = next(
 conversacion_vacia = not st.session_state.mensajes
 
 if conversacion_vacia:
-    st.markdown("# 🎴 Asistente de reglas TCG")
-    st.caption(
-        "Consulta reglas, cartas, banlists e investigaciones "
-        "sobre juegos de cartas coleccionables."
+    if imagen_universos.is_file():
+        st.image(str(imagen_universos), use_container_width=True)
+    st.markdown('<div class="tcg-kicker">Centro de consultas</div>', unsafe_allow_html=True)
+    st.markdown("# Tu pregunta, con fundamento.")
+    st.markdown(
+        '<p class="tcg-subtitle">Consulta reglas y banlists de tus juegos de cartas, '
+        'con las fuentes a mano.</p>', unsafe_allow_html=True,
     )
 else:
     st.subheader(titulo_actual, anchor=False)
@@ -839,7 +873,7 @@ else:
 # ------------------------------------------------------------
 
 if conversacion_vacia and not st.session_state.pendiente:
-    st.markdown("##### Prueba con una pregunta")
+    st.markdown("##### Empieza con una pregunta")
 
     for i, sugerencia in enumerate(SUGERENCIAS):
         st.button(
@@ -850,10 +884,8 @@ if conversacion_vacia and not st.session_state.pendiente:
             **ANCHO_COMPLETO,
         )
 
-    st.caption(
-        "También puedes adjuntar fotos de cartas con 📎 o hacerme la pregunta "
-        "grabando tu voz con 🎤."
-    )
+    st.markdown('<p class="tcg-footnote">Adjunta imágenes de cartas o haz tu consulta por voz. '
+                'La cobertura depende de los reglamentos disponibles.</p>', unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------

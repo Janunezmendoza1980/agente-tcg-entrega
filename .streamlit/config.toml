@@ -1,12 +1,10 @@
-# Tema de la interfaz web (python -m streamlit run app.py).
-# Se definen los DOS temas (claro y oscuro) para que el menú ⋮ > Settings siga
-# ofreciendo «Light / Dark / Use system setting». Con un único [theme], Streamlit
-# solo ofrece ese tema y no deja cambiar a modo oscuro.
-[theme.light]
-primaryColor = "#5b4bdb"
-
-[theme.dark]
-primaryColor = "#6f5ff0"
+# Identidad visual oscura de la interfaz.
+[theme]
+base = "dark"
+primaryColor = "#7868ed"
+backgroundColor = "#0e1018"
+secondaryBackgroundColor = "#1b1e2b"
+textColor = "#f2f3fb"
 
 [browser]
 gatherUsageStats = false
