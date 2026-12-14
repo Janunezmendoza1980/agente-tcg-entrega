@@ -154,6 +154,8 @@ Las dos versiones del validador acertaron las 16 etiquetas ensayadas. En cambio,
 
 **Decisión:** conservar `gemini-3.8-flash`. El candidato reduce tiempos en esta muestra, pero presenta errores en datos decisivos para el agente. No se hizo un despliegue por cambio de modelo. Los audios son sintéticos y los casos son pocos y reutilizados, por lo que la comparación no permite generalizar a todas las cartas, voces o cargas. El experimento de Langfuse ([registro](https://cloud.langfuse.com/project/cmv6g3qpk01u9ad0edjyqt9y6/experiments/results?baseline=bfbf6e62dd8df59a)) contiene las mediciones ya ejecutadas: cargarlo no vuelve a invocar los modelos ni mide otra vez su latencia.
 
+La [CI manual](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49367410109) pasó sobre el commit `0ce285d` con la evaluación y sus recursos. La ejecución manual no activa el despliegue; una actualización posterior únicamente incorpora esta referencia.
+
 ## 7. Despliegue, CI/CD y operación
 
 ### 7.1 Arquitectura desplegada
