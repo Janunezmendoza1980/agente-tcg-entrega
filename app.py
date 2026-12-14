@@ -64,9 +64,6 @@ if st.session_state.get('_propietario_autenticado') not in (None, PROPIETARIO):
     st.session_state.clear()
 st.session_state['_propietario_autenticado'] = PROPIETARIO
 
-if os.getenv('APP_DEMO', '0') == '1':
-    st.caption('Esta demostración guarda las conversaciones y puede registrar las consultas para evaluar el funcionamiento. Evita introducir datos personales.')
-
 st.markdown(
     """
 <style>
@@ -75,11 +72,14 @@ st.markdown(
 [data-testid="stHeader"] { background: rgba(14, 16, 24, .96); }
 section[data-testid="stSidebar"] { background: #151722; border-right: 1px solid #303448; }
 section[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top: 1.1rem; }
-[data-testid="stMainBlockContainer"] { max-width: 860px; padding-top: 2rem; padding-bottom: 5rem; }
+[data-testid="stMainBlockContainer"] { max-width: none; padding: 1rem 2.5rem 5rem; }
 h1, h2, h3 { letter-spacing: -.035em; color: #f2f3fb; }
 p, label, [data-testid="stCaptionContainer"] { color: #d3d5e2; }
 section[data-testid="stSidebar"] h2 { font-size: 1.28rem; margin-bottom: .1rem; }
-section[data-testid="stSidebar"] [data-testid="stImage"] img { border-radius: 10px; opacity: .9; }
+section[data-testid="stSidebar"] .tcg-sidebar-name { color: #f2f3fb; font-size: 1.24rem; font-weight: 750; letter-spacing: -.03em; margin-top: .2rem; }
+section[data-testid="stSidebar"] .tcg-sidebar-subtitle { color: #9299ae; font-size: .68rem; font-weight: 700; letter-spacing: .12em; margin: .15rem 0 1.1rem; text-transform: uppercase; }
+div[data-testid="stLayoutWrapper"]:has(> .st-key-cabecera_tcg) { position: sticky; top: 2.75rem; z-index: 20; background: #0e1018; padding: .25rem 0 .45rem; }
+.st-key-cabecera_tcg [data-testid="stImage"] img { display: block; width: 100%; height: 110px; object-fit: cover; object-position: center 39%; border-radius: 10px; }
 div[data-testid="stButton"] button { border-radius: 10px; transition: border-color .15s, background .15s; }
 button[kind="primary"] { background: #7868ed; border-color: #7868ed; color: white; font-weight: 700; }
 button[kind="primary"]:hover { background: #8b7cf4; border-color: #a99eff; color: white; }
@@ -94,7 +94,8 @@ button[kind="primary"]:hover { background: #8b7cf4; border-color: #a99eff; color
 .tcg-subtitle { color: #bdc2d5; font-size: .96rem; line-height: 1.55; margin: -.25rem 0 1.3rem; }
 .tcg-footnote { color: #9da4ba; font-size: .78rem; line-height: 1.5; margin-top: .5rem; }
 @media (max-width: 640px) {
-    [data-testid="stMainBlockContainer"] { padding: 1.1rem 1rem 5rem; }
+    [data-testid="stMainBlockContainer"] { padding: .4rem 1rem 5rem; }
+    .st-key-cabecera_tcg [data-testid="stImage"] img { height: 72px; }
     [data-testid="stChatMessage"] { padding: .8rem; }
 }
 /* En pantallas estrechas Streamlit apila las columnas; en la barra lateral
@@ -143,6 +144,13 @@ section[data-testid="stSidebar"] .grupo-conversaciones {
 )
 
 logging.basicConfig(level=logging.INFO)
+
+imagen_universos = Path(__file__).parent / "assets" / "universos_tcg.png"
+if imagen_universos.is_file():
+    with st.container(key="cabecera_tcg"):
+        st.image(str(imagen_universos), width="stretch", alt="Ilustración de universos de fantasía, ciencia ficción y cyberpunk")
+if os.getenv('APP_DEMO', '0') == '1':
+    st.caption('Esta demostración guarda las conversaciones y puede registrar las consultas para evaluar el funcionamiento. Evita introducir datos personales.')
 
 
 # Compatibilidad entre versiones de Streamlit: `width="stretch"` sustituye a
@@ -740,33 +748,21 @@ def fila_conversacion(conversacion, activa):
 
 
 with st.sidebar:
-    st.markdown("## 🎴 Asistente TCG")
-    st.caption("REGLAS · CARTAS · BANLISTS")
-    imagen_universos = Path(__file__).parent / "assets" / "universos_tcg.png"
-    if imagen_universos.is_file():
-        st.image(str(imagen_universos), width="stretch", alt="Ilustración de universos de fantasía, ciencia ficción y cyberpunk")
+    st.markdown('<div class="tcg-sidebar-name">Asistente TCG</div>'
+                '<div class="tcg-sidebar-subtitle">Reglas · Cartas · Banlists</div>',
+                unsafe_allow_html=True)
 
     st.button(
-        "✏️ Nueva conversación",
+        "Nueva conversación",
         key="nueva_conversacion",
         type="primary",
+        icon=":material/add:",
         on_click=nueva_conversacion,
         **ANCHO_COMPLETO,
     )
 
     catalogo = sorted(cargar_catalogo(), key=lambda c: c.get("updated_at", ""), reverse=True)
     activo = st.session_state.thread_id
-    es_borrador = not any(c["thread_id"] == activo for c in catalogo)
-
-    # El borrador aún no está en el catálogo: se muestra para saber dónde estás.
-    if es_borrador:
-        st.markdown('<div class="grupo-conversaciones">Ahora</div>', unsafe_allow_html=True)
-        col_titulo, _ = st.columns([6, 1])
-        col_titulo.button(
-            TITULO_BORRADOR, key="abrir_borrador", type="secondary",
-            disabled=True, **ANCHO_COMPLETO,
-        )
-
     grupo_anterior = None
 
     for conversacion in catalogo:
@@ -781,12 +777,12 @@ with st.sidebar:
 
         fila_conversacion(conversacion, activa=conversacion["thread_id"] == activo)
 
-    if not catalogo and not es_borrador:
+    if not catalogo:
         st.caption("Todavía no hay conversaciones guardadas.")
 
     st.divider()
 
-    with st.expander("⚙️ Ajustes"):
+    with st.expander("Ajustes"):
         st.toggle(
             "🔊 Responder también por voz",
             key="quiere_voz",
@@ -795,6 +791,10 @@ with st.sidebar:
         st.caption("Identificador del hilo")
         st.code(st.session_state.thread_id, language=None)
         st.caption("Cada conversación tiene su propia memoria.")
+
+    if os.getenv('APP_AUTH_MODE', 'local').strip().lower() == 'oidc':
+        if st.button("Cerrar sesión", key="cerrar_sesion", type="tertiary", icon=":material/logout:"):
+            st.logout()
 
 
 # ------------------------------------------------------------
@@ -856,8 +856,6 @@ titulo_actual = next(
 conversacion_vacia = not st.session_state.mensajes
 
 if conversacion_vacia:
-    if imagen_universos.is_file():
-        st.image(str(imagen_universos), width="stretch", alt="Ilustración de universos de fantasía, ciencia ficción y cyberpunk")
     st.markdown('<div class="tcg-kicker">Centro de consultas</div>', unsafe_allow_html=True)
     st.markdown("# Tu pregunta, con fundamento.")
     st.markdown(

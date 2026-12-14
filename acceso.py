@@ -82,6 +82,4 @@ def proteger_interfaz(st):
         if st.button('Cerrar sesión'):
             st.logout()
         st.stop()
-    if st.sidebar.button('Cerrar sesión'):
-        st.logout()
     return clave_propietario(st.user.get('iss'), st.user.get('sub'))

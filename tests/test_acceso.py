@@ -38,3 +38,15 @@ def test_identidad_estable_separa_emisor_y_sujeto():
     assert clave_propietario('https://idp', 'alice') == clave_propietario('https://idp', 'alice')
     assert clave_propietario('https://idp', 'alice') != clave_propietario('https://idp', 'bob')
     assert clave_propietario('https://idp', 'alice') != clave_propietario('https://otro', 'alice')
+
+
+def test_identidad_autorizada_no_dibuja_salida_antes_del_menu(monkeypatch):
+    from acceso import clave_propietario, proteger_interfaz
+    class Usuario(dict):
+        is_logged_in = True
+    class St:
+        user = Usuario(is_logged_in=True, iss='https://idp', sub='alice')
+    monkeypatch.setenv('APP_AUTH_MODE', 'oidc')
+    monkeypatch.setenv('APP_OIDC_ISSUER', 'https://idp')
+    monkeypatch.setenv('APP_OIDC_SUBJECT', 'alice')
+    assert proteger_interfaz(St()) == clave_propietario('https://idp', 'alice')

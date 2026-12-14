@@ -84,6 +84,15 @@ def escribir(at, texto):
     return at
 
 
+def test_cabecera_se_mantiene_y_no_duplica_el_borrador(entorno):
+    at = entorno.abrir()
+    assert len(at.get('image')) == 1
+    assert not any(b.key == 'abrir_borrador' for b in at.button)
+    escribir(at, 'Pregunta de prueba')
+    assert len(at.get('image')) == 1
+    assert not any(b.key == 'abrir_borrador' for b in at.button)
+
+
 # ------------------------------------------------------------------
 # Primera pregunta de un hilo nuevo
 # ------------------------------------------------------------------

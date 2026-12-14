@@ -12,7 +12,7 @@ El proyecto desarrolla un agente que responde preguntas sobre reglamentos y cons
 
 La interfaz Streamlit recibe una pregunta y, opcionalmente, imágenes o audio. Cognito autentica al usuario y el catálogo identifica al propietario mediante emisor y sujeto OIDC. LangGraph dirige el turno. El router aplica primero reglas y utiliza una clasificación estructurada del modelo cuando no son suficientes. Las preguntas de reglamento recorren el CRAG: generan un embedding, recuperan fragmentos en Neon/pgvector, evalúan su relevancia y pueden realizar búsquedas correctivas. Un nodo adicional comprueba la respuesta contra la evidencia. Si no puede validarla por un error técnico, no la presenta como verificada. Las consultas de banlist utilizan una herramienta MCP de solo lectura conectada a tablas PostgreSQL.
 
-La interfaz se ha renovado con un diseño oscuro de estilo torneo y una ilustración original de universos de fantasía, ciencia ficción y cyberpunk. Es una imagen decorativa y no representa personajes ni cartas oficiales. Riftbound es una referencia visual solicitada para el diseño, pero su reglamento no está indexado y la ilustración no implica soporte funcional.
+La interfaz se ha renovado con un diseño oscuro de estilo torneo y una ilustración original de universos de fantasía, ciencia ficción y cyberpunk. La cabecera es compacta y permanece visible durante la conversación; la barra lateral reúne las conversaciones y sitúa el cierre de sesión al final. Es una imagen decorativa y no representa personajes ni cartas oficiales. Riftbound es una referencia visual solicitada para el diseño, pero su reglamento no está indexado y la ilustración no implica soporte funcional.
 
 La memoria de LangGraph, el historial y los bytes de imágenes y audios se guardan en PostgreSQL. Las operaciones de acceso comprueban el propietario; los medios se entregan en la sesión autorizada. Langfuse registra trazas cuando está habilitado. Los modelos y embeddings usados en las pruebas se ejecutan en Vertex AI.
 
@@ -38,7 +38,7 @@ El aislamiento se probó con la cuenta original y otra cuenta Cognito temporal e
 
 GitHub Actions ejecuta pruebas en cada push y pull request. Tras un push a `main` que supera CI, otro flujo autentica en AWS mediante OIDC, construye una imagen etiquetada con el SHA y actualiza la instancia mediante Systems Manager. La confianza IAM restringe el repositorio y la rama. El usuario autorizó expresamente los permisos de Systems Manager, que permiten ejecutar comandos en esa instancia y deben mantenerse protegidos. La canalización y la salud local y pública se han comprobado en ejecuciones reales.
 
-La batería local completa para la entrega finalizó con 172 pruebas aprobadas; incluye comprobaciones del preparador de documentos y de la interfaz. CI ejecuta la misma batería en Linux.
+La batería local completa finalizó con 174 pruebas aprobadas; incluye comprobaciones del preparador de documentos y de la interfaz. CI ejecuta la misma batería en Linux.
 
 El reinicio intenta restaurar la imagen anterior si falla la actualización o la salud local; no garantiza recuperación ante una instancia inaccesible ni ante un fallo únicamente de salud pública. Volver a una imagen antigua no revierte la migración de base de datos. El flujo no sustituye una prueba funcional de inicio de sesión y preguntas reales.
 

@@ -87,6 +87,9 @@ def test_web_carga_archivos_referenciados_desde_repositorio(tmp_path, monkeypatc
         valores = [element.value for element in app.markdown]
         assert any('data:image/png;base64,' in valor for valor in valores)
         assert any('data:audio/wav;base64,' in valor for valor in valores)
+        assert any(b.key == 'cerrar_sesion' for b in app.button)
+    else:
+        assert not any(b.key == 'cerrar_sesion' for b in app.button)
     st.cache_resource.clear()
 
 
