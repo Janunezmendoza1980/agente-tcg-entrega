@@ -21,6 +21,7 @@ bytes ni base64.
 """
 
 import operator
+import re
 from pathlib import Path
 from typing import Annotated, TypedDict
 
@@ -35,6 +36,7 @@ from modelos import ESTADOS_FINALES
 from multimodal import ErrorEntrada, limitar_frases
 from servicios import RUTAS, Servicios
 from seguridad_prompt import MENSAJE_BLOQUEO, MARCA_HISTORIAL, intento_inyeccion
+from contexto_cartas import cartas_anteriores, cartas_actuales
 
 AFIRMATIVOS = {"s", "si", "sí", "y", "yes", "ok", "vale"}
 
@@ -72,6 +74,8 @@ class Estado(TypedDict, total=False):
     ruta_audio_salida: str | None
     error: str | None
     bloqueado_seguridad: bool
+    contexto_cartas: list[dict]
+    consulta_resuelta: str
 
 
 def _en_curso(estado):
@@ -108,6 +112,8 @@ def construir_grafo(s: Servicios, checkpointer=None):
             "ruta_audio_salida": None,
             "error": None,
             "bloqueado_seguridad": False,
+            "contexto_cartas": [],
+            "consulta_resuelta": "",
         }
 
     def leer_imagen(estado):
@@ -255,10 +261,42 @@ def construir_grafo(s: Servicios, checkpointer=None):
         return {"respuesta": "No he podido determinar cómo atender tu consulta. ¿Puedes reformularla e indicar el juego?"}
 
     def reglas(estado):
-        res = s.reglas(
-            estado["consulta"],
-            estado.get("juego_actual"),
-        )
+        actuales = cartas_actuales(estado.get('textos_imagenes'))
+        anteriores = cartas_anteriores(estado.get('mensajes'))
+        pregunta = (estado.get('pregunta') or '').strip()
+        if estado.get('texto_audio'):
+            pregunta = (pregunta + '\n' + estado['texto_audio']).strip()
+        seleccion = []
+        busqueda = pregunta or estado['consulta']
+        if anteriores and s.contextualizar is not None:
+            try:
+                decision = s.contextualizar(pregunta, actuales, anteriores)
+                if decision['aclaracion']:
+                    return {'respuesta': 'No tengo claro a qué carta o versión te refieres. ¿Puedes indicar su nombre o volver a adjuntar la imagen?',
+                            'contexto_cartas': [], 'consulta_resuelta': ''}
+                por_id = {c['id']:c for c in anteriores}
+                ids = decision['ids']
+                if any(i not in por_id for i in ids) or len(ids) != len(set(ids)):
+                    raise ValueError('Referencias de cartas no válidas.')
+                seleccion = [por_id[i] for i in ids]
+                busqueda = decision['consulta_busqueda']
+            except Exception:
+                return {'respuesta': 'No he podido determinar con seguridad qué cartas anteriores necesitas. Indica sus nombres o vuelve a adjuntar las imágenes.',
+                        'contexto_cartas': [], 'consulta_resuelta': ''}
+        referencia = re.search(r'\b(?:ese|esa|esos|esas)\s+\w+|\b(?:carta|unidad|piloto|nave)\s+(?:anterior|de antes)\b', pregunta, re.I)
+        if referencia and not actuales and not seleccion:
+            return {'respuesta': 'No tengo claro a qué carta o versión te refieres. ¿Puedes indicar su nombre o volver a adjuntar la imagen?',
+                    'contexto_cartas': [], 'consulta_resuelta': ''}
+        cartas = actuales + seleccion
+        if cartas:
+            # La reformulación orienta la búsqueda; las imágenes originales son
+            # la evidencia para sus atributos, no el texto generado por el router.
+            if not seleccion:
+                # Mantener el comportamiento previo para imágenes del turno actual.
+                busqueda = estado['consulta']
+            res = s.reglas(pregunta, estado.get('juego_actual'), busqueda, cartas)
+        else:
+            res = s.reglas(estado['consulta'], estado.get('juego_actual'))
 
         if res.estado == "ambiguo":
             opciones = ", ".join(res.candidatos) or "(sin candidatos)"
@@ -285,6 +323,8 @@ def construir_grafo(s: Servicios, checkpointer=None):
             "requiere_validacion": res.estado in ("suficiente", "parcial"),
             "advertencias_reglas": res.advertencias,
             "juego_actual": res.juego or estado.get("juego_actual"),
+            "contexto_cartas": cartas,
+            "consulta_resuelta": busqueda,
         }
 
     def validar_respuesta(estado):
@@ -295,8 +335,10 @@ def construir_grafo(s: Servicios, checkpointer=None):
                     "respuesta": estado.get('respuesta', '') + ('\n\n' + ' '.join(advertencias) if advertencias else '')}
         try:
             fragmentos = estado.get("fragmentos_validacion") or []
+            evidencias_imagen = [{'fuente': {'tipo': 'imagen_usuario', 'id': c['id'], 'origen': c['origen']},
+                                   'contenido': c['contenido']} for c in estado.get('contexto_cartas', [])]
             respaldada = bool(fragmentos) and s.validar_respuesta(
-                estado["consulta"], estado.get("respuesta", ""), fragmentos
+                estado["consulta"], estado.get("respuesta", ""), fragmentos + evidencias_imagen
             ) is True
             estado_validacion = "respaldada" if respaldada else "no_respaldada"
         except Exception:
@@ -488,12 +530,13 @@ def construir_grafo(s: Servicios, checkpointer=None):
             or ""
         )
 
+        imagenes = estado.get('textos_imagenes') or []
+        usuario_mensaje = {"role": "user", "content": usuario}
+        if imagenes and not estado.get('bloqueado_seguridad'):
+            usuario_mensaje['imagenes_descritas'] = imagenes
         return {
             "mensajes": [
-                {
-                    "role": "user",
-                    "content": usuario,
-                },
+                usuario_mensaje,
                 {
                     "role": "assistant",
                     "content": estado.get("respuesta", ""),

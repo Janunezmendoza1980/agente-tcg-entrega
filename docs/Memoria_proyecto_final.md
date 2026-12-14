@@ -6,7 +6,7 @@ Este proyecto transforma la práctica 12 en un asistente capaz de responder preg
 
 El resultado es una demostración funcional, no un árbitro oficial ni una base exhaustiva de cartas. Cuando consulta un reglamento, el agente muestra las fuentes disponibles y valida la respuesta generada contra los fragmentos utilizados. Cuando consulta una banlist, distingue entre una restricción registrada y una carta para la que no tiene información. La información de legalidad está limitada a una selección parcial y debe contrastarse con el editor del juego.
 
-La batería local más reciente finalizó con 174 pruebas aprobadas. En una comprobación con el grafo y servicios reales, una pregunta por cada uno de los seis reglamentos indexados obtuvo una respuesta principal coherente con la referencia anotada. La muestra era pequeña, ya se había utilizado durante el desarrollo y fijó el juego y la ruta para aislar el CRAG; por tanto, no permite estimar la precisión general del sistema. [E1](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/20-comprobacion-entrega.md)
+La batería local más reciente finalizó con 199 pruebas aprobadas. En una comprobación con el grafo y servicios reales, una pregunta por cada uno de los seis reglamentos indexados obtuvo una respuesta principal coherente con la referencia anotada. La muestra era pequeña, ya se había utilizado durante el desarrollo y fijó el juego y la ruta para aislar el CRAG; por tanto, no permite estimar la precisión general del sistema. [E1](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/20-comprobacion-entrega.md)
 
 **Repositorio:** [github.com/Janunezmendoza1980/agente-tcg-entrega](https://github.com/Janunezmendoza1980/agente-tcg-entrega)
 **Demostración:** [Abrir el asistente](https://d3q15r9f33zw25.cloudfront.net/)
@@ -91,6 +91,25 @@ La ruta de banlist llama a un servidor que expone herramientas mediante MCP y co
 
 La selección contiene entradas para Magic, Digimon, One Piece y Star Wars: Unlimited. No es exhaustiva, no actualiza automáticamente las listas oficiales y no modela prohibiciones por parejas. La fecha de consulta describe cuándo se revisó la fuente, no garantiza que siga vigente. [E7](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/15-ampliacion-banlist.md)
 
+### 4.4 LangGraph: nodos y estado compartido
+
+El agente está construido como un grafo de estado: cada nodo recibe el estado disponible y devuelve las claves que desea actualizar. No se transmite una única cadena entre pasos. El campo `mensajes` añade los mensajes de cada turno; los demás se sustituyen. El checkpointer mantiene el estado por `thread_id`, mientras la aplicación controla el acceso por propietario. El historial puede contener referencias a adjuntos y descripciones, pero no bytes ni base64 de imágenes o audio. [Detalle del grafo y diagrama](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/25-langgraph-estado-y-contexto.md)
+
+| Etapa | Nodos | Función y bifurcación |
+|---|---|---|
+| Entrada | `preparar`, `leer_imagen`, `leer_audio` | Reinician datos temporales, describen adjuntos y detienen el turno si hay error. |
+| Decisión | `decidir` | Combina la entrada y elige respuesta directa, reglas, banlist, investigación, estado o aclaración; aplica la barrera básica de seguridad. |
+| Respuesta | `directo`, `aclarar`, `reglas`, `banlist` | Responden, piden aclaración, consultan CRAG o usan la herramienta MCP. |
+| Comprobación | `validar_respuesta` | Contrasta las afirmaciones con las evidencias disponibles antes de mostrar la respuesta de reglas. |
+| Investigación | `confirmar`, `iniciar_investigacion`, `consultar_investigacion` | Solicitan permiso, lanzan Deep Research y consultan su estado o resultado. |
+| Salida | `voz`, `cerrar` | Opcionalmente generan audio y añaden el turno al historial. |
+
+Los campos de entrada incluyen `pregunta`, `rutas_imagenes` y `ruta_audio`; los nodos multimodales producen `textos_imagenes` y `texto_audio`. `consulta`, `ruta`, `origen_router` y `args_herramienta` transportan la decisión; `mensajes` y `juego_actual` conservan el contexto. La ruta de reglas utiliza `contexto_cartas` y `consulta_resuelta`, y produce `respuesta`, `fuentes`, `fragmentos_validacion`, `requiere_validacion`, `validacion_respuesta` y `advertencias_reglas`. Los campos `interaction_id`, `investigacion_estado`, `investigaciones_lanzadas`, `confirmado` y `ruta_resultado` controlan la investigación; `quiere_voz`, `resumen_voz`, `ruta_audio_salida`, `error` y `bloqueado_seguridad` registran preferencias, salida y control. El documento técnico describe su ciclo de vida.
+
+Para una pregunta que retoma imágenes anteriores, el nodo `reglas` recupera únicamente descripciones de mensajes de usuario del mismo hilo, pide seleccionar las relevantes y prepara una búsqueda de mecánicas. Las descripciones seleccionadas se entregan por separado de los reglamentos al generador y al validador. Si no puede resolver una referencia, solicita una aclaración. Las transcripciones de imágenes pueden contener errores y no son fuentes oficiales; el selector y el validador tampoco garantizan una interpretación perfecta.
+
+La prueba aislada del caso que motivó el cambio seleccionó las dos cartas pertinentes, recuperó reglas y obtuvo una respuesta validada. Para completarla se fijó la ruta de reglas debido a errores 504 del proveedor; el selector, CRAG y el validador sí utilizaron servicios reales. La batería simulada cubre también ambigüedad, cambio de tema, fallo del selector y aislamiento de hilos. Esta muestra es limitada y no demuestra disponibilidad continua de Vertex. [Evaluación del contexto](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/26-evaluacion-contexto-cartas.md)
+
 ## 5. Persistencia, aislamiento y privacidad
 
 El checkpointer de LangGraph conserva el estado asociado a un hilo de conversación en PostgreSQL. El catálogo web guarda los mensajes y asigna cada conversación a una identidad derivada del emisor y del sujeto OIDC. Las operaciones de lectura, escritura y borrado verifican ese propietario antes de acceder al historial y a la memoria.
@@ -144,7 +163,7 @@ Una traza real reveló que Vertex devolvió un 504 durante la validación de una
 
 ### 6.5 Pruebas automatizadas
 
-La batería local más reciente pasó con 174 pruebas. Incluye navegación de Streamlit, persistencia, aislamiento, adjuntos, router, MCP, validación, reintentos y preparación del corpus. La CI ejecuta la batería en Linux con servicios simulados y sin exportar conversaciones de prueba a Langfuse. Estas pruebas detectan regresiones concretas; no garantizan la disponibilidad de los proveedores ni la corrección de toda respuesta generada. [E14](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49356565026)
+La batería local más reciente pasó con 199 pruebas. Incluye navegación de Streamlit, persistencia, aislamiento, adjuntos, router, MCP, validación, reintentos y preparación del corpus. La CI ejecuta la batería en Linux con servicios simulados y sin exportar conversaciones de prueba a Langfuse. Estas pruebas detectan regresiones concretas; no garantizan la disponibilidad de los proveedores ni la corrección de toda respuesta generada. [E14](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49356565026)
 
 ### 6.6 Comparación experimental de modelos multimodales
 

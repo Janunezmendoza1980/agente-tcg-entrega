@@ -62,7 +62,7 @@ def servicios_falsos(decisiones=None, estados_inv=None, **cambios):
         estado = estados_inv.pop(0) if len(estados_inv) > 1 else estados_inv[0]
         return EstadoInvestigacion(id=id_, **estado)
 
-    def reglas(consulta, juego):
+    def reglas(consulta, juego, consulta_busqueda=None, cartas=None):
         reg.reglas.append((consulta, juego))
         return ResultadoReglas(
             "suficiente", juego=juego or "magic_the_gathering",
