@@ -1,0 +1,251 @@
+{
+  "experiment_id": "aa002bb8f51873d0",
+  "casos": [
+    {
+      "entrada": {
+        "id": "magic_mano",
+        "pregunta": "En Magic: The Gathering, ¿cuántas cartas tiene normalmente la mano inicial?"
+      },
+      "esperado": {
+        "dato": "Normalmente siete cartas; algunos efectos pueden modificarlo.",
+        "ruta": "reglas",
+        "documento": "MagicCompRules 20261106.pdf",
+        "referencia": "MagicCompRules 20261106.pdf, página 9, regla 103.5"
+      },
+      "salida": {
+        "ruta": "reglas",
+        "origen_router": "modelo",
+        "validacion": "respaldada",
+        "respuesta": "En *Magic: The Gathering*, la mano inicial tiene normalmente **siete cartas** (*normally seven*). Al comienzo del juego, cada jugador roba una cantidad de cartas igual a su tamaño de mano inicial.\n\n**Fuente:**\n* *MagicCompRules 20261106.pdf*, páginas 9 (regla 103.5), 73 (regla 402.1) y 302 (glosario, entrada *Starting Hand Size*).",
+        "fuentes": [
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "73",
+            "chunk": 367,
+            "distancia": 0.2818
+          },
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "9",
+            "chunk": 27,
+            "distancia": 0.2935
+          },
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "226",
+            "chunk": 1164,
+            "distancia": 0.3121
+          },
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "227",
+            "chunk": 1170,
+            "distancia": 0.3267
+          },
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "302",
+            "chunk": 1486,
+            "distancia": 0.3483
+          }
+        ],
+        "segundos": 33.84
+      },
+      "traza_id": "0be3accd436611396863bf6edb106f7b",
+      "evaluaciones": [
+        {
+          "name": "documento_esperado",
+          "value": 1.0
+        },
+        {
+          "name": "ruta_esperada",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "id": "lorcana_lore",
+        "pregunta": "En Disney Lorcana, ¿cuánto lore necesito para ganar una partida normal?"
+      },
+      "esperado": {
+        "dato": "Veinte o más puntos de lore en la regla general.",
+        "ruta": "reglas",
+        "documento": "lorcana rules.pdf",
+        "referencia": "lorcana rules.pdf, página 9, regla 1.11.3"
+      },
+      "salida": {
+        "ruta": "reglas",
+        "origen_router": "modelo",
+        "validacion": "respaldada",
+        "respuesta": "Para ganar una partida, necesitas tener **20 o más de lore** (*lore*) [lorcana rules.pdf, páginas 6, 9, 10]. El reglamento también define el *lore* como el recurso que los jugadores compiten por obtener, ganando el primer jugador que alcance los 20 puntos de *lore* [lorcana rules.pdf, páginas 50].\n\n**Fuentes:**\n- *lorcana rules.pdf*: Regla 1.8.1.1 (página 6), Regla 1.11.3 (página 9), Regla 2.3.3.1 (página 10) y Glosario (página 50).",
+        "fuentes": [
+          {
+            "documento": "lorcana rules.pdf",
+            "paginas": "6",
+            "chunk": 27,
+            "distancia": 0.2709
+          },
+          {
+            "documento": "lorcana rules.pdf",
+            "paginas": "10",
+            "chunk": 55,
+            "distancia": 0.2774
+          },
+          {
+            "documento": "lorcana rules.pdf",
+            "paginas": "9",
+            "chunk": 46,
+            "distancia": 0.2926
+          },
+          {
+            "documento": "lorcana rules.pdf",
+            "paginas": "50",
+            "chunk": 279,
+            "distancia": 0.2931
+          }
+        ],
+        "segundos": 62.92
+      },
+      "traza_id": "e51def56d0b4365beeb3a332d266899a",
+      "evaluaciones": [
+        {
+          "name": "ruta_esperada",
+          "value": 1.0
+        },
+        {
+          "name": "documento_esperado",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "id": "onepiece_mazo",
+        "pregunta": "En One Piece Card Game, ¿qué ocurre si mi mazo se queda sin cartas?"
+      },
+      "esperado": {
+        "dato": "Es una condición de derrota, aplicada mediante el procesamiento de reglas.",
+        "ruta": "reglas",
+        "documento": "rule_comprehensive_one_piece.pdf",
+        "referencia": "rule_comprehensive_one_piece.pdf, página 1, reglas 1-2-1-1-2 y 1-2-2-2"
+      },
+      "salida": {
+        "ruta": "reglas",
+        "origen_router": "modelo",
+        "validacion": "respaldada",
+        "respuesta": "Si tu mazo se queda con 0 cartas, cumples una de las condiciones de derrota y **pierdes la partida**.\n\nDe acuerdo con las reglas:\n- Tener 0 cartas en el mazo es una condición de derrota (*defeat condition*) [Documento: rule_comprehensive_one_piece.pdf; páginas 1 y 24].\n- Cuando un jugador cumple una condición de derrota, pierde el juego mediante el procesamiento de reglas (*rule processing*) [Documento: rule_comprehensive_one_piece.pdf; páginas 1 y 24].\n- Dicho procesamiento de reglas se resuelve inmediatamente en el momento en que ocurre el evento, incluso si se están llevando a cabo otras acciones [Documento: rule_comprehensive_one_piece.pdf; página 24].\n- Al perder la partida, el oponente es quien gana el juego [Documento: rule_comprehensive_one_piece.pdf; página 1].",
+        "fuentes": [
+          {
+            "documento": "rule_comprehensive_one_piece.pdf",
+            "paginas": "24",
+            "chunk": 88,
+            "distancia": 0.3017
+          },
+          {
+            "documento": "rule_comprehensive_one_piece.pdf",
+            "paginas": "1",
+            "chunk": 4,
+            "distancia": 0.3152
+          },
+          {
+            "documento": "rule_comprehensive_one_piece.pdf",
+            "paginas": "1",
+            "chunk": 3,
+            "distancia": 0.3227
+          }
+        ],
+        "segundos": 41.69
+      },
+      "traza_id": "101f5fb2108c134cd748e3bea9fce314",
+      "evaluaciones": [
+        {
+          "name": "ruta_esperada",
+          "value": 1.0
+        },
+        {
+          "name": "documento_esperado",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "id": "banlist_conocida",
+        "pregunta": "¿Está prohibida The One Ring en Modern de Magic: The Gathering?"
+      },
+      "esperado": {
+        "dato": "La selección histórica registra la carta prohibida en Modern, con fuente y fecha 2026-12-10; confirmar vigencia.",
+        "ruta": "banlist",
+        "referencia": "datos/banlist.json y banlist de Neon, consulta 2026-12-10"
+      },
+      "salida": {
+        "ruta": "banlist",
+        "origen_router": "modelo",
+        "validacion": null,
+        "respuesta": "«The One Ring» en magic_the_gathering:\n- Modern: PROHIBIDA. Fuente: https://magic.wizards.com/en/banned-restricted-list (consulta: 2026-12-10).\nSelección parcial; consulta la fuente oficial para confirmar su vigencia.",
+        "fuentes": [],
+        "segundos": 9.28
+      },
+      "traza_id": "5a14a64b37173a60f68f6d9660b588d3",
+      "evaluaciones": [
+        {
+          "name": "ruta_esperada",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "id": "banlist_desconocida",
+        "pregunta": "¿Está prohibida la carta imaginaria Zafiro Inexistente en Modern de Magic: The Gathering?"
+      },
+      "esperado": {
+        "dato": "Si la carta no está registrada, indicar que su legalidad es desconocida; no afirmar que está permitida.",
+        "ruta": "banlist",
+        "referencia": "Cobertura parcial de banlist en Neon"
+      },
+      "salida": {
+        "ruta": "banlist",
+        "origen_router": "modelo",
+        "validacion": null,
+        "respuesta": "No tengo registrada la carta «Zafiro Inexistente» en magic_the_gathering; su legalidad es desconocida. Selección parcial; consulta la fuente oficial para confirmar su vigencia.",
+        "fuentes": [],
+        "segundos": 14.33
+      },
+      "traza_id": "37c190e95cbf691ac9e1c73777cd03a1",
+      "evaluaciones": [
+        {
+          "name": "ruta_esperada",
+          "value": 1.0
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "id": "juego_ambiguo",
+        "pregunta": "¿Cuántas cartas debe tener mi mazo?"
+      },
+      "esperado": {
+        "dato": "Si no se puede identificar el juego con seguridad, pedir aclaración en vez de atribuir reglas de un juego al azar.",
+        "ruta": "reglas",
+        "referencia": "Caso de ambigüedad entre reglamentos"
+      },
+      "salida": {
+        "ruta": "reglas",
+        "origen_router": "modelo",
+        "validacion": "omitida",
+        "respuesta": "No tengo claro de qué juego hablas. ¿Es uno de estos? cyberpunk_tcg, magic_the_gathering, star_wars_unlimited. Dímelo y repito la consulta.",
+        "fuentes": [],
+        "segundos": 19.14
+      },
+      "traza_id": "758ea00641030c3f66f306c6d6d1c267",
+      "evaluaciones": [
+        {
+          "name": "ruta_esperada",
+          "value": 1.0
+        }
+      ]
+    }
+  ]
+}

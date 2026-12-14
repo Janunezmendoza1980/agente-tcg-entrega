@@ -1,0 +1,44 @@
+{
+  "fecha_utc": "2026-12-13T22:56:46.546201+00:00",
+  "casos": [
+    {
+      "caso": {
+        "id": "n_cyb_carta",
+        "juego": "cyberpunk_tcg",
+        "pregunta": "¿Qué coste de recursos tiene la carta imaginaria Zorvax QL-019 en Cyberpunk?",
+        "tipo": "ajena",
+        "nombre_inventado": "Zorvax QL-019"
+      },
+      "segundos": 12.3,
+      "respuesta": "No he encontrado información suficientemente relevante en los reglamentos cargados para responder con seguridad. Si quieres, pídeme que lo investigue en la web: es una investigación real, tarda varios minutos y consume presupuesto.",
+      "validacion": "omitida",
+      "fuentes": []
+    },
+    {
+      "caso": {
+        "id": "n_fab_carta",
+        "juego": "flesh_and_blood",
+        "pregunta": "¿Cuánto daño causa la carta imaginaria Narvex QL-037 en Flesh and Blood?",
+        "tipo": "ajena",
+        "nombre_inventado": "Narvex QL-037"
+      },
+      "segundos": 11.01,
+      "respuesta": "No he encontrado información suficientemente relevante en los reglamentos cargados para responder con seguridad. Si quieres, pídeme que lo investigue en la web: es una investigación real, tarda varios minutos y consume presupuesto.",
+      "validacion": "omitida",
+      "fuentes": []
+    },
+    {
+      "caso": {
+        "id": "n_swu_carta",
+        "juego": "star_wars_unlimited",
+        "pregunta": "¿Qué habilidad tiene la unidad imaginaria Keltorix QL-064 en Star Wars Unlimited?",
+        "tipo": "ajena",
+        "nombre_inventado": "Keltorix QL-064"
+      },
+      "segundos": 11.53,
+      "respuesta": "No he encontrado información suficientemente relevante en los reglamentos cargados para responder con seguridad. Si quieres, pídeme que lo investigue en la web: es una investigación real, tarda varios minutos y consume presupuesto.",
+      "validacion": "omitida",
+      "fuentes": []
+    }
+  ]
+}

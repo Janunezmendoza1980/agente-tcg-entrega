@@ -1,0 +1,113 @@
+{
+  "fecha_utc": "2026-12-13T23:08:03.936978+00:00",
+  "casos": [
+    {
+      "id": "magic_mano",
+      "hilo": "latencia-feb4c2a2e9394481a19f92e77b5a95d6",
+      "segundos": 27.14,
+      "ruta": "reglas",
+      "origen_router": "modelo",
+      "validacion": "respaldada",
+      "respuesta": "Normalmente, la mano inicial tiene **siete** cartas (*Documento: MagicCompRules 20261106.pdf; páginas 9, 73 y 302*).\n\nEl reglamento indica que al comienzo del juego cada jugador roba una cantidad de cartas igual a su tamaño de mano inicial, el cual es normalmente siete, aunque algunos efectos pueden modificarlo (*pág. 9, regla 103.5*; *pág. 73, regla 402.1*; *pág. 302*).",
+      "fuentes": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "73",
+          "chunk": 367,
+          "distancia": 0.2818
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "9",
+          "chunk": 27,
+          "distancia": 0.2935
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "227",
+          "chunk": 1170,
+          "distancia": 0.3268
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "226",
+          "chunk": 1164,
+          "distancia": 0.3321
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "302",
+          "chunk": 1486,
+          "distancia": 0.3483
+        }
+      ],
+      "advertencias": []
+    },
+    {
+      "id": "lorcana_lore",
+      "hilo": "latencia-4a03d0e0148a46da97205ced889b6867",
+      "segundos": 22.17,
+      "ruta": "reglas",
+      "origen_router": "modelo",
+      "validacion": "respaldada",
+      "respuesta": "Para ganar una partida, necesitas tener **20 o más de lore** (*lore*). El primer jugador en alcanzar 20 de lore gana el juego.\n\n**Fuentes:**\n* *lorcana rules.pdf* (página 6, regla 1.8.1.1)\n* *lorcana rules.pdf* (página 9, regla 1.11.3)\n* *lorcana rules.pdf* (página 10, regla 2.3.3.1)\n* *lorcana rules.pdf* (página 50, glosario: entrada *lore*)",
+      "fuentes": [
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "10",
+          "chunk": 55,
+          "distancia": 0.2774
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "50",
+          "chunk": 279,
+          "distancia": 0.2898
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "9",
+          "chunk": 46,
+          "distancia": 0.2926
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "6",
+          "chunk": 27,
+          "distancia": 0.2965
+        }
+      ],
+      "advertencias": []
+    },
+    {
+      "id": "onepiece_mazo",
+      "hilo": "latencia-907b3d5c335e41faaec78ff88e845830",
+      "segundos": 32.09,
+      "ruta": "reglas",
+      "origen_router": "modelo",
+      "validacion": "respaldada",
+      "respuesta": "En *One Piece Card Game*, si tu mazo se queda sin cartas (tienes 0 cartas en el mazo), cumples una condición de derrota y pierdes la partida:\n\n- Tener 0 cartas en el mazo es una condición de derrota (*defeat condition*) [Documento: `rule_comprehensive_one_piece.pdf`, página 1, regla 1-2-1-1-2 y regla 1-2-2-2].\n- Cuando un jugador cumple una condición de derrota, pierde la partida de acuerdo con el procesamiento de reglas (*rule processing*) [Documento: `rule_comprehensive_one_piece.pdf`, página 1, regla 1-2-2; página 24, regla 9-2-1 y regla 9-2-1-2].\n- El juego termina cuando uno de los jugadores pierde, y el oponente que no ha perdido gana la partida [Documento: `rule_comprehensive_one_piece.pdf`, página 1, regla 1-2-1].",
+      "fuentes": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "24",
+          "chunk": 88,
+          "distancia": 0.2904
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "1",
+          "chunk": 3,
+          "distancia": 0.3121
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "1",
+          "chunk": 4,
+          "distancia": 0.3152
+        }
+      ],
+      "advertencias": []
+    }
+  ]
+}

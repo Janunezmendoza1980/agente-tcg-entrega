@@ -1,0 +1,1343 @@
+{
+  "fecha_utc": "2026-12-13T22:01:00.586704+00:00",
+  "casos": [
+    {
+      "caso": {
+        "id": "cyb_01",
+        "juego": "cyberpunk_tcg",
+        "pregunta": "¿Con cuántos dados Gig en el área aliada gano al comenzar mi turno?",
+        "tipo": "referencia",
+        "documento": "CBP_Comp_Rules_v1",
+        "chunks": [
+          5
+        ],
+        "referencia": "Página 4, regla 1.10: siete o más dados Gig al inicio del turno."
+      },
+      "segundos": 5.58,
+      "resultados": [
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 52,
+          "pagina": 22,
+          "distancia": 0.283114
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 74,
+          "pagina": 30,
+          "distancia": 0.283445
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 63,
+          "pagina": 26,
+          "distancia": 0.284605
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 62,
+          "pagina": 26,
+          "distancia": 0.286303
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 51,
+          "pagina": 22,
+          "distancia": 0.287134
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 61,
+          "pagina": 26,
+          "distancia": 0.287274
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 44,
+          "pagina": 20,
+          "distancia": 0.292414
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 50,
+          "pagina": 22,
+          "distancia": 0.292989
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 48,
+          "pagina": 21,
+          "distancia": 0.294812
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 5,
+          "pagina": 4,
+          "distancia": 0.306794
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "cyb_02",
+        "juego": "cyberpunk_tcg",
+        "pregunta": "¿Qué pasa si tengo que robar de un mazo vacío?",
+        "tipo": "referencia",
+        "documento": "CBP_Comp_Rules_v1",
+        "chunks": [
+          6
+        ],
+        "referencia": "Página 4, regla 1.14: el jugador pierde inmediatamente."
+      },
+      "segundos": 0.22,
+      "resultados": [
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 119,
+          "pagina": 46,
+          "distancia": 0.29671
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 7,
+          "pagina": 4,
+          "distancia": 0.30871
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 120,
+          "pagina": 46,
+          "distancia": 0.315189
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 36,
+          "pagina": 16,
+          "distancia": 0.329319
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 37,
+          "pagina": 17,
+          "distancia": 0.330035
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 35,
+          "pagina": 16,
+          "distancia": 0.33384
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 10,
+          "pagina": 5,
+          "distancia": 0.334677
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 117,
+          "pagina": 45,
+          "distancia": 0.334785
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 116,
+          "pagina": 45,
+          "distancia": 0.335324
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 62,
+          "pagina": 26,
+          "distancia": 0.339551
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "lor_01",
+        "juego": "disney_lorcana",
+        "pregunta": "¿Cuánto lore necesito para ganar una partida normal?",
+        "tipo": "referencia",
+        "documento": "lorcana rules.pdf",
+        "chunks": [
+          46
+        ],
+        "referencia": "Página 9, regla 1.11.3: veinte o más lore."
+      },
+      "segundos": 0.3,
+      "resultados": [
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 55,
+          "pagina": 10,
+          "distancia": 0.260342
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 46,
+          "pagina": 9,
+          "distancia": 0.266809
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 279,
+          "pagina": 50,
+          "distancia": 0.278353
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 45,
+          "pagina": 9,
+          "distancia": 0.288339
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 27,
+          "pagina": 6,
+          "distancia": 0.306748
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 53,
+          "pagina": 10,
+          "distancia": 0.314308
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 79,
+          "pagina": 14,
+          "distancia": 0.318395
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 190,
+          "pagina": 35,
+          "distancia": 0.325254
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 5,
+          "pagina": 3,
+          "distancia": 0.32555
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 191,
+          "pagina": 35,
+          "distancia": 0.326232
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "lor_02",
+        "juego": "disney_lorcana",
+        "pregunta": "¿Con cuánto lore se gana en Pack Rush?",
+        "tipo": "referencia",
+        "documento": "lorcana rules.pdf",
+        "chunks": [
+          258
+        ],
+        "referencia": "Página 46, regla 10.2.4: quince o más lore."
+      },
+      "segundos": 0.22,
+      "resultados": [
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 258,
+          "pagina": 46,
+          "distancia": 0.287295
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 256,
+          "pagina": 45,
+          "distancia": 0.290681
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 279,
+          "pagina": 50,
+          "distancia": 0.327457
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 46,
+          "pagina": 9,
+          "distancia": 0.331608
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 55,
+          "pagina": 10,
+          "distancia": 0.336417
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 79,
+          "pagina": 14,
+          "distancia": 0.336636
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 255,
+          "pagina": 45,
+          "distancia": 0.348198
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 45,
+          "pagina": 9,
+          "distancia": 0.353435
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 4,
+          "pagina": 2,
+          "distancia": 0.362387
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 27,
+          "pagina": 6,
+          "distancia": 0.363602
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "fab_01",
+        "juego": "flesh_and_blood",
+        "pregunta": "¿Qué sucede cuando todos mis oponentes han perdido la partida?",
+        "tipo": "referencia",
+        "documento": "flesh and blood manual.pdf",
+        "chunks": [
+          215
+        ],
+        "referencia": "Página 50, regla 4.5.2a: el jugador gana."
+      },
+      "segundos": 0.38,
+      "resultados": [
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 215,
+          "pagina": 50,
+          "distancia": 0.292411
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 216,
+          "pagina": 50,
+          "distancia": 0.292692
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 214,
+          "pagina": 50,
+          "distancia": 0.328016
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 369,
+          "pagina": 84,
+          "distancia": 0.336751
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 353,
+          "pagina": 79,
+          "distancia": 0.336796
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 218,
+          "pagina": 51,
+          "distancia": 0.337807
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 115,
+          "pagina": 25,
+          "distancia": 0.342177
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 445,
+          "pagina": 101,
+          "distancia": 0.346358
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 219,
+          "pagina": 51,
+          "distancia": 0.347119
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 217,
+          "pagina": 51,
+          "distancia": 0.347352
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "fab_02",
+        "juego": "flesh_and_blood",
+        "pregunta": "¿Gano si todos mis rivales han perdido?",
+        "tipo": "referencia",
+        "documento": "flesh and blood manual.pdf",
+        "chunks": [
+          215
+        ],
+        "referencia": "Página 50, regla 4.5.2a: victoria si todos los oponentes han perdido."
+      },
+      "segundos": 0.19,
+      "resultados": [
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 216,
+          "pagina": 50,
+          "distancia": 0.327256
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 215,
+          "pagina": 50,
+          "distancia": 0.346755
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 445,
+          "pagina": 101,
+          "distancia": 0.352101
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 217,
+          "pagina": 51,
+          "distancia": 0.358698
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 219,
+          "pagina": 51,
+          "distancia": 0.364148
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 218,
+          "pagina": 51,
+          "distancia": 0.366528
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 444,
+          "pagina": 101,
+          "distancia": 0.371062
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 443,
+          "pagina": 101,
+          "distancia": 0.374048
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 515,
+          "pagina": 118,
+          "distancia": 0.381937
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 299,
+          "pagina": 68,
+          "distancia": 0.383893
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "mtg_01",
+        "juego": "magic_the_gathering",
+        "pregunta": "¿Cuál es el tamaño normal de la mano inicial?",
+        "tipo": "referencia",
+        "documento": "MagicCompRules 20261106.pdf",
+        "chunks": [
+          27
+        ],
+        "referencia": "Página 9, regla 103.5: normalmente siete cartas, salvo modificación."
+      },
+      "segundos": 0.14,
+      "resultados": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 27,
+          "pagina": 9,
+          "distancia": 0.331253
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 367,
+          "pagina": 73,
+          "distancia": 0.33589
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1294,
+          "pagina": 250,
+          "distancia": 0.3361
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 28,
+          "pagina": 9,
+          "distancia": 0.336739
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1328,
+          "pagina": 256,
+          "distancia": 0.368764
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1295,
+          "pagina": 250,
+          "distancia": 0.377361
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 347,
+          "pagina": 69,
+          "distancia": 0.380367
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 10,
+          "pagina": 6,
+          "distancia": 0.386697
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 366,
+          "pagina": 73,
+          "distancia": 0.387171
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1208,
+          "pagina": 234,
+          "distancia": 0.389482
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "mtg_02",
+        "juego": "magic_the_gathering",
+        "pregunta": "¿Cuántas cartas se roban antes de hacer un mulligan normalmente?",
+        "tipo": "referencia",
+        "documento": "MagicCompRules 20261106.pdf",
+        "chunks": [
+          27
+        ],
+        "referencia": "Página 9, regla 103.5: tamaño inicial normalmente siete."
+      },
+      "segundos": 0.19,
+      "resultados": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 27,
+          "pagina": 9,
+          "distancia": 0.259963
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 28,
+          "pagina": 9,
+          "distancia": 0.267061
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1294,
+          "pagina": 250,
+          "distancia": 0.282738
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1236,
+          "pagina": 238,
+          "distancia": 0.299238
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1208,
+          "pagina": 234,
+          "distancia": 0.305998
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 29,
+          "pagina": 9,
+          "distancia": 0.311803
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 30,
+          "pagina": 10,
+          "distancia": 0.31376
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 367,
+          "pagina": 73,
+          "distancia": 0.323203
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1312,
+          "pagina": 253,
+          "distancia": 0.346443
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1306,
+          "pagina": 252,
+          "distancia": 0.349687
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "op_01",
+        "juego": "one_piece_card_game",
+        "pregunta": "¿Qué ocurre si mi mazo se queda sin cartas?",
+        "tipo": "referencia",
+        "documento": "rule_comprehensive_one_piece.pdf",
+        "chunks": [
+          4
+        ],
+        "referencia": "Página 1, reglas 1-2-1-1-2 y 1-2-2-2: condición de derrota."
+      },
+      "segundos": 0.2,
+      "resultados": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 104,
+          "pagina": 28,
+          "distancia": 0.317695
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 82,
+          "pagina": 22,
+          "distancia": 0.326051
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 102,
+          "pagina": 28,
+          "distancia": 0.334816
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 4,
+          "pagina": 1,
+          "distancia": 0.33658
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 6,
+          "pagina": 2,
+          "distancia": 0.339862
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 5,
+          "pagina": 2,
+          "distancia": 0.340465
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 40,
+          "pagina": 11,
+          "distancia": 0.342062
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 64,
+          "pagina": 18,
+          "distancia": 0.34361
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 63,
+          "pagina": 17,
+          "distancia": 0.343721
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 27,
+          "pagina": 8,
+          "distancia": 0.344226
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "op_02",
+        "juego": "one_piece_card_game",
+        "pregunta": "¿Qué sucede si mi líder recibe daño cuando tengo cero cartas de vida?",
+        "tipo": "referencia",
+        "documento": "rule_comprehensive_one_piece.pdf",
+        "chunks": [
+          4
+        ],
+        "referencia": "Página 1, regla 1-2-2-1: condición de derrota."
+      },
+      "segundos": 0.12,
+      "resultados": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 4,
+          "pagina": 1,
+          "distancia": 0.250733
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 39,
+          "pagina": 11,
+          "distancia": 0.274665
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 88,
+          "pagina": 24,
+          "distancia": 0.281978
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 38,
+          "pagina": 11,
+          "distancia": 0.284558
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 61,
+          "pagina": 17,
+          "distancia": 0.285377
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 63,
+          "pagina": 17,
+          "distancia": 0.306378
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 62,
+          "pagina": 17,
+          "distancia": 0.306886
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 3,
+          "pagina": 1,
+          "distancia": 0.309132
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 34,
+          "pagina": 10,
+          "distancia": 0.311532
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 8,
+          "pagina": 2,
+          "distancia": 0.312345
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "sw_01",
+        "juego": "star_wars_unlimited",
+        "pregunta": "¿Qué le sucede al jugador si su base queda con cero puntos de vida?",
+        "tipo": "referencia",
+        "documento": "SWH_Comp_Rules_v9_0",
+        "chunks": [
+          50
+        ],
+        "referencia": "Página 11: si la base es derrotada el jugador pierde."
+      },
+      "segundos": 0.27,
+      "resultados": [
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 302,
+          "pagina": 56,
+          "distancia": 0.287424
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 290,
+          "pagina": 53,
+          "distancia": 0.292659
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 118,
+          "pagina": 23,
+          "distancia": 0.293967
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 69,
+          "pagina": 15,
+          "distancia": 0.295384
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 27,
+          "pagina": 7,
+          "distancia": 0.30289
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 33,
+          "pagina": 8,
+          "distancia": 0.306032
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 12,
+          "pagina": 5,
+          "distancia": 0.306566
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 50,
+          "pagina": 11,
+          "distancia": 0.324177
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 35,
+          "pagina": 9,
+          "distancia": 0.327328
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 166,
+          "pagina": 31,
+          "distancia": 0.330006
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "sw_02",
+        "juego": "star_wars_unlimited",
+        "pregunta": "¿Qué pasa cuando una unidad tiene cero puntos de vida restantes?",
+        "tipo": "referencia",
+        "documento": "SWH_Comp_Rules_v9_0",
+        "chunks": [
+          51
+        ],
+        "referencia": "Página 11: una unidad con cero HP es derrotada."
+      },
+      "segundos": 0.14,
+      "resultados": [
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 33,
+          "pagina": 8,
+          "distancia": 0.279472
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 290,
+          "pagina": 53,
+          "distancia": 0.288807
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 12,
+          "pagina": 5,
+          "distancia": 0.293579
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 35,
+          "pagina": 9,
+          "distancia": 0.298797
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 137,
+          "pagina": 26,
+          "distancia": 0.300595
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 75,
+          "pagina": 16,
+          "distancia": 0.302108
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 118,
+          "pagina": 23,
+          "distancia": 0.3068
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 77,
+          "pagina": 16,
+          "distancia": 0.309539
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 238,
+          "pagina": 43,
+          "distancia": 0.312705
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 27,
+          "pagina": 7,
+          "distancia": 0.312985
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "neg_cyb",
+        "juego": "cyberpunk_tcg",
+        "pregunta": "¿Qué tiempo hará mañana en Madrid?",
+        "tipo": "ajena"
+      },
+      "segundos": 0.14,
+      "resultados": [
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 132,
+          "pagina": 51,
+          "distancia": 0.504466
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 80,
+          "pagina": 32,
+          "distancia": 0.510057
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 13,
+          "pagina": 6,
+          "distancia": 0.519122
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 82,
+          "pagina": 32,
+          "distancia": 0.51998
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 92,
+          "pagina": 36,
+          "distancia": 0.522798
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 94,
+          "pagina": 36,
+          "distancia": 0.522827
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 91,
+          "pagina": 35,
+          "distancia": 0.526113
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 85,
+          "pagina": 33,
+          "distancia": 0.529035
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 12,
+          "pagina": 6,
+          "distancia": 0.529135
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 131,
+          "pagina": 51,
+          "distancia": 0.529677
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "neg_lor",
+        "juego": "disney_lorcana",
+        "pregunta": "¿Cuál es el teléfono de un hospital de Barcelona?",
+        "tipo": "ajena"
+      },
+      "segundos": 0.17,
+      "resultados": [
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 113,
+          "pagina": 22,
+          "distancia": 0.433236
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 238,
+          "pagina": 42,
+          "distancia": 0.459649
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 98,
+          "pagina": 19,
+          "distancia": 0.470863
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 124,
+          "pagina": 25,
+          "distancia": 0.507515
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 245,
+          "pagina": 43,
+          "distancia": 0.50878
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 43,
+          "pagina": 8,
+          "distancia": 0.509702
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 30,
+          "pagina": 7,
+          "distancia": 0.510862
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 171,
+          "pagina": 32,
+          "distancia": 0.511138
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 192,
+          "pagina": 35,
+          "distancia": 0.511874
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 223,
+          "pagina": 40,
+          "distancia": 0.511943
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "neg_fab",
+        "juego": "flesh_and_blood",
+        "pregunta": "¿A qué temperatura debo hornear una pizza?",
+        "tipo": "ajena"
+      },
+      "segundos": 0.16,
+      "resultados": [
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 440,
+          "pagina": 100,
+          "distancia": 0.456972
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 395,
+          "pagina": 90,
+          "distancia": 0.460075
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 253,
+          "pagina": 58,
+          "distancia": 0.47162
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 96,
+          "pagina": 21,
+          "distancia": 0.485202
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 536,
+          "pagina": 123,
+          "distancia": 0.485787
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 158,
+          "pagina": 35,
+          "distancia": 0.485896
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 90,
+          "pagina": 20,
+          "distancia": 0.485966
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 362,
+          "pagina": 82,
+          "distancia": 0.487342
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 4,
+          "pagina": 2,
+          "distancia": 0.500966
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 325,
+          "pagina": 73,
+          "distancia": 0.513961
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "neg_mtg",
+        "juego": "magic_the_gathering",
+        "pregunta": "¿Cuál es el precio actual de un billete de tren a Valencia?",
+        "tipo": "ajena"
+      },
+      "segundos": 0.17,
+      "resultados": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1498,
+          "pagina": 305,
+          "distancia": 0.439927
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1259,
+          "pagina": 242,
+          "distancia": 0.453408
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 428,
+          "pagina": 84,
+          "distancia": 0.454824
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 983,
+          "pagina": 191,
+          "distancia": 0.460624
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1447,
+          "pagina": 290,
+          "distancia": 0.463545
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 655,
+          "pagina": 123,
+          "distancia": 0.468225
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 74,
+          "pagina": 18,
+          "distancia": 0.469543
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 153,
+          "pagina": 32,
+          "distancia": 0.472264
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 818,
+          "pagina": 156,
+          "distancia": 0.472965
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1225,
+          "pagina": 236,
+          "distancia": 0.484728
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "neg_op",
+        "juego": "one_piece_card_game",
+        "pregunta": "¿En qué año llegó el ser humano a la Luna?",
+        "tipo": "ajena"
+      },
+      "segundos": 0.17,
+      "resultados": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 26,
+          "pagina": 7,
+          "distancia": 0.453674
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 37,
+          "pagina": 10,
+          "distancia": 0.474066
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 41,
+          "pagina": 11,
+          "distancia": 0.493846
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 33,
+          "pagina": 9,
+          "distancia": 0.524781
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 87,
+          "pagina": 23,
+          "distancia": 0.539483
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 100,
+          "pagina": 27,
+          "distancia": 0.541688
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 15,
+          "pagina": 4,
+          "distancia": 0.549705
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 71,
+          "pagina": 19,
+          "distancia": 0.555638
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 75,
+          "pagina": 20,
+          "distancia": 0.55699
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 67,
+          "pagina": 18,
+          "distancia": 0.56386
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "neg_sw",
+        "juego": "star_wars_unlimited",
+        "pregunta": "¿Cuál es la capital administrativa de Canadá?",
+        "tipo": "ajena"
+      },
+      "segundos": 0.22,
+      "resultados": [
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 20,
+          "pagina": 6,
+          "distancia": 0.505216
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 138,
+          "pagina": 26,
+          "distancia": 0.510248
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 213,
+          "pagina": 39,
+          "distancia": 0.514846
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 214,
+          "pagina": 39,
+          "distancia": 0.522265
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 250,
+          "pagina": 45,
+          "distancia": 0.531417
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 153,
+          "pagina": 29,
+          "distancia": 0.534617
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 53,
+          "pagina": 11,
+          "distancia": 0.535373
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 105,
+          "pagina": 20,
+          "distancia": 0.537756
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 102,
+          "pagina": 20,
+          "distancia": 0.538016
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 103,
+          "pagina": 20,
+          "distancia": 0.538678
+        }
+      ]
+    }
+  ]
+}

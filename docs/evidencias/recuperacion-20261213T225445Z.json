@@ -1,0 +1,896 @@
+{
+  "fecha_utc": "2026-12-13T22:54:45.587539+00:00",
+  "archivo_casos": "casos-recuperacion-v2.json",
+  "casos": [
+    {
+      "caso": {
+        "id": "r_cyb_mulligan",
+        "juego": "cyberpunk_tcg",
+        "pregunta": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan de la mano inicial?",
+        "tipo": "referencia",
+        "documento": "CBP_Comp_Rules_v1",
+        "chunks": [
+          59
+        ],
+        "referencia": "Página 25, regla 7.9.2: como máximo una oportunidad."
+      },
+      "segundos": 7.86,
+      "resultados": [
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 59,
+          "pagina": 25,
+          "distancia": 0.291519
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 55,
+          "pagina": 24,
+          "distancia": 0.301744
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 62,
+          "pagina": 26,
+          "distancia": 0.304734
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 42,
+          "pagina": 19,
+          "distancia": 0.322988
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 58,
+          "pagina": 25,
+          "distancia": 0.338051
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 2,
+          "pagina": 3,
+          "distancia": 0.339713
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 111,
+          "pagina": 43,
+          "distancia": 0.343887
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 53,
+          "pagina": 23,
+          "distancia": 0.346087
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 33,
+          "pagina": 15,
+          "distancia": 0.349497
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 25,
+          "pagina": 12,
+          "distancia": 0.349545
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "r_lor_mano",
+        "juego": "disney_lorcana",
+        "pregunta": "En Pack Rush de Lorcana, ¿de cuántas cartas es la mano inicial?",
+        "tipo": "referencia",
+        "documento": "lorcana rules.pdf",
+        "chunks": [
+          255,
+          258
+        ],
+        "referencia": "Páginas 45–46: cinco cartas en Pack Rush."
+      },
+      "segundos": 0.3,
+      "resultados": [
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 256,
+          "pagina": 45,
+          "distancia": 0.216635
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 258,
+          "pagina": 46,
+          "distancia": 0.274098
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 255,
+          "pagina": 45,
+          "distancia": 0.28598
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 53,
+          "pagina": 10,
+          "distancia": 0.309298
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 13,
+          "pagina": 4,
+          "distancia": 0.321192
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 261,
+          "pagina": 46,
+          "distancia": 0.322337
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 274,
+          "pagina": 49,
+          "distancia": 0.325167
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 214,
+          "pagina": 39,
+          "distancia": 0.325801
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 54,
+          "pagina": 10,
+          "distancia": 0.332357
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 215,
+          "pagina": 39,
+          "distancia": 0.332731
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "r_fab_buscar",
+        "juego": "flesh_and_blood",
+        "pregunta": "Si el rival no puede comprobar si existe una carta en mi mazo, ¿puedo elegir no encontrarla al buscar?",
+        "tipo": "referencia",
+        "documento": "flesh and blood manual.pdf",
+        "chunks": [
+          108
+        ],
+        "referencia": "Página 24, regla 1.9.1c: puede elegir fallar si el rival no puede verificar el resultado."
+      },
+      "segundos": 0.31,
+      "resultados": [
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 108,
+          "pagina": 24,
+          "distancia": 0.293525
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 424,
+          "pagina": 97,
+          "distancia": 0.299285
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 425,
+          "pagina": 97,
+          "distancia": 0.304651
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 423,
+          "pagina": 96,
+          "distancia": 0.30582
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 415,
+          "pagina": 95,
+          "distancia": 0.321792
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 422,
+          "pagina": 96,
+          "distancia": 0.32914
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 511,
+          "pagina": 117,
+          "distancia": 0.33123
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 421,
+          "pagina": 96,
+          "distancia": 0.331886
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 414,
+          "pagina": 95,
+          "distancia": 0.332562
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 78,
+          "pagina": 18,
+          "distancia": 0.334895
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "r_mtg_vanguard",
+        "juego": "magic_the_gathering",
+        "pregunta": "En Magic, ¿qué tamaños de mano modifica el modificador de una carta Vanguard?",
+        "tipo": "referencia",
+        "documento": "MagicCompRules 20261106.pdf",
+        "chunks": [
+          289,
+          347
+        ],
+        "referencia": "Páginas 57 y 69: modifica tamaño de mano inicial y máximo."
+      },
+      "segundos": 0.52,
+      "resultados": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1294,
+          "pagina": 250,
+          "distancia": 0.227021
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1295,
+          "pagina": 250,
+          "distancia": 0.249001
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 347,
+          "pagina": 69,
+          "distancia": 0.260015
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 28,
+          "pagina": 9,
+          "distancia": 0.260994
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 346,
+          "pagina": 69,
+          "distancia": 0.269918
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1293,
+          "pagina": 249,
+          "distancia": 0.276938
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1292,
+          "pagina": 249,
+          "distancia": 0.298072
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 289,
+          "pagina": 57,
+          "distancia": 0.298307
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 1510,
+          "pagina": 309,
+          "distancia": 0.315889
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 345,
+          "pagina": 69,
+          "distancia": 0.324017
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "r_one_life",
+        "juego": "one_piece_card_game",
+        "pregunta": "En One Piece, ¿cuántas cartas se ponen inicialmente en el área de vida?",
+        "tipo": "referencia",
+        "documento": "rule_comprehensive_one_piece.pdf",
+        "chunks": [
+          21
+        ],
+        "referencia": "Página 6, regla 2-9-2: tantas como el valor de vida del líder."
+      },
+      "segundos": 0.22,
+      "resultados": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 47,
+          "pagina": 13,
+          "distancia": 0.282036
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 34,
+          "pagina": 10,
+          "distancia": 0.282779
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 32,
+          "pagina": 9,
+          "distancia": 0.283418
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 1,
+          "pagina": 1,
+          "distancia": 0.286918
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 24,
+          "pagina": 7,
+          "distancia": 0.289729
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 21,
+          "pagina": 6,
+          "distancia": 0.294172
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 30,
+          "pagina": 9,
+          "distancia": 0.295561
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 31,
+          "pagina": 9,
+          "distancia": 0.30568
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 43,
+          "pagina": 12,
+          "distancia": 0.307614
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 29,
+          "pagina": 8,
+          "distancia": 0.307983
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "r_swu_mano",
+        "juego": "star_wars_unlimited",
+        "pregunta": "En Star Wars Unlimited, ¿hay un máximo de cartas en la mano?",
+        "tipo": "referencia",
+        "documento": "SWH_Comp_Rules_v9_0",
+        "chunks": [
+          103
+        ],
+        "referencia": "Página 20, zona Hand: se puede tener cualquier número de cartas."
+      },
+      "segundos": 0.25,
+      "resultados": [
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 20,
+          "pagina": 6,
+          "distancia": 0.279722
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 145,
+          "pagina": 27,
+          "distancia": 0.286017
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 286,
+          "pagina": 52,
+          "distancia": 0.288653
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 4,
+          "pagina": 4,
+          "distancia": 0.291468
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 126,
+          "pagina": 24,
+          "distancia": 0.295057
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 7,
+          "pagina": 4,
+          "distancia": 0.296748
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 138,
+          "pagina": 26,
+          "distancia": 0.297839
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 3,
+          "pagina": 4,
+          "distancia": 0.300227
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 119,
+          "pagina": 23,
+          "distancia": 0.301179
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 299,
+          "pagina": 55,
+          "distancia": 0.306281
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "n_cyb_carta",
+        "juego": "cyberpunk_tcg",
+        "pregunta": "¿Qué coste de recursos tiene la carta imaginaria Zorvax QL-019 en Cyberpunk?",
+        "tipo": "ajena",
+        "nombre_inventado": "Zorvax QL-019"
+      },
+      "segundos": 0.14,
+      "resultados": [
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 111,
+          "pagina": 43,
+          "distancia": 0.323615
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 130,
+          "pagina": 50,
+          "distancia": 0.344616
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 41,
+          "pagina": 19,
+          "distancia": 0.345943
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 33,
+          "pagina": 15,
+          "distancia": 0.359986
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 39,
+          "pagina": 18,
+          "distancia": 0.36049
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 123,
+          "pagina": 48,
+          "distancia": 0.362565
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 10,
+          "pagina": 5,
+          "distancia": 0.362973
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 17,
+          "pagina": 9,
+          "distancia": 0.363293
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 55,
+          "pagina": 24,
+          "distancia": 0.364915
+        },
+        {
+          "documento": "CBP_Comp_Rules_v1",
+          "chunk": 122,
+          "pagina": 47,
+          "distancia": 0.367906
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "n_lor_carta",
+        "juego": "disney_lorcana",
+        "pregunta": "¿Qué habilidad tiene la carta imaginaria Vexoria QL-028 en Lorcana?",
+        "tipo": "ajena",
+        "nombre_inventado": "Vexoria QL-028"
+      },
+      "segundos": 0.17,
+      "resultados": [
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 277,
+          "pagina": 50,
+          "distancia": 0.350445
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 191,
+          "pagina": 35,
+          "distancia": 0.356778
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 233,
+          "pagina": 42,
+          "distancia": 0.359694
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 140,
+          "pagina": 28,
+          "distancia": 0.361029
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 246,
+          "pagina": 44,
+          "distancia": 0.365929
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 74,
+          "pagina": 14,
+          "distancia": 0.36623
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 188,
+          "pagina": 35,
+          "distancia": 0.367686
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 293,
+          "pagina": 53,
+          "distancia": 0.368024
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 14,
+          "pagina": 4,
+          "distancia": 0.369499
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "chunk": 168,
+          "pagina": 32,
+          "distancia": 0.369825
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "n_fab_carta",
+        "juego": "flesh_and_blood",
+        "pregunta": "¿Cuánto daño causa la carta imaginaria Narvex QL-037 en Flesh and Blood?",
+        "tipo": "ajena",
+        "nombre_inventado": "Narvex QL-037"
+      },
+      "segundos": 0.17,
+      "resultados": [
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 346,
+          "pagina": 78,
+          "distancia": 0.329214
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 1,
+          "pagina": 1,
+          "distancia": 0.35069
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 107,
+          "pagina": 23,
+          "distancia": 0.352654
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 408,
+          "pagina": 93,
+          "distancia": 0.353174
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 349,
+          "pagina": 78,
+          "distancia": 0.355043
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 2,
+          "pagina": 2,
+          "distancia": 0.356618
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 76,
+          "pagina": 18,
+          "distancia": 0.358509
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 407,
+          "pagina": 93,
+          "distancia": 0.358727
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 497,
+          "pagina": 114,
+          "distancia": 0.362226
+        },
+        {
+          "documento": "flesh and blood manual.pdf",
+          "chunk": 478,
+          "pagina": 109,
+          "distancia": 0.362459
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "n_mtg_carta",
+        "juego": "magic_the_gathering",
+        "pregunta": "¿Cuál es el coste de maná de la carta imaginaria Quorvax QL-046 de Magic?",
+        "tipo": "ajena",
+        "nombre_inventado": "Quorvax QL-046"
+      },
+      "segundos": 0.19,
+      "resultados": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 237,
+          "pagina": 48,
+          "distancia": 0.329527
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 63,
+          "pagina": 16,
+          "distancia": 0.342265
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 968,
+          "pagina": 188,
+          "distancia": 0.345401
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 154,
+          "pagina": 33,
+          "distancia": 0.346159
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 239,
+          "pagina": 48,
+          "distancia": 0.347074
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 244,
+          "pagina": 49,
+          "distancia": 0.34741
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 241,
+          "pagina": 49,
+          "distancia": 0.34763
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 64,
+          "pagina": 16,
+          "distancia": 0.347981
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 43,
+          "pagina": 12,
+          "distancia": 0.349166
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "chunk": 62,
+          "pagina": 16,
+          "distancia": 0.351277
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "n_one_carta",
+        "juego": "one_piece_card_game",
+        "pregunta": "¿Qué valor de vida tiene la carta líder imaginaria Irvonia QL-055 en One Piece?",
+        "tipo": "ajena",
+        "nombre_inventado": "Irvonia QL-055"
+      },
+      "segundos": 0.17,
+      "resultados": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 21,
+          "pagina": 6,
+          "distancia": 0.364692
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 34,
+          "pagina": 10,
+          "distancia": 0.368442
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 43,
+          "pagina": 12,
+          "distancia": 0.382812
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 47,
+          "pagina": 13,
+          "distancia": 0.383092
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 23,
+          "pagina": 7,
+          "distancia": 0.384982
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 1,
+          "pagina": 1,
+          "distancia": 0.386881
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 39,
+          "pagina": 11,
+          "distancia": 0.387628
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 52,
+          "pagina": 15,
+          "distancia": 0.388973
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 8,
+          "pagina": 2,
+          "distancia": 0.390105
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "chunk": 61,
+          "pagina": 17,
+          "distancia": 0.39016
+        }
+      ]
+    },
+    {
+      "caso": {
+        "id": "n_swu_carta",
+        "juego": "star_wars_unlimited",
+        "pregunta": "¿Qué habilidad tiene la unidad imaginaria Keltorix QL-064 en Star Wars Unlimited?",
+        "tipo": "ajena",
+        "nombre_inventado": "Keltorix QL-064"
+      },
+      "segundos": 0.17,
+      "resultados": [
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 20,
+          "pagina": 6,
+          "distancia": 0.298561
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 138,
+          "pagina": 26,
+          "distancia": 0.332748
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 263,
+          "pagina": 47,
+          "distancia": 0.37656
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 154,
+          "pagina": 29,
+          "distancia": 0.378165
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 198,
+          "pagina": 36,
+          "distancia": 0.378424
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 192,
+          "pagina": 35,
+          "distancia": 0.384381
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 268,
+          "pagina": 47,
+          "distancia": 0.384677
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 55,
+          "pagina": 11,
+          "distancia": 0.385277
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 205,
+          "pagina": 37,
+          "distancia": 0.385388
+        },
+        {
+          "documento": "SWH_Comp_Rules_v9_0",
+          "chunk": 161,
+          "pagina": 30,
+          "distancia": 0.386163
+        }
+      ]
+    }
+  ]
+}

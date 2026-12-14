@@ -34,7 +34,8 @@ Requisitos: Python 3.11, PostgreSQL compatible con pgvector y credenciales confi
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-verificados.txt
 Copy-Item .env.example .env
-# Edita .env con las credenciales y opciones propias; nunca lo subas al repositorio.
+# Edita .env y prepara la base y el corpus como indica la guía enlazada arriba.
+# Después inicia la aplicación; nunca subas .env al repositorio.
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
@@ -53,6 +54,8 @@ La batería de entrega pasó con 172 pruebas en local y se ejecuta en cada push 
 ## Despliegue, privacidad y costes
 
 La plantilla y scripts de AWS se encuentran en `despliegue/`. La arquitectura, comprobaciones, recursos en las tres plataformas, operaciones y límites están en [`docs/18-despliegue-costes.md`](docs/18-despliegue-costes.md). La instancia, el almacenamiento y otros servicios pueden generar cargos mientras permanezcan activos. No se ha podido verificar el saldo de créditos de AWS porque la política de la organización deniega la consulta.
+
+Como referencia histórica, se consultó para EC2 t3.small Linux en la región elegida un precio de 0,0216 USD/h (0,5184 USD por 24 horas) solo de cómputo, sin almacenamiento, red ni otros servicios. No es una factura ni una garantía del precio actual. Vertex, Neon y Langfuse tienen condiciones y costes propios.
 
 Borrar una conversación en PostgreSQL elimina transaccionalmente su historial, adjuntos y estado del grafo, pero no borra automáticamente trazas en Langfuse, copias de seguridad ni datos retenidos por otros proveedores. Consulta [`docs/16-acceso-privacidad-borrado.md`](docs/16-acceso-privacidad-borrado.md).
 

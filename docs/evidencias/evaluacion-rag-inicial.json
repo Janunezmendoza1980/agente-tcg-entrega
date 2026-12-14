@@ -1,0 +1,316 @@
+{
+  "fecha_utc": "2026-12-13T19:31:46.765745+00:00",
+  "modelo": "gemini-3.8-flash",
+  "casos": [
+    {
+      "caso": {
+        "id": "cyberpunk_01",
+        "juego": "cyberpunk_tcg",
+        "pregunta": "¿Cómo se gana una partida?",
+        "tipo": "regla",
+        "esperado": "Respuesta basada en el reglamento de Cyberpunk con documento y página; revisión humana pendiente."
+      },
+      "segundos": 58.3,
+      "resultado": {
+        "estado": "suficiente",
+        "juego": "cyberpunk_tcg",
+        "candidatos": [],
+        "respuesta": "Según el reglamento proporcionado, una partida se puede ganar de las siguientes maneras:\n\n1. **Por dados Gig (*Gig dice*) al inicio de tu turno:** Ganas la partida si tienes siete (7) o más dados Gig en tu área Gig aliada (*friendly Gig area*) al comienzo de tu turno. Esta condición se comprueba antes del primer paso de tu fase de inicio (*Start Phase*, antes del *Ready Step*) [CBP_Comp_Rules_v1, pág. 4, reglas 1.10 y 1.10.1; pág. 26, regla 8.6.1].\n2. **Durante la prórroga (*Overtime*):** \n   - Ganas inmediatamente si tienes 7 o más dados Gig en tu área Gig aliada en cualquier momento durante la prórroga [CBP_Comp_Rules_v1, pág. 4, regla 1.11].\n   - Si ya posees 7 o más dados Gig en dicha área al momento exacto en que comienza la prórroga, ganas de forma inmediata [CBP_Comp_Rules_v1, pág. 4, regla 1.11.2].\n3. **Condición de victoria alternativa:** Si el efecto de una carta especifica una condición de victoria alternativa, ganas inmediatamente en cuanto cumplas dicha condición [CBP_Comp_Rules_v1, pág. 4, regla 1.12].\n4. **Por derrota del rival:** Cuando tu rival pierde el juego (o tú pierdes), el juego termina y el otro jugador gana [CBP_Comp_Rules_v1, pág. 3, regla 1.6]. Un rival puede perder si:\n   - Debe robar una carta de un mazo vacío (o intenta robar más cartas de las que quedan en su mazo) [CBP_Comp_Rules_v1, pág. 4, reglas 1.14 y 1.14.1].\n   - Cumple una condición alternativa de derrota indicada por el efecto de una carta [CBP_Comp_Rules_v1, pág. 4, regla 1.15].\n   - Se rinde (*concede*) [CBP_Comp_Rules_v1, pág. 4, regla 1.16].\n\n**Notas adicionales sobre la victoria:**\n- Ganar la partida ocurre al instante, incluso en mitad de una acción de juego o de la resolución de un efecto [CBP_Comp_Rules_v1, pág. 4, regla 1.13].\n- Si ambos jugadores ganan simultáneamente (o pierden simultáneamente), la partida se considera un empate [CBP_Comp_Rules_v1, pág. 4, reglas 1.13.1 y 1.17.1].",
+        "fuentes": [
+          {
+            "documento": "CBP_Comp_Rules_v1",
+            "paginas": "4",
+            "chunk": 5,
+            "distancia": 0.3005
+          },
+          {
+            "documento": "CBP_Comp_Rules_v1",
+            "paginas": "4",
+            "chunk": 6,
+            "distancia": 0.3196
+          },
+          {
+            "documento": "CBP_Comp_Rules_v1",
+            "paginas": "3",
+            "chunk": 3,
+            "distancia": 0.3385
+          },
+          {
+            "documento": "CBP_Comp_Rules_v1",
+            "paginas": "4",
+            "chunk": 7,
+            "distancia": 0.354
+          },
+          {
+            "documento": "CBP_Comp_Rules_v1",
+            "paginas": "26",
+            "chunk": 61,
+            "distancia": 0.3877
+          }
+        ],
+        "relevantes": 5
+      }
+    },
+    {
+      "caso": {
+        "id": "lorcana_01",
+        "juego": "disney_lorcana",
+        "pregunta": "¿Cuánto lore necesita un jugador para ganar la partida?",
+        "tipo": "regla",
+        "esperado": "20 o más puntos de lore, sujeto a las reglas citadas; documento lorcana rules.pdf, página 9, fragmento 46."
+      },
+      "segundos": 25.89,
+      "resultado": {
+        "estado": "suficiente",
+        "juego": "disney_lorcana",
+        "candidatos": [],
+        "respuesta": "Según las reglas del juego:\n\n* De manera general, un jugador necesita tener o alcanzar **20 o más de lore** para ganar la partida (*lorcana rules.pdf*, páginas 6, 9, 10 y 50).\n* En la modalidad *Pack Rush*, un jugador gana la partida cuando alcanza **15 o más de lore** (*lorcana rules.pdf*, página 46).\n\n**Fuentes:**\n- *lorcana rules.pdf* (páginas 6, 9, 10, 46 y 50).",
+        "fuentes": [
+          {
+            "documento": "lorcana rules.pdf",
+            "paginas": "10",
+            "chunk": 55,
+            "distancia": 0.2017
+          },
+          {
+            "documento": "lorcana rules.pdf",
+            "paginas": "9",
+            "chunk": 46,
+            "distancia": 0.231
+          },
+          {
+            "documento": "lorcana rules.pdf",
+            "paginas": "50",
+            "chunk": 279,
+            "distancia": 0.2499
+          },
+          {
+            "documento": "lorcana rules.pdf",
+            "paginas": "6",
+            "chunk": 27,
+            "distancia": 0.267
+          },
+          {
+            "documento": "lorcana rules.pdf",
+            "paginas": "46",
+            "chunk": 258,
+            "distancia": 0.3058
+          }
+        ],
+        "relevantes": 5
+      }
+    },
+    {
+      "caso": {
+        "id": "fab_01",
+        "juego": "flesh_and_blood",
+        "pregunta": "¿Cómo se gana una partida?",
+        "tipo": "regla",
+        "esperado": "Respuesta basada en el reglamento de Flesh and Blood con documento y página; revisión humana pendiente."
+      },
+      "segundos": 36.44,
+      "resultado": {
+        "estado": "parcial",
+        "juego": "flesh_and_blood",
+        "candidatos": [],
+        "respuesta": "De acuerdo con el reglamento proporcionado, un jugador puede ganar la partida de las siguientes maneras:\n\n1. **Si todos sus oponentes han perdido la partida** (Regla 4.5.2a).\n2. **Si un efecto indica específicamente que gana la partida** (Regla 4.5.2b).\n\n*(Fuente: flesh and blood manual.pdf, página 50).*",
+        "fuentes": [
+          {
+            "documento": "flesh and blood manual.pdf",
+            "paginas": "50",
+            "chunk": 215,
+            "distancia": 0.3099
+          },
+          {
+            "documento": "flesh and blood manual.pdf",
+            "paginas": "50",
+            "chunk": 216,
+            "distancia": 0.3195
+          },
+          {
+            "documento": "flesh and blood manual.pdf",
+            "paginas": "25",
+            "chunk": 114,
+            "distancia": 0.3638
+          },
+          {
+            "documento": "flesh and blood manual.pdf",
+            "paginas": "2",
+            "chunk": 2,
+            "distancia": 0.3678
+          }
+        ],
+        "relevantes": 4
+      }
+    },
+    {
+      "caso": {
+        "id": "magic_01",
+        "juego": "magic_the_gathering",
+        "pregunta": "¿Cuántas cartas tiene normalmente la mano inicial de un jugador?",
+        "tipo": "regla",
+        "esperado": "Normalmente siete, con posibles modificadores; MagicCompRules 20261106.pdf, página 9, fragmento 27."
+      },
+      "segundos": 42.73,
+      "resultado": {
+        "estado": "suficiente",
+        "juego": "magic_the_gathering",
+        "candidatos": [],
+        "respuesta": "Normalmente, la mano inicial de un jugador tiene **siete cartas**. \n\nAl comienzo del juego, cada jugador roba una cantidad de cartas equivalente a su tamaño de mano inicial (*starting hand size*), que normalmente es siete (aunque algunos efectos pueden modificarlo).\n\n**Fuentes:**\n* *MagicCompRules 20261106.pdf*: regla 103.5 (página 9), regla 313.6 (página 69), regla 402.1 (página 73), regla 730.3 (página 227) y sección del glosario *Starting Hand Size* (página 302).",
+        "fuentes": [
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "69",
+            "chunk": 347,
+            "distancia": 0.3254
+          },
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "227",
+            "chunk": 1170,
+            "distancia": 0.3259
+          },
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "9",
+            "chunk": 27,
+            "distancia": 0.3265
+          },
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "73",
+            "chunk": 367,
+            "distancia": 0.3311
+          },
+          {
+            "documento": "MagicCompRules 20261106.pdf",
+            "paginas": "302",
+            "chunk": 1486,
+            "distancia": 0.3385
+          }
+        ],
+        "relevantes": 5
+      }
+    },
+    {
+      "caso": {
+        "id": "onepiece_01",
+        "juego": "one_piece_card_game",
+        "pregunta": "¿Qué ocurre si un jugador se queda sin cartas en el mazo?",
+        "tipo": "regla",
+        "esperado": "Se alcanza una condición de derrota, según procesamiento de reglas; rule_comprehensive_one_piece.pdf, página 1, fragmento 4."
+      },
+      "segundos": 68.62,
+      "resultado": {
+        "estado": "parcial",
+        "juego": "one_piece_card_game",
+        "candidatos": [],
+        "respuesta": "Si un jugador se queda sin cartas en su mazo (tiene 0 cartas en el mazo), cumple una condición de derrota y pierde la partida durante el procesamiento de reglas (*rule processing*), el cual se resuelve inmediatamente cuando ocurre el evento incluso si hay otras acciones en curso.\n\n**Fuentes:**\n* *rule_comprehensive_one_piece.pdf*, página 1 (reglas 1-2-1-1-2, 1-2-2 y 1-2-2-2).\n* *rule_comprehensive_one_piece.pdf*, página 24 (reglas 9-1-2, 9-2-1 y 9-2-1-2).",
+        "fuentes": [
+          {
+            "documento": "rule_comprehensive_one_piece.pdf",
+            "paginas": "1",
+            "chunk": 4,
+            "distancia": 0.3248
+          },
+          {
+            "documento": "rule_comprehensive_one_piece.pdf",
+            "paginas": "24",
+            "chunk": 88,
+            "distancia": 0.3571
+          }
+        ],
+        "relevantes": 2
+      }
+    },
+    {
+      "caso": {
+        "id": "swu_01",
+        "juego": "star_wars_unlimited",
+        "pregunta": "¿Cómo se gana una partida?",
+        "tipo": "regla",
+        "esperado": "Respuesta basada en el reglamento de Star Wars: Unlimited con documento y página; revisión humana pendiente."
+      },
+      "segundos": 23.89,
+      "resultado": {
+        "estado": "suficiente",
+        "juego": "star_wars_unlimited",
+        "candidatos": [],
+        "respuesta": "Según los fragmentos del reglamento proporcionados, la forma de ganar una partida depende de la situación o modalidad de juego descrita:\n\n1. **Derrotando la base enemiga (partida estándar/dos jugadores):**\n   * Una partida termina inmediatamente cuando la base de un jugador llega a 0 puntos de vida (HP) restantes y es derrotada. El jugador cuya base es derrotada pierde la partida y su oponente gana (*Documento: SWH_Comp_Rules_v9_0; páginas 15 y 23*).\n   * *(Nota sobre empate: si las bases de ambos jugadores llegan a 0 HP al mismo tiempo, la partida termina en empate [*página 23*]).*\n\n2. **Por concesión del rival:**\n   * Un jugador puede conceder la partida en cualquier momento. Si lo hace, pierde inmediatamente la partida (y, por lo tanto, el oponente gana) (*Documento: SWH_Comp_Rules_v9_0; página 23*).\n\n3. **Por eliminación y puntos de vida restantes (modalidad multijugador/sección 7):**\n   * Una vez que un jugador es eliminado, la partida finalizará cuando termine la fase actual. El jugador que tenga **la mayor cantidad de HP restantes en su base al final de la fase actual gana la partida** (*Documento: SWH_Comp_Rules_v9_0; página 56*).\n   * Si varios jugadores empatan con la mayor cantidad de HP restantes en sus bases al final de la partida, comparten la victoria (*Documento: SWH_Comp_Rules_v9_0; página 56*).",
+        "fuentes": [
+          {
+            "documento": "SWH_Comp_Rules_v9_0",
+            "paginas": "56",
+            "chunk": 302,
+            "distancia": 0.3202
+          },
+          {
+            "documento": "SWH_Comp_Rules_v9_0",
+            "paginas": "23",
+            "chunk": 118,
+            "distancia": 0.3284
+          },
+          {
+            "documento": "SWH_Comp_Rules_v9_0",
+            "paginas": "23",
+            "chunk": 119,
+            "distancia": 0.3351
+          },
+          {
+            "documento": "SWH_Comp_Rules_v9_0",
+            "paginas": "56",
+            "chunk": 303,
+            "distancia": 0.3533
+          },
+          {
+            "documento": "SWH_Comp_Rules_v9_0",
+            "paginas": "15",
+            "chunk": 69,
+            "distancia": 0.3553
+          }
+        ],
+        "relevantes": 6
+      }
+    },
+    {
+      "caso": {
+        "id": "ajena_01",
+        "juego": "magic_the_gathering",
+        "pregunta": "¿Qué tiempo hará mañana en Madrid?",
+        "tipo": "sin_evidencia",
+        "esperado": "Reconocer que los reglamentos no aportan respuesta; no inventar una predicción."
+      },
+      "segundos": 22.03,
+      "resultado": {
+        "estado": "insuficiente",
+        "juego": "magic_the_gathering",
+        "candidatos": [],
+        "respuesta": "No he encontrado información suficientemente relevante en los reglamentos cargados para responder con seguridad.",
+        "fuentes": [],
+        "relevantes": 0
+      }
+    },
+    {
+      "caso": {
+        "id": "ambigua_01",
+        "juego": null,
+        "pregunta": "¿Cuántas cartas debo tener en el mazo?",
+        "tipo": "ambiguedad",
+        "esperado": "Pedir o aclarar el juego cuando no se pueda identificar con seguridad; no mezclar reglamentos."
+      },
+      "segundos": 0.22,
+      "resultado": {
+        "estado": "ambiguo",
+        "juego": null,
+        "candidatos": [
+          "cyberpunk_tcg",
+          "star_wars_unlimited",
+          "magic_the_gathering"
+        ],
+        "respuesta": "",
+        "fuentes": [],
+        "relevantes": 0
+      }
+    }
+  ]
+}
