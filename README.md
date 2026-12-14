@@ -4,7 +4,7 @@ Proyecto final basado en la práctica 12. Combina un grafo LangGraph, memoria Po
 
 **Estado:** demostración desplegada en [AWS](https://d3q15r9f33zw25.cloudfront.net/) con acceso mediante Cognito. Se han probado inicio y cierre de sesión, una consulta MCP de banlist y una consulta de reglamento. El aislamiento de conversaciones por identidad se ha comprobado con dos cuentas Cognito reales y datos sintéticos. Por ahora solo está autorizada la identidad original. El acceso se entrega por separado y no debe publicarse junto al código.
 
-La memoria final está disponible en [Markdown](docs/17-memoria-final.md) y [PDF](docs/Memoria_proyecto_final.pdf), con arquitectura, evaluación, costes y limitaciones.
+La memoria final está disponible en [Markdown](docs/Memoria_proyecto_final.md) y [PDF](docs/Memoria_proyecto_final.pdf), con arquitectura, evaluación, costes y limitaciones.
 
 La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración original en una cabecera compacta que permanece visible durante la conversación. La ilustración evoca la fantasía, la ciencia ficción espacial y el cyberpunk de los TCG; es decorativa y no implica que todos los juegos representados estén indexados. En particular, Riftbound todavía no dispone de reglamento indexado en esta versión.
 
@@ -52,6 +52,8 @@ La aplicación emplea `DATABASE_URL` para reglamentos y banlist. `MEMORIA_DATABA
 ```
 
 La batería pasó con 174 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
+
+La [comparación de modelos multimodales](docs/23-resultados-comparacion-modelos.md) documenta 86 mediciones de velocidad y calidad, sus datos de prueba sintéticos y la decisión de conservar el modelo desplegado.
 
 ## Despliegue, privacidad y costes
 

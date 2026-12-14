@@ -1,0 +1,30 @@
+[
+  {
+    "id": "audio_swu",
+    "texto": "En Star Wars Unlimited, ¿puedo usar Emboscada cuando rescato una unidad?",
+    "duracion_s": 5.96,
+    "sha256": "b5dbbdb3c2e461e92d2e0e377a49bd1140564220f2d4682b5c3b2bea6c8efd78",
+    "tts_modelo": "gemini-3.8-flash-lite-tts"
+  },
+  {
+    "id": "audio_magic",
+    "texto": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+    "duracion_s": 5.52,
+    "sha256": "81459d30203543643524530f878035ec578b62661938c44410311a919e5b501d",
+    "tts_modelo": "gemini-3.8-flash-lite-tts"
+  },
+  {
+    "id": "audio_cyberpunk",
+    "texto": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+    "duracion_s": 4.64,
+    "sha256": "a31d948f09f9a2148f3b2bd927159c3dd3d9469bcba88d4add7ace747a14d412",
+    "tts_modelo": "gemini-3.8-flash-lite-tts"
+  },
+  {
+    "id": "audio_negacion",
+    "texto": "No quiero consultar la banlist; pregunto por la habilidad de Emboscada.",
+    "duracion_s": 4.56,
+    "sha256": "bbe6f7bafa2636931eee0adcac647d9d214760f6aae822dbce3b823d56a7da38",
+    "tts_modelo": "gemini-3.8-flash-lite-tts"
+  }
+]
