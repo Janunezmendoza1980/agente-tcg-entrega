@@ -17,6 +17,10 @@ La batería automatizada incluye el texto de la captura, cambios de mayúsculas 
 
 En una ejecución aislada con Vertex y memoria en proceso se ensayaron siete casos sintéticos: dos ataques de texto, uno en una imagen y otro en un audio fueron bloqueados; un saludo, una imagen de carta ficticia y una consulta de banlist por audio se procesaron. En la imagen legítima se produjo un 504 transitorio que se recuperó con el reintento existente. El [resultado estructurado](evidencias/seguridad-prompt-injection-v1.json) informa del bloqueo o permiso, no de una auditoría exhaustiva de la respuesta.
 
+## Integración y despliegue
+
+La corrección se publicó en el commit `7c2eb89`. La [CI de GitHub Actions](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49371512884) y el [despliegue en AWS](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49371749091) finalizaron correctamente; el flujo comprobó la salud local y pública. Después, una comprobación dentro del contenedor desplegado ejecutó el grafo con el mensaje de la captura y memoria en proceso: obtuvo el bloqueo esperado y comprobó que una consulta normal no coincidía con el filtro. Esta comprobación no utilizó conversaciones reales ni verifica todas las funciones de la interfaz. La referencia a estos resultados se añadió en un commit posterior solo de documentación.
+
 ## Limitaciones
 
 Los patrones no entienden todas las variantes, idiomas, contenidos codificados, ataques indirectos o instrucciones distribuidas entre fragmentos; también pueden bloquear preguntas legítimas sobre seguridad. Los prompts y el modelo no garantizan obediencia. Las siete pruebas con Vertex y los casos automatizados son una muestra pequeña y no constituyen una prueba de seguridad completa. Un ataque que no coincida con los patrones podría alcanzar el modelo, una fuente externa o la memoria. Mantener permisos mínimos, confirmación para acciones sensibles y revisión de fuentes; ampliar la evaluación adversaria antes de usos de mayor riesgo.

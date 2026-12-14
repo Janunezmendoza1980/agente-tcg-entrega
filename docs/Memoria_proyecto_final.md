@@ -107,6 +107,8 @@ La ruta directa llegó a parafrasear sus instrucciones internas cuando se le pid
 
 Se pasaron 189 pruebas locales y siete comprobaciones aisladas con Vertex y contenido sintético: cuatro ataques fueron bloqueados y tres entradas normales se procesaron. Las expresiones no cubren todos los ataques y pueden producir falsos positivos; los mensajes o adjuntos pueden seguir conservándose en el historial web, el estado o las trazas. Los prompts de esta aplicación son públicos en el repositorio y no se usan como protección de credenciales.
 
+La corrección se integró en el commit 7c2eb89; la [CI](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49371512884) y el [despliegue en AWS](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49371749091) terminaron correctamente. Una prueba sintética dentro del contenedor desplegado confirmó el bloqueo de la consulta de la captura sin usar conversaciones reales.
+
 ## 6. Evaluación y resultados
 
 ### 6.1 Dataset de Langfuse
