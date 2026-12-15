@@ -37,6 +37,7 @@ class Servicios:
     resumir: Callable[[str], str]
     voz: Callable[[str, Path], Path]
     contextualizar: Callable | None = None
+    investigacion_disponible: Callable[[], bool] | None = None
 
 
 # --------------------------------------------------
@@ -313,4 +314,5 @@ def servicios_reales():
         resumir=resumir,
         voz=lambda texto, destino: multimodal.sintetizar_voz(cliente, texto, destino),
         contextualizar=contextualizar,
+        investigacion_disponible=lambda: config.DEEP_RESEARCH_ENABLED and bool((config.GEMINI_API_KEY or '').strip()),
     )

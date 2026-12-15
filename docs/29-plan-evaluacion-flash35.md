@@ -1,0 +1,11 @@
+# Plan previo: Gemini 3.5 Flash frente al modelo actual
+
+Se comparará `gemini-3.5-flash` con `gemini-3.8-flash` en una copia aislada de la aplicación, manteniendo la configuración de producción y sin encender AWS. El candidato es la variante Flash, distinta de 3.5 Flash-Lite ya evaluada. Según [Google](https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash), admite texto, imagen y audio; la retirada está indicada para el 19 de mayo de 2027 o después. No se presupone que sea más rápido o exacto que el modelo actual.
+
+El diseño previsto contiene 88 mediciones secuenciales y pareadas con orden alterno: cinco casos de router, ocho del validador, tres imágenes y cuatro audios, dos repeticiones por modelo; tres consultas completas y un caso de seguimiento entre cartas por modelo. Se mantienen `thinking_budget=0`, los límites de salida y reintentos de la configuración desplegada, TTS y embeddings. Se registran duración, errores, códigos transitorios y tokens disponibles; se revisan manualmente imágenes, transcripciones y conclusiones. Las transcripciones de cartas oficiales y la conversación personal permanecen privadas.
+
+Solo se propondrá un cambio global si el candidato mejora al menos un 15 % la mediana de recorridos completos válidos, no añade errores técnicos definitivos ni falsas aceptaciones y no empeora atributos críticos de imágenes, audio, continuidad y respuestas respecto a la referencia. Si hay pruebas incompletas o resultados ambiguos, no se supondrá cumplido el criterio. Una muestra pequeña y reutilizada no garantiza calidad ni disponibilidad general. Los resultados y cualquier decisión se documentarán en la memoria.
+
+## Adaptación posterior al error 400
+
+La primera ejecución mostró que 3.5 Flash rechaza `thinking_budget=0` al analizar imágenes, aunque aceptó llamadas de texto. Tras observar ese error se comprobó que la imagen ficticia funciona con `thinking_level=MINIMAL`. Antes de la medición adaptada se decide repetir la batería en otra copia aislada, con `MINIMAL` para el candidato y la configuración original para 3.8 Flash; el audio conserva sus parámetros originales. Se registrarán por separado los resultados de la primera ejecución y los de la repetición. Esta adaptación se decidió después de ver un fallo y la evaluación sigue siendo exploratoria, no ciega ni independiente.

@@ -102,7 +102,7 @@ button[kind="primary"]:hover { background: #8b7cf4; border-color: #a99eff; color
 .tcg-footnote { color: #9da4ba; font-size: .78rem; line-height: 1.5; margin-top: .5rem; }
 .st-key-cabecera_tcg { position: relative; }
 .st-key-cabecera_tcg [data-testid="stElementContainer"]:has(.tcg-hero-title) { position: absolute; inset: 0; width: 100%; height: 110px; pointer-events: none; }
-.tcg-hero-title { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(90deg, #0d101588, #0d1015a8, #0d101588); color: #fff; font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.025em; text-shadow: 0 2px 12px #000; }
+.tcg-hero-title { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(90deg, #0d101544, #0d101570, #0d101544); color: #fff; font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.025em; text-shadow: 0 2px 12px #000; }
 section[data-testid="stSidebar"] [class*="st-key-abrir_"] button { border-radius: 9px; color: #c4c9dc; }
 section[data-testid="stSidebar"] [class*="st-key-abrir_"] button[kind="secondary"] { background: #242839; border: 1px solid #45415f; color: #f2f3fb; }
 section[data-testid="stSidebar"] [class*="st-key-abrir_"] button [data-testid="stIconMaterial"] { color: #a99eff; }

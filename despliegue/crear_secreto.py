@@ -33,7 +33,7 @@ client_secret=aws('cognito-idp','describe-user-pool-client','--user-pool-id',poo
 host=aws('cloudfront','get-distribution','--id',dist,'--query','Distribution.DomainName','--output','text')
 issuer='https://cognito-idp.eu-north-1.amazonaws.com/'+pool
 allowed=['GOOGLE_CLOUD_PROJECT','GOOGLE_CLOUD_LOCATION','USAR_VERTEX','GEMINI_API_KEY',
-         'MULTIMODAL_MODEL_ID','TTS_MODEL_ID','MODELO_GENERATIVO','DEEP_RESEARCH_AGENT_ID','VOZ_TTS',
+         'MULTIMODAL_MODEL_ID','TTS_MODEL_ID','MODELO_GENERATIVO','DEEP_RESEARCH_AGENT_ID','DEEP_RESEARCH_ENABLED','VOZ_TTS',
          'INVESTIGACION_MAX_INTENTOS','INVESTIGACION_MAX_SEGUNDOS','INVESTIGACION_INTERVALO',
          'MAX_INVESTIGACIONES_POR_HILO','LANGFUSE_PUBLIC_KEY','LANGFUSE_SECRET_KEY','LANGFUSE_BASE_URL']
 env={k:settings[k] for k in allowed if settings.get(k)}

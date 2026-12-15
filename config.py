@@ -41,6 +41,8 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 MEMORIA_BACKEND = os.getenv("MEMORIA_BACKEND", "sqlite").lower().strip()
 MEMORIA_DATABASE_URL = os.getenv("MEMORIA_DATABASE_URL") or DATABASE_URL
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+# Deep Research es opcional: se habilita expresamente para evitar gasto no previsto.
+DEEP_RESEARCH_ENABLED = os.getenv("DEEP_RESEARCH_ENABLED", "0").strip().lower() in {"1", "true", "yes", "si", "sí"}
 GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT")
 GOOGLE_CLOUD_LOCATION = os.getenv("GOOGLE_CLOUD_LOCATION", "global")
 # Como en la P11: si hay proyecto, Vertex AI con ADC; USAR_VERTEX=0 fuerza

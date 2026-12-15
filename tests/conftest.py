@@ -92,6 +92,7 @@ def servicios_falsos(decisiones=None, estados_inv=None, **cambios):
             "restricciones": [{"estado": "prohibida", "formato": "Modern", "fuente": "https://example.test", "consultado": "2026-12-10"}],
         },
         investigacion_iniciar=iniciar,
+        investigacion_disponible=lambda: True,
         investigacion_esperar=esperar,
         resumir=lambda texto: "Una. Dos. Tres. Cuatro. Cinco.",
         voz=voz,

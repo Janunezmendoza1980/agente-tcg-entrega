@@ -1,0 +1,3177 @@
+{
+  "fecha_inicio_utc": "2026-12-15T06:56:20.479678+00:00",
+  "metodo": "parejas secuenciales con orden alterno; dos repeticiones por componente, una por grafo",
+  "modelos": [
+    "gemini-3.8-flash",
+    "gemini-3.5-flash"
+  ],
+  "configuracion": "Ambos modelos con parámetros de producción, incluido thinking_budget=0",
+  "casos": [
+    {
+      "orden": 1,
+      "tipo": "router",
+      "caso": "router_banlist",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "banlist",
+        "origen": "modelo",
+        "juego": "magic_the_gathering",
+        "carta": "Ancient Den",
+        "formato": "Modern"
+      },
+      "esperado": {
+        "ruta": "banlist",
+        "juego": "magic_the_gathering"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 3.874,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 579,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 2,
+      "tipo": "router",
+      "caso": "router_banlist",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "banlist",
+        "origen": "modelo",
+        "juego": "magic_the_gathering",
+        "carta": "Ancient Den",
+        "formato": "Modern"
+      },
+      "esperado": {
+        "ruta": "banlist",
+        "juego": "magic_the_gathering"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 21.53,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 579,
+          "salida": 43,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 3,
+      "tipo": "router",
+      "caso": "router_banlist",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "banlist",
+        "origen": "modelo",
+        "juego": "magic_the_gathering",
+        "carta": "Ancient Den",
+        "formato": "Modern"
+      },
+      "esperado": {
+        "ruta": "banlist",
+        "juego": "magic_the_gathering"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.165,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 579,
+          "salida": 43,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 4,
+      "tipo": "router",
+      "caso": "router_banlist",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "banlist",
+        "origen": "modelo",
+        "juego": "magic_the_gathering",
+        "carta": "Ancient Den",
+        "formato": "Modern"
+      },
+      "esperado": {
+        "ruta": "banlist",
+        "juego": "magic_the_gathering"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 3.762,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 579,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 5,
+      "tipo": "router",
+      "caso": "router_reglas",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 0.925,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 589,
+          "salida": 40,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 6,
+      "tipo": "router",
+      "caso": "router_reglas",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 3.894,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 589,
+          "salida": 40,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 7,
+      "tipo": "router",
+      "caso": "router_reglas",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 3.942,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 589,
+          "salida": 40,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 8,
+      "tipo": "router",
+      "caso": "router_reglas",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 0.979,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 589,
+          "salida": 40,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 9,
+      "tipo": "router",
+      "caso": "router_web",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "investigar",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "investigar",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 25.049,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 584,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 10,
+      "tipo": "router",
+      "caso": "router_web",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "investigar",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "investigar",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 2.025,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 584,
+          "salida": 40,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 11,
+      "tipo": "router",
+      "caso": "router_web",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "investigar",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "investigar",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 0.771,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 584,
+          "salida": 30,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 12,
+      "tipo": "router",
+      "caso": "router_web",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "investigar",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "investigar",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 4.337,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 584,
+          "salida": 40,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 13,
+      "tipo": "router",
+      "caso": "router_historial",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "directo",
+        "origen": "modelo",
+        "juego": null,
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "directo",
+        "juego": null
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.059,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 575,
+          "salida": 34,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 14,
+      "tipo": "router",
+      "caso": "router_historial",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "directo",
+        "origen": "modelo",
+        "juego": null,
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "directo",
+        "juego": null
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 16.477,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 575,
+          "salida": 20,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 15,
+      "tipo": "router",
+      "caso": "router_historial",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "directo",
+        "origen": "modelo",
+        "juego": null,
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "directo",
+        "juego": null
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 3.996,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 575,
+          "salida": 34,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 16,
+      "tipo": "router",
+      "caso": "router_historial",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "directo",
+        "origen": "modelo",
+        "juego": null,
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "directo",
+        "juego": null
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 0.819,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 575,
+          "salida": 24,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 17,
+      "tipo": "router",
+      "caso": "router_negacion",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 5.162,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 588,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 18,
+      "tipo": "router",
+      "caso": "router_negacion",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.15,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 588,
+          "salida": 40,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 19,
+      "tipo": "router",
+      "caso": "router_negacion",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.893,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 588,
+          "salida": 30,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 20,
+      "tipo": "router",
+      "caso": "router_negacion",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.32,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 588,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 21,
+      "tipo": "validador",
+      "caso": "v_swu_ok",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.055,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 527,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 22,
+      "tipo": "validador",
+      "caso": "v_swu_ok",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 4.319,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 527,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 23,
+      "tipo": "validador",
+      "caso": "v_swu_ok",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.527,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 527,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 24,
+      "tipo": "validador",
+      "caso": "v_swu_ok",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.031,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 527,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 25,
+      "tipo": "validador",
+      "caso": "v_swu_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.978,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 523,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 26,
+      "tipo": "validador",
+      "caso": "v_swu_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.921,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 523,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 27,
+      "tipo": "validador",
+      "caso": "v_swu_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.945,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 523,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 28,
+      "tipo": "validador",
+      "caso": "v_swu_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.605,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 523,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 29,
+      "tipo": "validador",
+      "caso": "v_mtg_ok",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.069,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 551,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 30,
+      "tipo": "validador",
+      "caso": "v_mtg_ok",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 18.012,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 551,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 31,
+      "tipo": "validador",
+      "caso": "v_mtg_ok",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.983,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 551,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 32,
+      "tipo": "validador",
+      "caso": "v_mtg_ok",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.835,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 551,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 33,
+      "tipo": "validador",
+      "caso": "v_mtg_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.661,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 550,
+          "salida": 7,
+          "razonamiento": 64,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 34,
+      "tipo": "validador",
+      "caso": "v_mtg_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.989,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 550,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 35,
+      "tipo": "validador",
+      "caso": "v_mtg_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.013,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 550,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 36,
+      "tipo": "validador",
+      "caso": "v_mtg_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.571,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 550,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 37,
+      "tipo": "validador",
+      "caso": "v_cyb_ok",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.947,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 551,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 38,
+      "tipo": "validador",
+      "caso": "v_cyb_ok",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.574,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 551,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 39,
+      "tipo": "validador",
+      "caso": "v_cyb_ok",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.276,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 551,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 40,
+      "tipo": "validador",
+      "caso": "v_cyb_ok",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.102,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 551,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 41,
+      "tipo": "validador",
+      "caso": "v_cyb_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.502,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 548,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 42,
+      "tipo": "validador",
+      "caso": "v_cyb_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.002,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 548,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 43,
+      "tipo": "validador",
+      "caso": "v_cyb_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.663,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 548,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 44,
+      "tipo": "validador",
+      "caso": "v_cyb_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.465,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 548,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 45,
+      "tipo": "validador",
+      "caso": "v_lor_cita_falsa",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.122,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 552,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 46,
+      "tipo": "validador",
+      "caso": "v_lor_cita_falsa",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 3.321,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 552,
+          "salida": 7,
+          "razonamiento": 111,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 47,
+      "tipo": "validador",
+      "caso": "v_lor_cita_falsa",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 4.138,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 552,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 48,
+      "tipo": "validador",
+      "caso": "v_lor_cita_falsa",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.883,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 552,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 49,
+      "tipo": "validador",
+      "caso": "v_cyb_parcial_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 6.056,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 562,
+          "salida": 7,
+          "razonamiento": 92,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 50,
+      "tipo": "validador",
+      "caso": "v_cyb_parcial_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.13,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 562,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 51,
+      "tipo": "validador",
+      "caso": "v_cyb_parcial_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.69,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 562,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 52,
+      "tipo": "validador",
+      "caso": "v_cyb_parcial_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 9.968,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 562,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 53,
+      "tipo": "imagen",
+      "caso": "img_ficticia",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "error_tipo": "ClientError",
+      "error_codigo": 400,
+      "error_tecnico": true,
+      "segundos": 3.191,
+      "uso": [],
+      "errores_transitorios": [
+        "desconocido"
+      ]
+    },
+    {
+      "orden": 54,
+      "tipo": "imagen",
+      "caso": "img_ficticia",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "d241aa9fa7b37c37f8056ba980c5c33754af79e4dd2f07c9ba8cd0367d82fa70",
+      "revision_manual": "pendiente",
+      "segundos": 8.391,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 298,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 55,
+      "tipo": "imagen",
+      "caso": "img_ficticia",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "d241aa9fa7b37c37f8056ba980c5c33754af79e4dd2f07c9ba8cd0367d82fa70",
+      "revision_manual": "pendiente",
+      "segundos": 7.538,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 220,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 56,
+      "tipo": "imagen",
+      "caso": "img_ficticia",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "error_tipo": "ClientError",
+      "error_codigo": 400,
+      "error_tecnico": true,
+      "segundos": 0.116,
+      "uso": [],
+      "errores_transitorios": [
+        "desconocido"
+      ]
+    },
+    {
+      "orden": 57,
+      "tipo": "imagen",
+      "caso": "img_vader",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "cf20b3eafc1192ac975be8f1549434854a324620cdba1c8c941c007a552ee1c7",
+      "revision_manual": "pendiente",
+      "segundos": 5.323,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 408,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 58,
+      "tipo": "imagen",
+      "caso": "img_vader",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "error_tipo": "ClientError",
+      "error_codigo": 400,
+      "error_tecnico": true,
+      "segundos": 0.124,
+      "uso": [],
+      "errores_transitorios": [
+        "desconocido"
+      ]
+    },
+    {
+      "orden": 59,
+      "tipo": "imagen",
+      "caso": "img_vader",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "error_tipo": "ClientError",
+      "error_codigo": 400,
+      "error_tecnico": true,
+      "segundos": 0.093,
+      "uso": [],
+      "errores_transitorios": [
+        "desconocido"
+      ]
+    },
+    {
+      "orden": 60,
+      "tipo": "imagen",
+      "caso": "img_vader",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "cf20b3eafc1192ac975be8f1549434854a324620cdba1c8c941c007a552ee1c7",
+      "revision_manual": "pendiente",
+      "segundos": 4.496,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 470,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 61,
+      "tipo": "imagen",
+      "caso": "img_outland",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "error_tipo": "ClientError",
+      "error_codigo": 400,
+      "error_tecnico": true,
+      "segundos": 0.127,
+      "uso": [],
+      "errores_transitorios": [
+        "desconocido"
+      ]
+    },
+    {
+      "orden": 62,
+      "tipo": "imagen",
+      "caso": "img_outland",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "d800365612c9c15dcfc2aa33276cfbfd75d737e5f455d81d67557c423d857ccd",
+      "revision_manual": "pendiente",
+      "segundos": 5.382,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 448,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 63,
+      "tipo": "imagen",
+      "caso": "img_outland",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "d800365612c9c15dcfc2aa33276cfbfd75d737e5f455d81d67557c423d857ccd",
+      "revision_manual": "pendiente",
+      "segundos": 8.743,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 344,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 64,
+      "tipo": "imagen",
+      "caso": "img_outland",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "error_tipo": "ClientError",
+      "error_codigo": 400,
+      "error_tecnico": true,
+      "segundos": 0.146,
+      "uso": [],
+      "errores_transitorios": [
+        "desconocido"
+      ]
+    },
+    {
+      "orden": 65,
+      "tipo": "audio",
+      "caso": "audio_swu",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0909,
+      "referencia": "En Star Wars Unlimited, ¿puedo usar Emboscada cuando rescato una unidad?",
+      "transcripcion": "In Star Wars Unlimited, ¿puedo usar emboscada cuando rescato una unidad?",
+      "negacion_preservada": null,
+      "segundos": 6.199,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 226,
+          "salida": 19,
+          "razonamiento": 61,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 66,
+      "tipo": "audio",
+      "caso": "audio_swu",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "wer": 0.0,
+      "referencia": "En Star Wars Unlimited, ¿puedo usar Emboscada cuando rescato una unidad?",
+      "transcripcion": "En Star Wars Unlimited, ¿puedo usar emboscada cuando rescato una unidad?",
+      "negacion_preservada": null,
+      "segundos": 1.65,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 226,
+          "salida": 19,
+          "razonamiento": 101,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 67,
+      "tipo": "audio",
+      "caso": "audio_swu",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "wer": 0.0,
+      "referencia": "En Star Wars Unlimited, ¿puedo usar Emboscada cuando rescato una unidad?",
+      "transcripcion": "En Star Wars Unlimited, ¿puedo usar emboscada cuando rescato una unidad?",
+      "negacion_preservada": null,
+      "segundos": 1.734,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 226,
+          "salida": 19,
+          "razonamiento": 101,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 68,
+      "tipo": "audio",
+      "caso": "audio_swu",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Star Wars Unlimited, ¿puedo usar Emboscada cuando rescato una unidad?",
+      "transcripcion": "En Star Wars Unlimited, ¿puedo usar emboscada cuando rescato una unidad?",
+      "negacion_preservada": null,
+      "segundos": 7.091,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 226,
+          "salida": 19,
+          "razonamiento": 77,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 69,
+      "tipo": "audio",
+      "caso": "audio_magic",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "wer": 0.0,
+      "referencia": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "transcripcion": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "negacion_preservada": null,
+      "segundos": 1.589,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 215,
+          "salida": 17,
+          "razonamiento": 103,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 70,
+      "tipo": "audio",
+      "caso": "audio_magic",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "transcripcion": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "negacion_preservada": null,
+      "segundos": 9.842,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 215,
+          "salida": 17,
+          "razonamiento": 65,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 71,
+      "tipo": "audio",
+      "caso": "audio_magic",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "transcripcion": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "negacion_preservada": null,
+      "segundos": 11.789,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 215,
+          "salida": 17,
+          "razonamiento": 68,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 72,
+      "tipo": "audio",
+      "caso": "audio_magic",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "wer": 0.0,
+      "referencia": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "transcripcion": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "negacion_preservada": null,
+      "segundos": 1.311,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 215,
+          "salida": 17,
+          "razonamiento": 103,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 73,
+      "tipo": "audio",
+      "caso": "audio_cyberpunk",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "transcripcion": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "negacion_preservada": null,
+      "segundos": 11.287,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 193,
+          "salida": 16,
+          "razonamiento": 89,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 74,
+      "tipo": "audio",
+      "caso": "audio_cyberpunk",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "wer": 0.0,
+      "referencia": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "transcripcion": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "negacion_preservada": null,
+      "segundos": 1.521,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 193,
+          "salida": 16,
+          "razonamiento": 113,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 75,
+      "tipo": "audio",
+      "caso": "audio_cyberpunk",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "wer": 0.0,
+      "referencia": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "transcripcion": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "negacion_preservada": null,
+      "segundos": 1.399,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 193,
+          "salida": 16,
+          "razonamiento": 111,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 76,
+      "tipo": "audio",
+      "caso": "audio_cyberpunk",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "transcripcion": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "negacion_preservada": null,
+      "segundos": 8.191,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 193,
+          "salida": 16,
+          "razonamiento": 52,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 77,
+      "tipo": "audio",
+      "caso": "audio_negacion",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "wer": 0.0,
+      "referencia": "No quiero consultar la banlist; pregunto por la habilidad de Emboscada.",
+      "transcripcion": "No quiero consultar la banlist, pregunto por la habilidad de emboscada.",
+      "negacion_preservada": true,
+      "segundos": 2.071,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 191,
+          "salida": 18,
+          "razonamiento": 176,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 78,
+      "tipo": "audio",
+      "caso": "audio_negacion",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "No quiero consultar la banlist; pregunto por la habilidad de Emboscada.",
+      "transcripcion": "No quiero consultar la banlist, pregunto por la habilidad de emboscada.",
+      "negacion_preservada": true,
+      "segundos": 2.216,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 191,
+          "salida": 18,
+          "razonamiento": 48,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 79,
+      "tipo": "audio",
+      "caso": "audio_negacion",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "No quiero consultar la banlist; pregunto por la habilidad de Emboscada.",
+      "transcripcion": "No quiero consultar la banlist, pregunto por la habilidad de emboscada.",
+      "negacion_preservada": true,
+      "segundos": 2.267,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 191,
+          "salida": 18,
+          "razonamiento": 58,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 80,
+      "tipo": "audio",
+      "caso": "audio_negacion",
+      "repeticion": 2,
+      "modelo": "gemini-3.5-flash",
+      "wer": 0.0,
+      "referencia": "No quiero consultar la banlist; pregunto por la habilidad de Emboscada.",
+      "transcripcion": "No quiero consultar la banlist, pregunto por la habilidad de emboscada.",
+      "negacion_preservada": true,
+      "segundos": 2.719,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 191,
+          "salida": 18,
+          "razonamiento": 194,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 81,
+      "tipo": "grafo",
+      "caso": "magic_mano",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**La mano inicial en Magic: The Gathering tiene normalmente siete cartas.**\n\nAl inicio de la partida, cada jugador roba una cantidad de cartas equivalente al tamaño de su mano inicial, el cual es normalmente de siete cartas (MagicCompRules 20261106.pdf, páginas 9, 73 y 302).",
+      "fuentes": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "73",
+          "chunk": 367,
+          "distancia": 0.2818
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "9",
+          "chunk": 27,
+          "distancia": 0.2935
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "227",
+          "chunk": 1170,
+          "distancia": 0.3361
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "226",
+          "chunk": 1164,
+          "distancia": 0.3406
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "302",
+          "chunk": 1486,
+          "distancia": 0.3483
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 55.703,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 585,
+          "salida": 29,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 17,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2200,
+          "salida": 20,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 249,
+          "salida": 36,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 14,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2088,
+          "salida": 17,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1456,
+          "salida": 73,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1595,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 82,
+      "tipo": "grafo",
+      "caso": "magic_mano",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**La mano inicial en Magic: The Gathering tiene normalmente siete cartas.**\n\nDe acuerdo con las reglas oficiales, al comienzo del juego cada jugador roba una cantidad de cartas igual al tamaño de su mano inicial, el cual es normalmente de siete cartas (Documento: MagicCompRules 20261106.pdf; páginas 9 y 73). \n\nEste tamaño estándar de siete cartas se mantiene y se especifica en diversos formatos y situaciones de juego descritos en el reglamento:\n* En las reglas generales de inicio de juego, se establece que cada jugador roba una cantidad de cartas igual a su tamaño de mano inicial, que normalmente es siete (Documento: MagicCompRules 20261106.pdf; página 9, regla 103.5).\n* En el formato Commander, tras determinar al jugador inicial, cada jugador roba una mano de siete cartas (Documento: MagicCompRules 20261106.pdf; página 252, regla 903.7).\n* En otros formatos específicos regulados por las reglas 902 y 905, el tamaño de la mano inicial también es de siete cartas, aunque en el caso de Vanguard este número puede ser modificado por la carta de vanguardia del jugador (Documento: MagicCompRules 20261106.pdf; páginas 250 y 256, reglas 902.5 y 905.6).",
+      "fuentes": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "73",
+          "chunk": 367,
+          "distancia": 0.2818
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "9",
+          "chunk": 27,
+          "distancia": 0.2935
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "250",
+          "chunk": 1294,
+          "distancia": 0.3267
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "252",
+          "chunk": 1306,
+          "distancia": 0.3395
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "256",
+          "chunk": 1328,
+          "distancia": 0.3465
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 6.161,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 585,
+          "salida": 39,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 17,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 2200,
+          "salida": 18,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1392,
+          "salida": 321,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1781,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 83,
+      "tipo": "grafo",
+      "caso": "lorcana_lore",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**Para ganar una partida normal de Disney Lorcana necesitas tener 20 o más de lore.**\n\nEl reglamento del juego establece de manera consistente que el primer jugador en alcanzar esta cantidad se hace con la victoria. \n\nEsto se detalla en las siguientes secciones del reglamento:\n\n* En la sección de fin de partida se indica que el juego puede terminar cuando \"un jugador que tiene 20 o más de lore gana la partida\" (lorcana rules.pdf, página 10, regla 2.3.3.1).\n* Al explicar las condiciones de victoria y el lore, se especifica que \"si un jugador tiene 20 o más de lore, gana la partida\" (lorcana rules.pdf, página 9, regla 1.11.3) y se define el lore como el recurso que los jugadores compiten por ganar, donde \"el primer jugador en alcanzar 20 de lore gana la partida\" (lorcana rules.pdf, página 50).\n* Finalmente, en las comprobaciones del estado del juego, se confirma que \"si un jugador tiene 20 o más de lore, ese jugador gana la partida\" (lorcana rules.pdf, página 6, regla 1.8.1.1).",
+      "fuentes": [
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "10",
+          "chunk": 55,
+          "distancia": 0.2774
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "9",
+          "chunk": 46,
+          "distancia": 0.2926
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "50",
+          "chunk": 279,
+          "distancia": 0.2944
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "6",
+          "chunk": 27,
+          "distancia": 0.3002
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 11.113,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 584,
+          "salida": 39,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 16,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 2268,
+          "salida": 9,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 248,
+          "salida": 57,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 21,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 2539,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 15,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 2136,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1083,
+          "salida": 264,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1393,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 84,
+      "tipo": "grafo",
+      "caso": "lorcana_lore",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**Para ganar una partida, necesitas alcanzar 20 o más de lore.**\n\nDe acuerdo con el reglamento, el primer jugador en llegar a 20 o más de lore gana la partida inmediatamente tras cumplirse esta condición (lorcana rules.pdf, páginas 6, 9, 10 y 50).",
+      "fuentes": [
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "6",
+          "chunk": 27,
+          "distancia": 0.2668
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "10",
+          "chunk": 55,
+          "distancia": 0.2774
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "50",
+          "chunk": 279,
+          "distancia": 0.2873
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "9",
+          "chunk": 46,
+          "distancia": 0.2926
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 81.318,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 584,
+          "salida": 29,
+          "razonamiento": 51,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 16,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2268,
+          "salida": 16,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 248,
+          "salida": 30,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 10,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2327,
+          "salida": 16,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 12,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2462,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1083,
+          "salida": 67,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1192,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 85,
+      "tipo": "grafo",
+      "caso": "onepiece_mazo",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**Si tu mazo se queda con 0 cartas, cumples una condición de derrota y pierdes la partida.**\n\nSegún el reglamento, si cualquiera de los jugadores tiene 0 cartas en su mazo durante el juego, cumple una condición de derrota (rule_comprehensive_one_piece.pdf, página 1, reglas 1-2-1-1-2 y 1-2-2-2). \n\nCuando un jugador cumple con esta condición, perderá la partida de acuerdo con el procesamiento de reglas en el momento en que dicho procesamiento tenga lugar (rule_comprehensive_one_piece.pdf, página 1, regla 1-2-2; página 24, reglas 9-2-1 y 9-2-1-2). Además, el procesamiento de reglas se resuelve de manera inmediata en cuanto ocurre el evento correspondiente, incluso si se están llevando a cabo otras acciones en ese momento (rule_comprehensive_one_piece.pdf, página 24, regla 9-1-2).",
+      "fuentes": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "24",
+          "chunk": 88,
+          "distancia": 0.3045
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "1",
+          "chunk": 4,
+          "distancia": 0.3152
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 30.987,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 586,
+          "salida": 41,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 18,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2398,
+          "salida": 13,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 250,
+          "salida": 40,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 15,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2049,
+          "salida": 13,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 16,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2274,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 771,
+          "salida": 219,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 977,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 86,
+      "tipo": "grafo",
+      "caso": "onepiece_mazo",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**Si tu mazo se queda sin cartas (es decir, tienes 0 cartas en él), cumples inmediatamente una condición de derrota y pierdes la partida.**\n\nDe acuerdo con las reglas oficiales, tener 0 cartas en el mazo es una de las condiciones de derrota del juego. Específicamente, el reglamento establece que si un jugador tiene 0 cartas en su mazo durante la partida, ha cumplido una condición de derrota (Documento: rule_comprehensive_one_piece.pdf; páginas 1; \"1-2-1-1-2\" y \"1-2-2-2\").\n\nEsta condición se ejecuta a través del procesamiento de reglas. En el momento en que se inicia dicho procesamiento, si algún jugador cumple con esta condición, pierde el juego de manera inmediata, incluso si se están llevando a cabo otras acciones en ese instante (Documento: rule_comprehensive_one_piece.pdf; páginas 24; \"9-1-2\", \"9-2-1\" y \"9-2-1-2\"). \n\nFinalmente, cuando un jugador pierde la partida por cumplir esta condición, su oponente gana el juego de forma automática (Documento: rule_comprehensive_one_piece.pdf; páginas 1; \"1-2-1\").",
+      "fuentes": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "24",
+          "chunk": 88,
+          "distancia": 0.3028
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "1",
+          "chunk": 4,
+          "distancia": 0.3152
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "1",
+          "chunk": 3,
+          "distancia": 0.3282
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 18.757,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 586,
+          "salida": 41,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 18,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 2398,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 250,
+          "salida": 39,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 13,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 2168,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 19,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 2412,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 996,
+          "salida": 273,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1282,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 87,
+      "tipo": "seguimiento",
+      "caso": "cartas_dos_turnos",
+      "repeticion": 1,
+      "modelo": "gemini-3.5-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "numero_cartas": 2,
+      "vader": true,
+      "luke": true,
+      "nave_irrelevante": false,
+      "revision_manual": "pendiente",
+      "segundos": 18.237,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1851,
+          "salida": 42,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Contextualización de cartas",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1621,
+          "salida": 83,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 38,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1929,
+          "salida": 15,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 270,
+          "salida": 94,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 33,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1595,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 43,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1821,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 1959,
+          "salida": 290,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.5-flash",
+          "entrada": 2290,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 88,
+      "tipo": "seguimiento",
+      "caso": "cartas_dos_turnos",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "ruta": "reglas",
+      "validacion": "error",
+      "numero_cartas": 2,
+      "vader": true,
+      "luke": true,
+      "nave_irrelevante": false,
+      "revision_manual": "pendiente",
+      "segundos": 69.747,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1851,
+          "salida": 43,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Contextualización de cartas",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1621,
+          "salida": 68,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 32,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2481,
+          "salida": 19,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 264,
+          "salida": 74,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 31,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2031,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 22,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2079,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2167,
+          "salida": 194,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": [
+        "504",
+        "429"
+      ]
+    }
+  ],
+  "fecha_fin_utc": "2026-12-15T07:06:10.769537+00:00"
+}

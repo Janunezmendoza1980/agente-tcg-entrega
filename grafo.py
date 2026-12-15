@@ -39,6 +39,10 @@ from seguridad_prompt import MENSAJE_BLOQUEO, MARCA_HISTORIAL, intento_inyeccion
 from contexto_cartas import cartas_anteriores, cartas_actuales
 
 AFIRMATIVOS = {"s", "si", "sí", "y", "yes", "ok", "vale"}
+INVESTIGACION_NO_DISPONIBLE = (
+    'La investigación web está desactivada o no está configurada para controlar los costes. '
+    'Puedo ayudarte con los reglamentos y la banlist disponibles.'
+)
 
 
 class Estado(TypedDict, total=False):
@@ -85,6 +89,12 @@ def _en_curso(estado):
 
 
 def construir_grafo(s: Servicios, checkpointer=None):
+
+    def investigacion_disponible():
+        try:
+            return callable(s.investigacion_disponible) and s.investigacion_disponible() is True
+        except Exception:
+            return False
 
     # ------------------------------------------------------------------
     # NODOS
@@ -311,10 +321,13 @@ def construir_grafo(s: Servicios, checkpointer=None):
         respuesta = res.respuesta
 
         if res.estado == "insuficiente":
-            respuesta += (
-                " Si quieres, pídeme que lo investigue en la web: es una "
-                "investigación real, tarda varios minutos y consume presupuesto."
-            )
+            if investigacion_disponible():
+                respuesta += (
+                    " Si quieres, pídeme que lo investigue en la web: es una "
+                    "investigación real, tarda varios minutos y consume presupuesto."
+                )
+            else:
+                respuesta += " La investigación web está desactivada para controlar los costes."
 
         return {
             "respuesta": respuesta,
@@ -382,6 +395,9 @@ def construir_grafo(s: Servicios, checkpointer=None):
     def confirmar(estado):
         """Pausa el grafo y pide permiso humano antes de gastar."""
 
+        if not investigacion_disponible():
+            return {'confirmado': False, 'respuesta': INVESTIGACION_NO_DISPONIBLE}
+
         lanzadas = estado.get("investigaciones_lanzadas", 0)
 
         if lanzadas >= ajustes.MAX_INVESTIGACIONES_POR_HILO:
@@ -418,6 +434,9 @@ def construir_grafo(s: Servicios, checkpointer=None):
         if _en_curso(estado):
             return {}
 
+        if not investigacion_disponible():
+            return {'error': INVESTIGACION_NO_DISPONIBLE, 'respuesta': INVESTIGACION_NO_DISPONIBLE}
+
         try:
             id_interaccion = s.investigacion_iniciar(
                 estado["consulta"],
@@ -452,6 +471,9 @@ def construir_grafo(s: Servicios, checkpointer=None):
                     "No hay ninguna investigación lanzada en esta conversación."
                 )
             }
+
+        if not investigacion_disponible():
+            return {'respuesta': INVESTIGACION_NO_DISPONIBLE}
 
         est = s.investigacion_esperar(id_interaccion)
 
