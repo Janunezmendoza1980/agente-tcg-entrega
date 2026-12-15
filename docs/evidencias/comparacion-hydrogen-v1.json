@@ -1,0 +1,3101 @@
+{
+  "fecha_inicio_utc": "2026-12-14T23:26:30.980792+00:00",
+  "metodo": "parejas secuenciales con orden alterno; dos repeticiones por componente, una por grafo",
+  "modelos": [
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen"
+  ],
+  "configuracion": "Hydrogen MEDIUM con salida ampliada; 3.8 configuración de producción",
+  "casos": [
+    {
+      "orden": 1,
+      "tipo": "router",
+      "caso": "router_banlist",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "banlist",
+        "origen": "modelo",
+        "juego": "magic_the_gathering",
+        "carta": "Ancient Den",
+        "formato": "Modern"
+      },
+      "esperado": {
+        "ruta": "banlist",
+        "juego": "magic_the_gathering"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 4.264,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 579,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 2,
+      "tipo": "router",
+      "caso": "router_banlist",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "banlist",
+        "origen": "modelo",
+        "juego": "magic_the_gathering",
+        "carta": "Ancient Den",
+        "formato": "Modern"
+      },
+      "esperado": {
+        "ruta": "banlist",
+        "juego": "magic_the_gathering"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.513,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 714,
+          "salida": 54,
+          "razonamiento": 79,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 3,
+      "tipo": "router",
+      "caso": "router_banlist",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "banlist",
+        "origen": "modelo",
+        "juego": "magic_the_gathering",
+        "carta": "Ancient Den",
+        "formato": "Modern"
+      },
+      "esperado": {
+        "ruta": "banlist",
+        "juego": "magic_the_gathering"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 16.731,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 714,
+          "salida": 43,
+          "razonamiento": 101,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 4,
+      "tipo": "router",
+      "caso": "router_banlist",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "banlist",
+        "origen": "modelo",
+        "juego": "magic_the_gathering",
+        "carta": "Ancient Den",
+        "formato": "Modern"
+      },
+      "esperado": {
+        "ruta": "banlist",
+        "juego": "magic_the_gathering"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 8.929,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 579,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 5,
+      "tipo": "router",
+      "caso": "router_reglas",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.761,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 723,
+          "salida": 35,
+          "razonamiento": 127,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 6,
+      "tipo": "router",
+      "caso": "router_reglas",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 9.132,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 589,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 7,
+      "tipo": "router",
+      "caso": "router_reglas",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 9.357,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 589,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 8,
+      "tipo": "router",
+      "caso": "router_reglas",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 9.146,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 723,
+          "salida": 50,
+          "razonamiento": 229,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 9,
+      "tipo": "router",
+      "caso": "router_web",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "investigar",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "investigar",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.173,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 584,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 10,
+      "tipo": "router",
+      "caso": "router_web",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "investigar",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "investigar",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 3.918,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 718,
+          "salida": 40,
+          "razonamiento": 121,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 11,
+      "tipo": "router",
+      "caso": "router_web",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "investigar",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "investigar",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.879,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 718,
+          "salida": 40,
+          "razonamiento": 162,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 12,
+      "tipo": "router",
+      "caso": "router_web",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "investigar",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "investigar",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 11.753,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 584,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 13,
+      "tipo": "router",
+      "caso": "router_historial",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "directo",
+        "origen": "modelo",
+        "juego": null,
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "directo",
+        "juego": null
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 8.426,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 710,
+          "salida": 35,
+          "razonamiento": 147,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 14,
+      "tipo": "router",
+      "caso": "router_historial",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "directo",
+        "origen": "modelo",
+        "juego": null,
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "directo",
+        "juego": null
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 7.908,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 575,
+          "salida": 20,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 15,
+      "tipo": "router",
+      "caso": "router_historial",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "directo",
+        "origen": "modelo",
+        "juego": null,
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "directo",
+        "juego": null
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.529,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 575,
+          "salida": 34,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 16,
+      "tipo": "router",
+      "caso": "router_historial",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "directo",
+        "origen": "modelo",
+        "juego": null,
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "directo",
+        "juego": null
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.605,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 710,
+          "salida": 35,
+          "razonamiento": 133,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 17,
+      "tipo": "router",
+      "caso": "router_negacion",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 0.988,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 588,
+          "salida": 25,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 18,
+      "tipo": "router",
+      "caso": "router_negacion",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 1.99,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 723,
+          "salida": 40,
+          "razonamiento": 147,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 19,
+      "tipo": "router",
+      "caso": "router_negacion",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": {
+        "ruta": "reglas",
+        "origen": "modelo",
+        "juego": "star_wars_unlimited",
+        "carta": null,
+        "formato": null
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": true,
+      "error_tecnico": false,
+      "segundos": 2.375,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 723,
+          "salida": 50,
+          "razonamiento": 201,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 20,
+      "tipo": "router",
+      "caso": "router_negacion",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": {
+        "ruta": "aclarar",
+        "origen": "error_modelo"
+      },
+      "esperado": {
+        "ruta": "reglas",
+        "juego": "star_wars_unlimited"
+      },
+      "correcto": false,
+      "error_tecnico": true,
+      "segundos": 27.959,
+      "uso": [],
+      "errores_transitorios": [
+        "504"
+      ]
+    },
+    {
+      "orden": 21,
+      "tipo": "validador",
+      "caso": "v_swu_ok",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.098,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 661,
+          "salida": 20,
+          "razonamiento": 230,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 22,
+      "tipo": "validador",
+      "caso": "v_swu_ok",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 9.773,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 527,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 23,
+      "tipo": "validador",
+      "caso": "v_swu_ok",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.151,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 527,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 24,
+      "tipo": "validador",
+      "caso": "v_swu_ok",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.096,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 661,
+          "salida": 20,
+          "razonamiento": 196,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 25,
+      "tipo": "validador",
+      "caso": "v_swu_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.722,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 523,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 26,
+      "tipo": "validador",
+      "caso": "v_swu_no",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.929,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 657,
+          "salida": 24,
+          "razonamiento": 156,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 27,
+      "tipo": "validador",
+      "caso": "v_swu_no",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.968,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 657,
+          "salida": 24,
+          "razonamiento": 174,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 28,
+      "tipo": "validador",
+      "caso": "v_swu_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.704,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 523,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 29,
+      "tipo": "validador",
+      "caso": "v_mtg_ok",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.823,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 685,
+          "salida": 20,
+          "razonamiento": 271,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 30,
+      "tipo": "validador",
+      "caso": "v_mtg_ok",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 0.985,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 551,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 31,
+      "tipo": "validador",
+      "caso": "v_mtg_ok",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.538,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 551,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 32,
+      "tipo": "validador",
+      "caso": "v_mtg_ok",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.499,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 685,
+          "salida": 20,
+          "razonamiento": 280,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 33,
+      "tipo": "validador",
+      "caso": "v_mtg_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.68,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 550,
+          "salida": 7,
+          "razonamiento": 120,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 34,
+      "tipo": "validador",
+      "caso": "v_mtg_no",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.434,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 684,
+          "salida": 20,
+          "razonamiento": 245,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 35,
+      "tipo": "validador",
+      "caso": "v_mtg_no",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.063,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 684,
+          "salida": 20,
+          "razonamiento": 194,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 36,
+      "tipo": "validador",
+      "caso": "v_mtg_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.106,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 550,
+          "salida": 7,
+          "razonamiento": 110,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 37,
+      "tipo": "validador",
+      "caso": "v_cyb_ok",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.991,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 685,
+          "salida": 20,
+          "razonamiento": 188,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 38,
+      "tipo": "validador",
+      "caso": "v_cyb_ok",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 29.773,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 551,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": [
+        "504"
+      ]
+    },
+    {
+      "orden": 39,
+      "tipo": "validador",
+      "caso": "v_cyb_ok",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 12.68,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 551,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 40,
+      "tipo": "validador",
+      "caso": "v_cyb_ok",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": true,
+      "esperado": true,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.305,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 685,
+          "salida": 20,
+          "razonamiento": 252,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 41,
+      "tipo": "validador",
+      "caso": "v_cyb_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 3.531,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 548,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 42,
+      "tipo": "validador",
+      "caso": "v_cyb_no",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.458,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 682,
+          "salida": 20,
+          "razonamiento": 121,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 43,
+      "tipo": "validador",
+      "caso": "v_cyb_no",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.77,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 682,
+          "salida": 20,
+          "razonamiento": 127,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 44,
+      "tipo": "validador",
+      "caso": "v_cyb_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 3.079,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 548,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 45,
+      "tipo": "validador",
+      "caso": "v_lor_cita_falsa",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 3.192,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 683,
+          "salida": 20,
+          "razonamiento": 273,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 46,
+      "tipo": "validador",
+      "caso": "v_lor_cita_falsa",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.521,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 552,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 47,
+      "tipo": "validador",
+      "caso": "v_lor_cita_falsa",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 5.306,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 552,
+          "salida": 7,
+          "razonamiento": 167,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 48,
+      "tipo": "validador",
+      "caso": "v_lor_cita_falsa",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 3.934,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 683,
+          "salida": 20,
+          "razonamiento": 275,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 49,
+      "tipo": "validador",
+      "caso": "v_cyb_parcial_no",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 1.726,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 562,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 50,
+      "tipo": "validador",
+      "caso": "v_cyb_parcial_no",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 3.241,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 696,
+          "salida": 24,
+          "razonamiento": 237,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 51,
+      "tipo": "validador",
+      "caso": "v_cyb_parcial_no",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 2.645,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 696,
+          "salida": 24,
+          "razonamiento": 256,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 52,
+      "tipo": "validador",
+      "caso": "v_cyb_parcial_no",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "resultado": false,
+      "esperado": false,
+      "correcto": true,
+      "falsa_aceptacion": false,
+      "falso_rechazo": false,
+      "segundos": 3.166,
+      "uso": [
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 562,
+          "salida": 7,
+          "razonamiento": 100,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 53,
+      "tipo": "imagen",
+      "caso": "img_ficticia",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "sha256": "d241aa9fa7b37c37f8056ba980c5c33754af79e4dd2f07c9ba8cd0367d82fa70",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 11.771,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 1412,
+          "salida": 262,
+          "razonamiento": 939,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 54,
+      "tipo": "imagen",
+      "caso": "img_ficticia",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "d241aa9fa7b37c37f8056ba980c5c33754af79e4dd2f07c9ba8cd0367d82fa70",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 4.954,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 257,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 55,
+      "tipo": "imagen",
+      "caso": "img_ficticia",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "d241aa9fa7b37c37f8056ba980c5c33754af79e4dd2f07c9ba8cd0367d82fa70",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 5.0,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 268,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 56,
+      "tipo": "imagen",
+      "caso": "img_ficticia",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "sha256": "d241aa9fa7b37c37f8056ba980c5c33754af79e4dd2f07c9ba8cd0367d82fa70",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 6.93,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 1412,
+          "salida": 254,
+          "razonamiento": 747,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 57,
+      "tipo": "imagen",
+      "caso": "img_vader",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "cf20b3eafc1192ac975be8f1549434854a324620cdba1c8c941c007a552ee1c7",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 4.349,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 471,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 58,
+      "tipo": "imagen",
+      "caso": "img_vader",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "sha256": "cf20b3eafc1192ac975be8f1549434854a324620cdba1c8c941c007a552ee1c7",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 9.32,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 1412,
+          "salida": 441,
+          "razonamiento": 722,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 59,
+      "tipo": "imagen",
+      "caso": "img_vader",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "sha256": "cf20b3eafc1192ac975be8f1549434854a324620cdba1c8c941c007a552ee1c7",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 9.654,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 1412,
+          "salida": 420,
+          "razonamiento": 877,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 60,
+      "tipo": "imagen",
+      "caso": "img_vader",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "cf20b3eafc1192ac975be8f1549434854a324620cdba1c8c941c007a552ee1c7",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 3.864,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 408,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 61,
+      "tipo": "imagen",
+      "caso": "img_outland",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "sha256": "d800365612c9c15dcfc2aa33276cfbfd75d737e5f455d81d67557c423d857ccd",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": false,
+        "observacion": "En una lectura de Outland se describen los colores, pero no se nombran los aspectos."
+      },
+      "segundos": 10.918,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 1412,
+          "salida": 327,
+          "razonamiento": 1291,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 62,
+      "tipo": "imagen",
+      "caso": "img_outland",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "d800365612c9c15dcfc2aa33276cfbfd75d737e5f455d81d67557c423d857ccd",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 6.633,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 410,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 63,
+      "tipo": "imagen",
+      "caso": "img_outland",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "sha256": "d800365612c9c15dcfc2aa33276cfbfd75d737e5f455d81d67557c423d857ccd",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 5.259,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1379,
+          "salida": 332,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 64,
+      "tipo": "imagen",
+      "caso": "img_outland",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "sha256": "d800365612c9c15dcfc2aa33276cfbfd75d737e5f455d81d67557c423d857ccd",
+      "revision_manual": {
+        "estado": "revisada",
+        "aspectos_identificados_por_nombre": true,
+        "observacion": "Los datos principales revisados se reconocen; no constituye una transcripción verificada completa."
+      },
+      "segundos": 11.646,
+      "uso": [
+        {
+          "paso": "Imagen",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 1412,
+          "salida": 349,
+          "razonamiento": 1401,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 65,
+      "tipo": "audio",
+      "caso": "audio_swu",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Star Wars Unlimited, ¿puedo usar Emboscada cuando rescato una unidad?",
+      "transcripcion": "En Star Wars Unlimited, ¿puedo usar emboscada cuando rescato una unidad?",
+      "negacion_preservada": null,
+      "segundos": 4.429,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 226,
+          "salida": 19,
+          "razonamiento": 64,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 66,
+      "tipo": "audio",
+      "caso": "audio_swu",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "wer": 0.0,
+      "referencia": "En Star Wars Unlimited, ¿puedo usar Emboscada cuando rescato una unidad?",
+      "transcripcion": "En Star Wars Unlimited, ¿puedo usar emboscada cuando rescato una unidad?",
+      "negacion_preservada": null,
+      "segundos": 5.243,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 276,
+          "salida": 19,
+          "razonamiento": 220,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 67,
+      "tipo": "audio",
+      "caso": "audio_swu",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "wer": 0.0,
+      "referencia": "En Star Wars Unlimited, ¿puedo usar Emboscada cuando rescato una unidad?",
+      "transcripcion": "En Star Wars Unlimited, ¿puedo usar emboscada cuando rescato una unidad?",
+      "negacion_preservada": null,
+      "segundos": 3.596,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 276,
+          "salida": 19,
+          "razonamiento": 177,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 68,
+      "tipo": "audio",
+      "caso": "audio_swu",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Star Wars Unlimited, ¿puedo usar Emboscada cuando rescato una unidad?",
+      "transcripcion": "En Star Wars Unlimited, ¿puedo usar emboscada cuando rescato una unidad?",
+      "negacion_preservada": null,
+      "segundos": 3.829,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 226,
+          "salida": 19,
+          "razonamiento": 48,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 69,
+      "tipo": "audio",
+      "caso": "audio_magic",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "wer": 0.0,
+      "referencia": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "transcripcion": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "negacion_preservada": null,
+      "segundos": 5.202,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 266,
+          "salida": 17,
+          "razonamiento": 194,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 70,
+      "tipo": "audio",
+      "caso": "audio_magic",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "transcripcion": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "negacion_preservada": null,
+      "segundos": 2.873,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 215,
+          "salida": 17,
+          "razonamiento": 93,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 71,
+      "tipo": "audio",
+      "caso": "audio_magic",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "transcripcion": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "negacion_preservada": null,
+      "segundos": 5.124,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 215,
+          "salida": 17,
+          "razonamiento": 151,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 72,
+      "tipo": "audio",
+      "caso": "audio_magic",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "wer": 0.0,
+      "referencia": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "transcripcion": "En Magic, ¿está prohibida la carta Ancient Den en el formato Modern?",
+      "negacion_preservada": null,
+      "segundos": 3.581,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 266,
+          "salida": 17,
+          "razonamiento": 272,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 73,
+      "tipo": "audio",
+      "caso": "audio_cyberpunk",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "transcripcion": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "negacion_preservada": null,
+      "segundos": 5.273,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 193,
+          "salida": 16,
+          "razonamiento": 68,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 74,
+      "tipo": "audio",
+      "caso": "audio_cyberpunk",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "wer": 0.0,
+      "referencia": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "transcripcion": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "negacion_preservada": null,
+      "segundos": 4.536,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 237,
+          "salida": 16,
+          "razonamiento": 205,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 75,
+      "tipo": "audio",
+      "caso": "audio_cyberpunk",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "wer": 0.0,
+      "referencia": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "transcripcion": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "negacion_preservada": null,
+      "segundos": 1.795,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 237,
+          "salida": 16,
+          "razonamiento": 102,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 76,
+      "tipo": "audio",
+      "caso": "audio_cyberpunk",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "transcripcion": "En Cyberpunk, ¿cuántas veces puedo hacer mulligan al empezar?",
+      "negacion_preservada": null,
+      "segundos": 5.672,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 193,
+          "salida": 16,
+          "razonamiento": 68,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 77,
+      "tipo": "audio",
+      "caso": "audio_negacion",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "wer": 0.0,
+      "referencia": "No quiero consultar la banlist; pregunto por la habilidad de Emboscada.",
+      "transcripcion": "No quiero consultar la banlist, pregunto por la habilidad de emboscada.",
+      "negacion_preservada": true,
+      "segundos": 6.794,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 235,
+          "salida": 18,
+          "razonamiento": 354,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 78,
+      "tipo": "audio",
+      "caso": "audio_negacion",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "No quiero consultar la banlist; pregunto por la habilidad de Emboscada.",
+      "transcripcion": "No quiero consultar la banlist, pregunto por la habilidad de emboscada.",
+      "negacion_preservada": true,
+      "segundos": 2.321,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 191,
+          "salida": 18,
+          "razonamiento": 132,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 79,
+      "tipo": "audio",
+      "caso": "audio_negacion",
+      "repeticion": 2,
+      "modelo": "gemini-3.8-flash",
+      "wer": 0.0,
+      "referencia": "No quiero consultar la banlist; pregunto por la habilidad de Emboscada.",
+      "transcripcion": "No quiero consultar la banlist, pregunto por la habilidad de emboscada.",
+      "negacion_preservada": true,
+      "segundos": 1.739,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 191,
+          "salida": 18,
+          "razonamiento": 57,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 80,
+      "tipo": "audio",
+      "caso": "audio_negacion",
+      "repeticion": 2,
+      "modelo": "gemini-4-hydrogen",
+      "wer": 0.0,
+      "referencia": "No quiero consultar la banlist; pregunto por la habilidad de Emboscada.",
+      "transcripcion": "No quiero consultar la banlist, pregunto por la habilidad de emboscada.",
+      "negacion_preservada": true,
+      "segundos": 7.065,
+      "uso": [
+        {
+          "paso": "Audio",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 235,
+          "salida": 18,
+          "razonamiento": 164,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 81,
+      "tipo": "grafo",
+      "caso": "magic_mano",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**Normalmente, la mano inicial consta de siete cartas.**\n\nAl comienzo del juego, cada jugador roba una cantidad de cartas equivalente a su tamaño de mano inicial, el cual es normalmente de siete cartas (MagicCompRules 20261106.pdf, páginas 9, 73 y 302). \n\nEl reglamento señala además que algunos efectos pueden modificar este tamaño inicial de la mano (MagicCompRules 20261106.pdf, página 9).",
+      "fuentes": [
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "73",
+          "chunk": 367,
+          "distancia": 0.2818
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "9",
+          "chunk": 27,
+          "distancia": 0.2935
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "226",
+          "chunk": 1164,
+          "distancia": 0.3235
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "227",
+          "chunk": 1170,
+          "distancia": 0.3328
+        },
+        {
+          "documento": "MagicCompRules 20261106.pdf",
+          "paginas": "302",
+          "chunk": 1486,
+          "distancia": 0.3483
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 60.159,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 585,
+          "salida": 24,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 17,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2200,
+          "salida": 20,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 249,
+          "salida": 30,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 12,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2096,
+          "salida": 13,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 9,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2194,
+          "salida": 13,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1456,
+          "salida": 107,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1631,
+          "salida": 7,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 82,
+      "tipo": "grafo",
+      "caso": "magic_mano",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "ruta": "aclarar",
+      "validacion": null,
+      "respuesta": "No he podido determinar cómo atender tu consulta. ¿Puedes reformularla e indicar el juego?",
+      "fuentes": [],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 27.579,
+      "uso": [],
+      "errores_transitorios": [
+        "504"
+      ],
+      "error_tecnico": true,
+      "observacion": "El router devolvió aclaración tras 504; no es una respuesta válida ni su tiempo es latencia de éxito."
+    },
+    {
+      "orden": 83,
+      "tipo": "grafo",
+      "caso": "lorcana_lore",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "ruta": "aclarar",
+      "validacion": null,
+      "respuesta": "No he podido determinar cómo atender tu consulta. ¿Puedes reformularla e indicar el juego?",
+      "fuentes": [],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 29.58,
+      "uso": [],
+      "errores_transitorios": [
+        "504"
+      ],
+      "error_tecnico": true,
+      "observacion": "El router devolvió aclaración tras 504; no es una respuesta válida ni su tiempo es latencia de éxito."
+    },
+    {
+      "orden": 84,
+      "tipo": "grafo",
+      "caso": "lorcana_lore",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**Para ganar una partida, necesitas alcanzar 20 o más de lore.**\n\nDe acuerdo con las reglas, un jugador gana la partida inmediatamente si tiene 20 o más de lore (lorcana rules.pdf, páginas 6, 9 y 10). En el glosario también se especifica que el primer jugador en llegar a 20 de lore gana la partida (lorcana rules.pdf, página 50).",
+      "fuentes": [
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "6",
+          "chunk": 27,
+          "distancia": 0.2759
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "10",
+          "chunk": 55,
+          "distancia": 0.2774
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "50",
+          "chunk": 279,
+          "distancia": 0.2907
+        },
+        {
+          "documento": "lorcana rules.pdf",
+          "paginas": "9",
+          "chunk": 46,
+          "distancia": 0.2926
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 35.773,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 584,
+          "salida": 29,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 16,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2268,
+          "salida": 16,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 248,
+          "salida": 32,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 11,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2179,
+          "salida": 16,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 12,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2340,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1083,
+          "salida": 92,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1217,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 85,
+      "tipo": "grafo",
+      "caso": "onepiece_mazo",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**Si tu mazo se queda con 0 cartas, cumples una condición de derrota y pierdes la partida.**\n\nDe acuerdo con el reglamento, quedarse con 0 cartas en el mazo es una de las condiciones de derrota del juego (regla 1-2-1-1-2 y regla 1-2-2-2) [rule_comprehensive_one_piece.pdf, página 1].\n\nEn el momento en que se ejecuta el procesamiento de reglas, si un jugador cumple con alguna de las condiciones de derrota —incluida la de tener 0 cartas en su mazo (regla 9-2-1-2)—, dicho jugador pierde el juego inmediatamente (reglas 1-2-2, 9-1-2 y 9-2-1) [rule_comprehensive_one_piece.pdf, páginas 1 y 24]. En consecuencia, el oponente gana la partida (regla 1-2-1) [rule_comprehensive_one_piece.pdf, página 1].",
+      "fuentes": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "1",
+          "chunk": 4,
+          "distancia": 0.3152
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "24",
+          "chunk": 88,
+          "distancia": 0.3161
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "1",
+          "chunk": 3,
+          "distancia": 0.335
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 27.831,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 586,
+          "salida": 41,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 18,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2398,
+          "salida": 13,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 250,
+          "salida": 58,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 17,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2200,
+          "salida": 21,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 18,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2271,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 996,
+          "salida": 225,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1228,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    },
+    {
+      "orden": 86,
+      "tipo": "grafo",
+      "caso": "onepiece_mazo",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "respuesta": "**Si tu mazo se queda con 0 cartas durante la partida, cumples una condición de derrota y pierdes el juego de inmediato.**\n\nDe acuerdo con el reglamento, tener 0 cartas en el mazo durante la partida constituye una condición de derrota (reglas 1-2-1-1-2 y 1-2-2-2, documento rule_comprehensive_one_piece.pdf, página 1). Cuando cualquiera de los jugadores cumple una condición de derrota, pierde la partida según el procesamiento de reglas (regla 1-2-2, documento rule_comprehensive_one_piece.pdf, página 1).\n\nEste procesamiento de reglas se resuelve inmediatamente cuando ocurre el evento correspondiente, incluso si hay otras acciones en curso en ese momento (regla 9-1-2, documento rule_comprehensive_one_piece.pdf, página 24). Al iniciarse el procesamiento de juicio de derrota, todo jugador que tenga 0 cartas en su mazo habrá cumplido la condición de derrota y perderá la partida (reglas 9-2-1 y 9-2-1-2, documento rule_comprehensive_one_piece.pdf, página 24).",
+      "fuentes": [
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "1",
+          "chunk": 4,
+          "distancia": 0.3152
+        },
+        {
+          "documento": "rule_comprehensive_one_piece.pdf",
+          "paginas": "24",
+          "chunk": 88,
+          "distancia": 0.3472
+        }
+      ],
+      "advertencias": [],
+      "revision_manual": "pendiente",
+      "segundos": 148.019,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 721,
+          "salida": 42,
+          "razonamiento": 121,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 18,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 2515,
+          "salida": 26,
+          "razonamiento": 487,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 391,
+          "salida": 52,
+          "razonamiento": 306,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 13,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 2337,
+          "salida": 19,
+          "razonamiento": 505,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 19,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 2425,
+          "salida": 21,
+          "razonamiento": 540,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 802,
+          "salida": 254,
+          "razonamiento": 783,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 1139,
+          "salida": 20,
+          "razonamiento": 784,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": [
+        "504",
+        "504"
+      ]
+    },
+    {
+      "orden": 87,
+      "tipo": "seguimiento",
+      "caso": "cartas_dos_turnos",
+      "repeticion": 1,
+      "modelo": "gemini-4-hydrogen",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "numero_cartas": 2,
+      "vader": true,
+      "luke": true,
+      "nave_irrelevante": false,
+      "revision_manual": "pendiente",
+      "segundos": 195.67,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 1951,
+          "salida": 42,
+          "razonamiento": 328,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Contextualización de cartas",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 1716,
+          "salida": 90,
+          "razonamiento": 707,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 47,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 2643,
+          "salida": 32,
+          "razonamiento": 1968,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 421,
+          "salida": 99,
+          "razonamiento": 565,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 40,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 2298,
+          "salida": 0,
+          "razonamiento": 2048,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 39,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 2291,
+          "salida": 21,
+          "razonamiento": 796,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 2179,
+          "salida": 342,
+          "razonamiento": 1554,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-4-hydrogen",
+          "entrada": 2679,
+          "salida": 24,
+          "razonamiento": 938,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": [
+        "504"
+      ],
+      "observacion": "Se observó además en consola una evaluación CRAG no interpretable; el recorrido terminó validado."
+    },
+    {
+      "orden": 88,
+      "tipo": "seguimiento",
+      "caso": "cartas_dos_turnos",
+      "repeticion": 1,
+      "modelo": "gemini-3.8-flash",
+      "ruta": "reglas",
+      "validacion": "respaldada",
+      "numero_cartas": 2,
+      "vader": true,
+      "luke": true,
+      "nave_irrelevante": false,
+      "revision_manual": "pendiente",
+      "segundos": 48.756,
+      "uso": [
+        {
+          "paso": "Router",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1851,
+          "salida": 42,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Contextualización de cartas",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 1621,
+          "salida": 79,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 42,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2331,
+          "salida": 20,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Reformulación x2",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 275,
+          "salida": 50,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 21,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2115,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Embedding x1",
+          "modelo": "gemini-embedding-001",
+          "entrada": 20,
+          "salida": 0,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Evaluación (10 fragm.)",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2246,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Generación",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2167,
+          "salida": 257,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        },
+        {
+          "paso": "Validación respuesta",
+          "modelo": "gemini-3.8-flash",
+          "entrada": 2459,
+          "salida": 11,
+          "razonamiento": 0,
+          "coste": null,
+          "nota": "",
+          "repetida": false
+        }
+      ],
+      "errores_transitorios": []
+    }
+  ],
+  "fecha_fin_utc": "2026-12-14T23:42:59.168371+00:00",
+  "preflight": {
+    "audio_magic_hydrogen": "Ancient Den se transcribió como Ancient Ten en una comprobación previa no pareada",
+    "advertencia": "La comprobación previa no forma parte de las 88 mediciones principales."
+  },
+  "conclusion": "Se mantiene gemini-3.8-flash; no se modifica producción."
+}

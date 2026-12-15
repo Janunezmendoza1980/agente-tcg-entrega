@@ -183,6 +183,14 @@ Las dos versiones del validador acertaron las 16 etiquetas ensayadas. En cambio,
 
 La [CI manual](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/49367410109) pasó sobre el commit `0ce285d` con la evaluación y sus recursos. La ejecución manual no activa el despliegue; una actualización posterior únicamente incorpora esta referencia.
 
+### 6.7 Evaluación de Gemini 4 Hydrogen
+
+Se evaluó `gemini-4-hydrogen` con razonamiento `MEDIUM` frente al modelo desplegado `gemini-3.8-flash`, en 88 mediciones aisladas con orden alternado. El router acertó 10/10 frente a 9/10 y su mediana fue 2,18 s frente a 8,42 s. Ambos validadores acertaron 16/16 y ambos modelos transcribieron correctamente los ocho audios sintéticos tras normalización. En seis imágenes por modelo, Hydrogen tardó una mediana de 10,29 s frente a 4,98 s y, en una lectura, describió los colores de aspectos sin identificarlos por nombre.
+
+En tres consultas completas, el modelo actual obtuvo tres respuestas respaldadas; Hydrogen no completó dos por 504 y tardó 148,02 s en la tercera, frente a 27,83 s para la referencia. En el seguimiento de dos cartas, ambos respondieron y validaron: 195,67 s para Hydrogen y 48,76 s para el actual. Una prueba de audio previa a la batería confundió el nombre de una carta; las dos repeticiones de ese caso sí fueron correctas. Estos resultados son una muestra pequeña y reflejan también fallos y reintentos del proveedor. [Informe y metodología](https://github.com/Janunezmendoza1980/agente-tcg-entrega/blob/main/docs/28-resultados-hydrogen.md)
+
+**Decisión:** conservar el modelo actual. No se modificó ni se desplegó la aplicación. La instancia EC2 se detuvo a solicitud del autor para reducir el consumo; el disco y otros recursos conservados pueden seguir generando costes.
+
 ## 7. Despliegue, CI/CD y operación
 
 ### 7.1 Arquitectura desplegada
