@@ -51,7 +51,7 @@ La aplicación emplea `DATABASE_URL` para reglamentos y banlist. `MEMORIA_DATABA
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-La batería pasó con 204 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse inicial contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
+La batería pasó con 206 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse inicial contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
 
 La [comparación de modelos multimodales](docs/23-resultados-comparacion-modelos.md) documenta 86 mediciones de velocidad y calidad, sus datos de prueba sintéticos y la decisión de conservar el modelo desplegado.
 
@@ -77,3 +77,5 @@ Borrar una conversación en PostgreSQL elimina transaccionalmente su historial, 
 - Vertex puede devolver errores transitorios 504. La reversión de la imagen no deshace migraciones de base de datos.
 - La integración y el despliegue continuos funcionan en GitHub y AWS; ver [`docs/19-ci-cd.md`](docs/19-ci-cd.md).
 - Para consultar, detener o arrancar la instancia usa `python despliegue/control_demo.py estado`, `detener` o `arrancar`. Detenerla no elimina almacenamiento ni otros recursos facturables; consulta [`docs/18-despliegue-costes.md`](docs/18-despliegue-costes.md).
+
+El modelo generativo y multimodal predeterminado es `gemini-3.5-flash`; la migración y sus límites se documentan en [la evaluación](docs/31-resultados-flash35.md). TTS y embeddings mantienen su configuración.

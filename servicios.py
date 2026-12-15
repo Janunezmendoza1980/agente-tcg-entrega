@@ -152,7 +152,7 @@ def servicios_reales():
                     response_mime_type='application/json',
                     response_schema={'type': 'OBJECT', 'properties': {
                         'respaldada': {'type': 'BOOLEAN'}}, 'required': ['respaldada']},
-                    thinking_config=types.ThinkingConfig(thinking_budget=0),
+                    thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO),
                 ),
             ),
             max_intentos=2, modelo=config.MODELO_GENERATIVO,
@@ -191,7 +191,7 @@ def servicios_reales():
                         max_output_tokens=150,
                         response_mime_type="application/json",
                         response_schema=ESQUEMA_ROUTER,
-                        thinking_config=types.ThinkingConfig(thinking_budget=0),
+                        thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO),
                     ),
                 ),
                 max_intentos=1, modelo=config.MODELO_GENERATIVO,
@@ -213,7 +213,7 @@ def servicios_reales():
                     system_instruction=INSTRUCCIONES_DIRECTO,
                     temperature=0.3,
                     max_output_tokens=400,
-                    thinking_config=types.ThinkingConfig(thinking_budget=0),
+                    thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO),
                 ),
             ),
             modelo=config.MODELO_GENERATIVO,
@@ -245,7 +245,7 @@ def servicios_reales():
             model=config.MODELO_GENERATIVO, contents=contenido,
             config=types.GenerateContentConfig(system_instruction=instruccion, temperature=0,
                 max_output_tokens=350, response_mime_type='application/json', response_schema=esquema,
-                thinking_config=types.ThinkingConfig(thinking_budget=0))),
+                thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO))),
             max_intentos=2, modelo=config.MODELO_GENERATIVO)
         data=json.loads(r.text)
         ids=data.get('ids'); consulta=data.get('consulta_busqueda'); aclaracion=data.get('aclaracion')
@@ -268,7 +268,7 @@ def servicios_reales():
                     system_instruction=INSTRUCCIONES_RESUMEN,
                     temperature=0.2,
                     max_output_tokens=200,
-                    thinking_config=types.ThinkingConfig(thinking_budget=0),
+                    thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO),
                 ),
             ),
             modelo=config.MODELO_GENERATIVO,

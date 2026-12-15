@@ -131,7 +131,7 @@ def describir_imagen(cliente, ruta):
                 media_resolution=types.MediaResolution.MEDIA_RESOLUTION_HIGH,
                 # Sin "pensamiento": los tokens de razonamiento también cuentan
                 # contra max_output_tokens y se comían el espacio de la respuesta.
-                thinking_config=types.ThinkingConfig(thinking_budget=0),
+                thinking_config=config.configuracion_razonamiento(config.MULTIMODAL_MODEL_ID),
             ),
         ),
         modelo=config.MULTIMODAL_MODEL_ID,

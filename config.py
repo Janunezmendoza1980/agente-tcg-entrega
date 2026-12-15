@@ -23,7 +23,7 @@ def _entero(nombre, defecto):
 # --------------------------------------------------
 # MODELOS (el enunciado pide que sean configurables)
 # --------------------------------------------------
-MULTIMODAL_MODEL_ID = os.getenv("MULTIMODAL_MODEL_ID", "gemini-3.8-flash")
+MULTIMODAL_MODEL_ID = os.getenv("MULTIMODAL_MODEL_ID", "gemini-3.5-flash")
 TTS_MODEL_ID = os.getenv("TTS_MODEL_ID", "gemini-3.8-flash-lite-tts")
 DEEP_RESEARCH_AGENT_ID = os.getenv(
     "DEEP_RESEARCH_AGENT_ID", "deep-research-preview-04-2026"
@@ -101,3 +101,11 @@ DIR_RESULTADOS = RAIZ / "resultados"
 DIR_SALIDAS = RAIZ / "salidas"
 DATOS_BANLIST = RAIZ / "datos" / "banlist.json"
 RUTA_TARIFAS = RAIZ / "tarifas.json"
+
+
+def configuracion_razonamiento(modelo):
+    """Parámetros compatibles con cada familia; conserva la referencia anterior."""
+    from google.genai import types
+    if modelo == "gemini-3.5-flash":
+        return types.ThinkingConfig(thinking_level="MINIMAL")
+    return types.ThinkingConfig(thinking_budget=0)
