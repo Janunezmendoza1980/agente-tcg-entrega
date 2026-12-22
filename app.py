@@ -42,6 +42,8 @@ from memoria import abrir_memoria
 from observabilidad import invocar as invocar_con_traza
 from historial_web import RepositorioWebPostgres, crear_adjunto, referencia_adjunto
 from servicios import servicios_reales
+from galeria_swu import formato_respuesta_swu, galeria
+from version_app import version
 
 
 # ------------------------------------------------------------
@@ -590,6 +592,12 @@ def procesar_resultado(resultado):
     nuevo_mensaje = {
         "role": "assistant",
         "content": resultado.get("respuesta") or "(sin respuesta)",
+        "galeria_swu": resultado.get("galeria_swu") or [],
+        "aclaraciones_swu": [
+            {"codigo": c["codigo_ref"], "idioma": n["idioma"], "texto": n["texto"]}
+            for c in resultado.get("fichas_swu", []) for n in c.get("notas", [])
+            if n.get("categoria") == "aclaracion" and n.get("texto") and n.get("idioma")
+        ] if resultado.get("solo_ficha") else [],
         "fuentes": resultado.get("fuentes") or [],
         "ruta_resultado": resultado.get("ruta_resultado"),
         "ruta_audio_salida": ruta_audio_salida,
@@ -809,6 +817,7 @@ with st.sidebar:
         st.caption("Identificador del hilo")
         st.code(st.session_state.thread_id, language=None)
         st.caption("Cada conversación tiene su propia memoria.")
+        st.caption(f"Versión de la aplicación · {version()}")
 
     if os.getenv('APP_AUTH_MODE', 'local').strip().lower() == 'oidc':
         if st.button("Cerrar sesión", key="cerrar_sesion", type="tertiary", icon=":material/logout:"):
@@ -936,7 +945,7 @@ def mostrar_adjunto_privado(contenido, tipo):
         st.markdown(f'<audio controls src="data:audio/wav;base64,{src}"></audio>', unsafe_allow_html=True)
 
 
-def mostrar_mensaje(mensaje):
+def mostrar_mensaje(mensaje, indice):
     es_asistente = mensaje["role"] == "assistant"
 
     with st.chat_message(mensaje["role"]):
@@ -945,8 +954,22 @@ def mostrar_mensaje(mensaje):
         etiqueta = 'Respuesta' if es_asistente else 'Tu pregunta'
         st.markdown(f'<div class="tcg-message-role {clase}">{etiqueta}</div>', unsafe_allow_html=True)
 
-        if mensaje.get("content"):
-            st.markdown(mensaje["content"])
+        cartas = mensaje.get("galeria_swu") if es_asistente else None
+        contenido = mensaje.get("content") or ""
+        if es_asistente:
+            contenido = formato_respuesta_swu(contenido)
+        if cartas:
+            clave = f"figuras_{st.session_state.thread_id}_{indice}"
+            if len(cartas) == 1:
+                visual, texto = st.columns([1, 2])
+                with visual:
+                    galeria(cartas, clave)
+                texto.markdown(contenido)
+            else:
+                galeria(cartas, clave)
+                st.markdown(contenido)
+        elif contenido:
+            st.markdown(contenido)
 
         # Adjuntos de la pregunta del usuario
         imagenes = [contenido for r in mensaje.get("imagenes") or []
@@ -967,6 +990,13 @@ def mostrar_mensaje(mensaje):
             return
 
         # Información adicional de las respuestas del asistente
+        notas = mensaje.get("aclaraciones_swu") or []
+        if notas:
+            with st.expander(f"Aclaraciones de cartas ({len(notas)})"):
+                for n in notas:
+                    st.caption(f"{n['codigo']} · {n['idioma'].upper()}")
+                    st.write(escapar_markdown(n['texto']))
+
         if mensaje.get("textos_imagenes"):
             with st.expander("Descripción de las imágenes"):
                 for i, texto in enumerate(mensaje["textos_imagenes"], start=1):
@@ -1007,8 +1037,8 @@ def mostrar_mensaje(mensaje):
             mostrar_adjunto_privado(audio_salida, 'audio')
 
 
-for mensaje in st.session_state.mensajes:
-    mostrar_mensaje(mensaje)
+for indice, mensaje in enumerate(st.session_state.mensajes):
+    mostrar_mensaje(mensaje, indice)
 
 
 # ------------------------------------------------------------
@@ -1048,29 +1078,72 @@ if entrada_grafo is not None:
 
 
 # ------------------------------------------------------------
-# CONFIRMACIÓN DE DEEP RESEARCH
+# AVISO AL PIE Y CONSULTAS PENDIENTES
 # ------------------------------------------------------------
+
+def pie_legal():
+    st.markdown(
+        '<footer class="tcg-footnote" style="border-top:1px solid #34394d;padding:1rem 0 .4rem;'
+        'margin-top:2rem;text-align:center;line-height:1.55">'
+        'Star Wars © &amp; ™ Lucasfilm Ltd. (Disney). Star Wars™: Unlimited es un juego de '
+        'Fantasy Flight Games (FFG). Las imágenes, ilustraciones y marcas pertenecen a '
+        'sus respectivos titulares. Este asistente es independiente y no está afiliado, '
+        'patrocinado ni avalado por Disney, Lucasfilm o FFG.</footer>',
+        unsafe_allow_html=True,
+    )
+
 
 if st.session_state.pendiente:
     peticion = st.session_state.pendiente
 
     with st.chat_message("assistant"):
         st.markdown('<div class="tcg-message-role tcg-message-assistant">Respuesta</div>', unsafe_allow_html=True)
-        st.warning(peticion.get("mensaje", "Se necesita una confirmación."))
-
-        col_si, col_no = st.columns(2)
-
-        if col_si.button("Sí, continuar", type="primary", **ANCHO_COMPLETO):
-            try:
-                with st.spinner("Procesando la investigación…"):
-                    reanudar("s")
+        if peticion.get('tipo') == 'elegir_swu':
+            st.markdown('**' + escapar_markdown(peticion['mensaje']) + '**')
+            prefijo = f"swu_{st.session_state.thread_id}_{peticion['pos']}_"
+            eleccion = None
+            if any(o.get('imagenes') for o in peticion['opciones']):
+                eleccion = galeria(peticion['opciones'], prefijo + 'galeria', elegir=True)
+            else:
+                for opcion in peticion['opciones']:
+                    if st.button(opcion['etiqueta'], key=prefijo + opcion['codigo'], **ANCHO_COMPLETO):
+                        eleccion = opcion['codigo']
+            if st.button('Ninguna de estas · Cancelar', key=prefijo + 'cancelar'):
+                eleccion = 'cancelar'
+            if eleccion:
+                try:
+                    with st.spinner('Retomando la consulta…'):
+                        reanudar(eleccion)
+                    st.rerun()
+                except Exception:
+                    st.error('No he podido retomar la consulta. Vuelve a abrir la conversación.')
+        elif peticion.get('tipo') == 'aclarar_mesa':
+            st.write(peticion['mensaje'])
+            with st.form('aclarar_' + st.session_state.thread_id):
+                dato = st.text_input('Dato de la mesa', max_chars=350)
+                continuar = st.form_submit_button('Continuar', type='primary')
+                cancelar = st.form_submit_button('Cancelar')
+            if cancelar or (continuar and dato.strip()):
+                reanudar('cancelar' if cancelar else dato.strip())
                 st.rerun()
-            except Exception as error:
-                st.error(f"Error al reanudar el grafo: {error}")
+        else:
+            st.warning(peticion.get("mensaje", "Se necesita una confirmación."))
 
-        if col_no.button("No, cancelar", **ANCHO_COMPLETO):
-            try:
-                reanudar("n")
-                st.rerun()
-            except Exception as error:
-                st.error(f"Error al reanudar el grafo: {error}")
+            col_si, col_no = st.columns(2)
+
+            if col_si.button("Sí, continuar", type="primary", **ANCHO_COMPLETO):
+                try:
+                    with st.spinner("Procesando la investigación…"):
+                        reanudar("s")
+                    st.rerun()
+                except Exception as error:
+                    st.error(f"Error al reanudar el grafo: {error}")
+
+            if col_no.button("No, cancelar", **ANCHO_COMPLETO):
+                try:
+                    reanudar("n")
+                    st.rerun()
+                except Exception as error:
+                    st.error(f"Error al reanudar el grafo: {error}")
+
+pie_legal()

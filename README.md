@@ -2,11 +2,27 @@
 
 Proyecto final basado en la práctica 12. Combina un grafo LangGraph, memoria PostgreSQL, recuperación CRAG, una banlist expuesta por MCP, observabilidad en Langfuse y entrada y salida multimodal. La documentación y las evidencias del trabajo están en [`docs/00-hoja-de-ruta.md`](docs/00-hoja-de-ruta.md).
 
-**Estado:** demostración desplegada en [AWS](https://d3q15r9f33zw25.cloudfront.net/) con acceso mediante Cognito. Se han probado inicio y cierre de sesión, una consulta MCP de banlist y una consulta de reglamento. El aislamiento de conversaciones por identidad se ha comprobado con dos cuentas Cognito reales y datos sintéticos. Por ahora solo está autorizada la identidad original. El acceso se entrega por separado y no debe publicarse junto al código.
+**Estado:** demostración desplegada en [AWS](https://d3q15r9f33zw25.cloudfront.net/) con acceso mediante Cognito. Se han probado inicio y cierre de sesión, una consulta MCP de banlist y una consulta de reglamento. El aislamiento de conversaciones por identidad se ha comprobado con dos cuentas Cognito reales y datos sintéticos. La audiencia se limita a las identidades autorizadas en Cognito y en la aplicación. El acceso se entrega por separado y no debe publicarse junto al código.
 
 La memoria final está disponible en [Markdown](docs/Memoria_proyecto_final.md) y [PDF](docs/Memoria_proyecto_final.pdf), con arquitectura, evaluación, costes y limitaciones.
 
 La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración original en una cabecera compacta con el nombre centrado, que permanece visible durante la conversación. Las preguntas y respuestas se identifican con etiquetas, sin avatares; las conclusiones en negrita se resaltan en violeta y el historial lateral incorpora iconos discretos. La ilustración evoca la fantasía, la ciencia ficción espacial y el cyberpunk de los TCG; es decorativa y no implica que todos los juegos representados estén indexados. En particular, Riftbound todavía no dispone de reglamento indexado en esta versión.
+
+## Star Wars Unlimited
+
+La [evaluación independiente](docs/42-swu-reserva.md) obtuvo 30/40 conversaciones completas según revisión de IA. La [comparación visual](docs/43-swu-vision.md) midió una reducción del coste de generación del 36 % y una caída de 7/9 a 4/9 consultas resueltas. Sigue pendiente contrastar el reconocimiento con fotos de partidas físicas. Para obtener una ficha precisa se recomienda indicar el código impreso.
+
+Escribe **Ficha SWU TWI-001** o **Ficha SWU Nala Se** para recuperar una carta. Con **Ficha SWU Darth Vader** se puede elegir entre las coincidencias. En una foto de mesa el asistente distingue copias y pide aclaración si le falta un dato decisivo para aplicar las reglas.
+
+El [recorrido de la fase 5](docs/35-swu-fase-5.md) describe la lectura de imágenes y el seguimiento por hilo. El [inventario de Neon](docs/36-swu-inventario.md) reúne 2.560 fichas únicas, con los recuentos por colección, las limitaciones de idioma y las comprobaciones del MCP. Esta ampliación es posterior a la entrega académica.
+
+La [fase 6.1](docs/37-swu-evaluacion-independiente.md) define 8 casos de ensayo y 40 reservados para medir la exactitud. Ejecuta `python scripts/dataset_swu.py` para validar el ensayo sin llamar a servicios externos. La reserva se conserva fuera del repositorio.
+
+La [fase 6.2](docs/38-swu-langfuse-ensayo.md) documenta la ejecución de los ocho casos de ensayo en Langfuse, las dos consultas de carta fallidas y cómo verificar las mediciones sin repetir las llamadas al modelo.
+
+La [fase 6.3](docs/39-swu-comparacion-ensayos.md) compara los mismos ocho casos tras las correcciones de búsqueda, aclaraciones de pago y citas del reglamento.
+
+La [fase 7](docs/40-swu-mantenimiento.md) completa la búsqueda en español de las 2.560 cartas, incorpora 154 aclaraciones oficiales y automatiza el mantenimiento de Neon. El [anexo de contraste](docs/41-swu-contraste.md) recoge las 42 diferencias entre fuentes y el valor verificado en cada caso.
 
 ## Arquitectura
 
@@ -51,7 +67,7 @@ La aplicación emplea `DATABASE_URL` para reglamentos y banlist. `MEMORIA_DATABA
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-La batería pasó con 206 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse inicial contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
+La batería pasó con 310 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse inicial contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
 
 La [comparación de modelos multimodales](docs/23-resultados-comparacion-modelos.md) documenta 86 mediciones de velocidad y calidad, sus datos de prueba sintéticos y la decisión de conservar el modelo desplegado.
 

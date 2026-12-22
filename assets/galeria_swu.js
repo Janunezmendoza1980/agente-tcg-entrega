@@ -1,0 +1,108 @@
+export default function ({parentElement, data, setTriggerValue}) {
+    const grid = parentElement.querySelector('.coleccion');
+    const firma = JSON.stringify(data);
+    if (grid.firma === firma) return;
+    grid.firma = firma;
+    grid.replaceChildren();
+    grid.classList.toggle('individual', data.cartas.length === 1);
+    grid.classList.toggle('pareja', data.cartas.length === 2);
+    const crear = (padre, tag, clase, texto) => {
+        const nodo = document.createElement(tag);
+        nodo.className = clase;
+        if (texto) nodo.textContent = texto;
+        padre.appendChild(nodo);
+        return nodo;
+    };
+    const boton = (padre, clase, texto, accion) => {
+        const b = crear(padre, 'button', clase, texto);
+        b.type = 'button';
+        b.onclick = accion;
+        return b;
+    };
+    // Únicamente rutas del inventario. Se mantienen los prefijos / y // tal como los da el CDN.
+    const valida = url => typeof url === 'string' && url.length <= 512 &&
+        /^https:\/\/cdn\.starwarsunlimited\.com\/\/?[A-Za-z0-9_-]+\.png$/.test(url);
+    for (const carta of data.cartas) {
+        const item = crear(grid, 'article', 'carta');
+        const imagenes = carta.imagenes || {};
+        const caras = ['anverso', 'reverso'].filter(c => ['es','en'].some(l => valida(imagenes[c]?.[l])));
+        let indice = 0;
+        const marco = boton(item, 'marco', '', () => {
+            ampliada.src = mini.currentSrc || mini.src;
+            ampliada.alt = mini.alt;
+            dialogo.showModal();
+        });
+        marco.setAttribute('aria-label', 'Ampliar ' + carta.etiqueta);
+        marco.disabled = true;
+        const estado = crear(marco, 'span', 'estado', 'Cargando…');
+        crear(marco, 'span', 'zoom', 'Ampliar');
+        const pie = crear(item, 'div', 'pie');
+        crear(pie, 'span', 'codigo', carta.codigo);
+        const idioma = crear(pie, 'span', 'idioma');
+        if (data.cartas.length > 1 || data.elegir) {
+            crear(item, 'div', 'nombre', carta.nombre);
+            if (carta.subtitulo) crear(item, 'div', 'sub', carta.subtitulo);
+            crear(item, 'div', 'datos', [carta.tipo, carta.coste != null ? 'Coste ' + carta.coste : ''].filter(Boolean).join(' · '));
+        }
+        if (carta.corregida) crear(item, 'div', 'aviso', 'Hay erratas. Consulta el texto corregido.');
+        const acciones = crear(item, 'div', 'acciones');
+        const dialogo = crear(item, 'dialog', 'visor');
+        dialogo.setAttribute('aria-label', carta.etiqueta);
+        const cabecera = crear(dialogo, 'div', 'cabecera');
+        crear(cabecera, 'strong', 'titulo', carta.etiqueta);
+        boton(cabecera, 'cerrar', 'Cerrar', () => dialogo.close());
+        const ampliada = crear(dialogo, 'img', 'grande');
+        ampliada.referrerPolicy = 'no-referrer';
+        dialogo.onclick = e => { if (e.target === dialogo) dialogo.close(); };
+        let mini;
+        function mostrar() {
+            const cara = caras[indice];
+            const idiomas = ['es', 'en'].filter(l => valida(imagenes[cara]?.[l]));
+            const anterior = mini;
+            mini = crear(marco, 'img', 'mini');
+            anterior?.remove();
+            const actual = mini;
+            actual.alt = carta.nombre + ' · ' + cara;
+            actual.referrerPolicy = 'no-referrer';
+            actual.loading = dialogo.open ? 'eager' : 'lazy';
+            actual.decoding = 'async';
+            marco.disabled = true;
+            estado.hidden = false;
+            estado.textContent = 'Cargando…';
+            idioma.textContent = '';
+            const intentar = () => {
+                if (actual !== mini) return;
+                const lang = idiomas.shift();
+                if (!lang) {
+                    actual.hidden = true;
+                    estado.textContent = 'Imagen no disponible';
+                    if (dialogo.open) dialogo.close();
+                    return;
+                }
+                actual.onload = () => {
+                    if (actual !== mini) return;
+                    estado.hidden = true;
+                    marco.disabled = false;
+                    idioma.textContent = (cara === 'reverso' ? 'Reverso · ' : '') + lang.toUpperCase();
+                    if (dialogo.open) {
+                        ampliada.src = actual.src;
+                        ampliada.alt = actual.alt;
+                    }
+                };
+                actual.onerror = intentar;
+                actual.src = imagenes[cara][lang];
+            };
+            intentar();
+        }
+        if (caras.length > 1) {
+            const voltear = () => { indice = 1 - indice; mostrar(); };
+            boton(acciones, 'voltear', 'Voltear', voltear);
+            boton(cabecera, 'voltear', 'Voltear', voltear);
+        }
+        if (data.elegir) {
+            boton(acciones, 'elegir', 'Elegir', () => setTriggerValue('eleccion', carta.codigo))
+                .setAttribute('aria-label', 'Elegir ' + carta.etiqueta);
+        }
+        mostrar();
+    }
+}

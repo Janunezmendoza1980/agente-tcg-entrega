@@ -27,6 +27,14 @@ def _juego(texto, juegos):
     return coincidencias[0] if len(coincidencias) == 1 else None
 
 
+def pide_estrategia(texto):
+    return bool(re.search(
+        r'\b(?:mejor (?:jugada|estrategia|secuencia de ataques)|(?:me )?conviene (?:atacar|jugar|usar)|'
+        r'(?:ganar|terminar la partida) (?:en )?este turno|que (?:carta |unidad )?'
+        r'(?:deberia|debo) (?:jugar|atacar|usar)|(?:recomienda|sugiere)me una jugada|'
+        r'best (?:play|move)|win this turn)\b', normalizar(texto)))
+
+
 def decidir_por_reglas(consulta, juegos):
     """Devuelve una decisión solo cuando el mensaje entero encaja sin ambigüedad."""
     # Las descripciones de adjuntos pueden contener frases que no son una petición.
@@ -36,6 +44,12 @@ def decidir_por_reglas(consulta, juegos):
     if texto in {'hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches',
                  'gracias', 'muchas gracias', 'adios'}:
         return {'ruta': 'directo', 'origen': 'reglas'}
+
+    # Acceso explícito al inventario sin depender del modelo para desambiguar.
+    ficha = re.fullmatch(r'\s*(?:/carta\s+swu|ficha\s+swu)\s*:?\s+(.{2,120})', consulta, re.I)
+    if ficha and 'star_wars_unlimited' in juegos:
+        return {'ruta': 'reglas', 'origen': 'reglas', 'juego': 'star_wars_unlimited',
+                'cartas_swu': [ficha[1].strip()], 'solo_ficha': True}
 
     lista = re.fullmatch(
         r'(?:lista de cartas (?:baneadas|prohibidas)|que cartas (?:estan )?(?:baneadas|prohibidas))'
@@ -59,6 +73,8 @@ def validar_decision_modelo(decision, juegos):
     if not isinstance(decision, dict) or decision.get('ruta') not in {'directo', 'reglas', 'banlist', 'investigar'}:
         return {'ruta': 'aclarar', 'origen': 'error_modelo'}
     resultado = {'ruta': decision['ruta'], 'origen': 'modelo'}
+    if decision.get('estrategia') is True:
+        return {'ruta':'alcance', 'origen':'modelo'}
     juego = decision.get('juego')
     if juego is not None and (not isinstance(juego, str) or juego not in juegos):
         return {'ruta': 'aclarar', 'origen': 'error_modelo'}
@@ -68,4 +84,17 @@ def validar_decision_modelo(decision, juegos):
         if valor is not None and (not isinstance(valor, str) or not 2 <= len(valor.strip()) <= 80):
             return {'ruta': 'aclarar', 'origen': 'error_modelo'}
         resultado[campo] = valor.strip() if valor is not None else None
+    if resultado['ruta'] == 'reglas' and juego in ('star_wars_unlimited', None):
+        refs = decision.get('cartas_swu') or []
+        if not isinstance(refs, list) or len(refs) > 12 or any(
+                not isinstance(r, str) or not r.isprintable() or not 2 <= len(r.strip()) <= 120
+                for r in refs):
+            return {'ruta': 'aclarar', 'origen': 'error_modelo'}
+        resultado['cartas_swu'] = [r.strip() for r in refs]
+        resultado['solo_ficha'] = decision.get('solo_ficha') is True
+        indices = decision.get('indices_swu') or []
+        if not isinstance(indices, list) or len(indices)>12 or any(
+                type(i) is not int or not 1 <= i <= 12 for i in indices):
+            return {'ruta':'aclarar','origen':'error_modelo'}
+        resultado['indices_swu'] = list(dict.fromkeys(indices))
     return resultado

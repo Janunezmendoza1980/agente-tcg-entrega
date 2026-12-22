@@ -63,7 +63,13 @@ def turno(grafo, cfg, entrada):
 
     while "__interrupt__" in resultado:
         peticion = resultado["__interrupt__"][0].value
-        respuesta = input(f"\n⚠ {peticion['mensaje']} ").strip()
+        if peticion.get('tipo') == 'elegir_swu':
+            print(peticion['mensaje'])
+            for i, opcion in enumerate(peticion['opciones'], 1):
+                print(f"{i}. {opcion['etiqueta']}")
+            respuesta = input("Número o código de carta (0 para cancelar): ").strip().upper()
+        else:
+            respuesta = input(f"\n⚠ {peticion['mensaje']} ").strip()
         resultado = invocar_con_traza(grafo, Command(resume=respuesta), cfg)
 
     return resultado

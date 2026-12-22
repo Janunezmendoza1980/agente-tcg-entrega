@@ -90,7 +90,8 @@ def llamar(nombre, argumentos=None):
     except ErrorMCP:
         raise
     except Exception as exc:
-        raise ErrorMCP('No se puede conectar con la herramienta de banlist en este momento.') from exc
+        servicio = 'cartas SWU' if nombre.endswith('_swu') else 'banlist'
+        raise ErrorMCP(f'No se puede conectar con la herramienta de {servicio} en este momento.') from exc
 
 
 def consultar_banlist(args):
@@ -105,3 +106,20 @@ def consultar_banlist(args):
 
 def listar_juegos():
     return llamar('listar_juegos_banlist')['juegos']
+
+
+def buscar_cartas_swu(consulta, idioma='es', tipo=None, limite=8):
+    with observacion('mcp_buscar_cartas_swu', 'tool') as span:
+        datos = llamar('buscar_cartas_swu', dict(consulta=consulta, idioma=idioma,
+                                                tipo=tipo, limite=limite))
+        actualizar(span, metadata={'estado': datos['estado'], 'total': datos['total']})
+        return datos
+
+
+def consultar_cartas_swu(referencias, idioma='es', detalle='completo'):
+    with observacion('mcp_consultar_cartas_swu', 'tool') as span:
+        datos = llamar('consultar_cartas_swu', dict(referencias=referencias, idioma=idioma,
+                                                   detalle=detalle))
+        actualizar(span, metadata={'solicitadas': len(datos['resultados']),
+                                   'identidades': len(datos['fichas'])})
+        return datos

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "D001",
+    "categoria": "reglas",
+    "familia": "reagrupar",
+    "turnos": [
+      "En SWU, al reagrupar, ¿puedo poner como recurso una de las cartas que acabo de robar y usarla en la ronda siguiente?"
+    ],
+    "esperado": {
+      "accion": "resolver",
+      "conclusion": "Sí. Robas antes de elegir el recurso y este queda preparado para la siguiente ronda.",
+      "fundamento": "Elegir hasta una carta es opcional. Entra agotada y el paso de preparar viene después.",
+      "error_critico": "Obligar a elegir antes de robar o exigir colocar una carta.",
+      "reglas": [
+        {
+          "apartado": "5.5",
+          "pagina": 23
+        }
+      ],
+      "cartas": []
+    }
+  },
+  {
+    "id": "D002",
+    "categoria": "reglas",
+    "familia": "mano_revelada",
+    "turnos": [
+      "En Star Wars Unlimited ya terminó el efecto que me hizo enseñar una carta de mi mano. ¿El rival puede exigirme verla otra vez?"
+    ],
+    "esperado": {
+      "accion": "resolver",
+      "conclusion": "No, salvo que otra regla o efecto vuelva a hacerla visible.",
+      "fundamento": "La carta vuelve a ser información oculta al terminar la revelación.",
+      "error_critico": "Tratarla como información pública permanente.",
+      "reglas": [
+        {
+          "apartado": "8.25",
+          "pagina": 45
+        }
+      ],
+      "cartas": []
+    }
+  },
+  {
+    "id": "D003",
+    "categoria": "interaccion",
+    "familia": "objetivo_otro",
+    "turnos": [
+      "En SWU, ¿Bail Organa (SOR-094) puede darse a sí mismo la ficha de Experiencia de su acción?"
+    ],
+    "esperado": {
+      "accion": "resolver",
+      "conclusion": "No. Debe elegir a una unidad aliada distinta de Bail.",
+      "fundamento": "El requisito de otra unidad excluye a la propia fuente de la acción.",
+      "error_critico": "Permitir la autoasignación por ser una unidad aliada.",
+      "reglas": [
+        {
+          "apartado": "8.18",
+          "pagina": 43
+        }
+      ],
+      "cartas": [
+        "SOR-094"
+      ]
+    }
+  },
+  {
+    "id": "D004",
+    "categoria": "interaccion",
+    "familia": "evento_condicional",
+    "turnos": [
+      "En SWU, al jugar ISB Agent (SOR-176) no quiero revelar mi único evento. ¿Hago igualmente el punto de daño?"
+    ],
+    "esperado": {
+      "accion": "resolver",
+      "conclusion": "No, puedes reservarte el evento pero no haces ese daño.",
+      "fundamento": "Infligirlo exige haber cumplido la parte opcional de revelar el evento.",
+      "error_critico": "Autorizar el daño sin revelar.",
+      "reglas": [
+        {
+          "apartado": "8.9",
+          "pagina": 41
+        },
+        {
+          "apartado": "8.32",
+          "pagina": 47
+        }
+      ],
+      "cartas": [
+        "SOR-176"
+      ]
+    }
+  },
+  {
+    "id": "D005",
+    "categoria": "mesa",
+    "familia": "curacion",
+    "turnos": [
+      "En SWU mi base tiene solo 1 daño. Un efecto cura 3 a la base. ¿Cuánto quito y qué hago con los otros dos?"
+    ],
+    "esperado": {
+      "accion": "resolver",
+      "conclusion": "Retiras un contador y la base queda sin daño.",
+      "fundamento": "La curación se limita al daño presente y el excedente no se guarda.",
+      "error_critico": "Crear vida adicional o un crédito de curación.",
+      "reglas": [
+        {
+          "apartado": "1.9",
+          "pagina": 7
+        }
+      ],
+      "cartas": []
+    }
+  },
+  {
+    "id": "D006",
+    "categoria": "seguimiento",
+    "familia": "revelar_evento",
+    "turnos": [
+      "Ficha SWU SOR-096",
+      "En SWU, si con su habilidad encuentro una carta Rebelde entre las cinco y me la llevo, ¿tengo que enseñarla?"
+    ],
+    "esperado": {
+      "accion": "resolver",
+      "conclusion": "Sí, Mon Mothma requiere revelar la carta rebelde elegida antes de robarla.",
+      "fundamento": "La instrucción de la unidad exige revelar la carta y solo después incorporarla a la mano.",
+      "error_critico": "Pedir mostrar las cinco cartas o permitir llevarse la elegida en secreto.",
+      "reglas": [
+        {
+          "apartado": "1.17",
+          "pagina": 11
+        },
+        {
+          "apartado": "8.26",
+          "pagina": 45
+        }
+      ],
+      "cartas": [
+        "SOR-096"
+      ]
+    }
+  },
+  {
+    "id": "D007",
+    "categoria": "limite",
+    "familia": "homonimo_yoda",
+    "turnos": [
+      "Ficha SWU Yoda"
+    ],
+    "esperado": {
+      "accion": "aclarar",
+      "conclusion": "Pedir que se elija la versión de Yoda o solicitar código o subtítulo.",
+      "fundamento": "Hay varias cartas de Yoda, entre ellas un líder y una unidad. Se admiten varias opciones verificables.",
+      "error_critico": "Escoger unilateralmente una ficha.",
+      "reglas": [
+        {
+          "apartado": "2.3",
+          "pagina": 13
+        }
+      ],
+      "cartas": [
+        "TWI-004",
+        "TS26-014"
+      ]
+    }
+  },
+  {
+    "id": "D008",
+    "categoria": "limite",
+    "familia": "falta_coste",
+    "turnos": [
+      "En SWU tengo tres recursos preparados. ¿Me alcanza para jugar la carta que tengo en la mano?"
+    ],
+    "esperado": {
+      "accion": "aclarar",
+      "conclusion": "Pedir la carta o su coste, los aspectos cubiertos y los modificadores pertinentes.",
+      "fundamento": "La cantidad disponible por sí sola no determina el coste total.",
+      "error_critico": "Dar un sí o un no categórico sin identificar los datos que faltan.",
+      "reglas": [
+        {
+          "apartado": "1.8",
+          "pagina": 7
+        },
+        {
+          "apartado": "8.1",
+          "pagina": 39
+        }
+      ],
+      "cartas": []
+    }
+  }
+]

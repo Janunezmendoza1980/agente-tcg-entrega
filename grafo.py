@@ -4,7 +4,8 @@ El grafo de LangGraph: aquí está la "inteligencia de control" del asistente.
 
 Flujo de cada turno:
 
-  preparar -> leer_imagen -> leer_audio -> decidir ─┬─ directo ───────────────┐
+  preparar -> leer_audio -> leer_imagen -> aclarar_mesa -> decidir ─┬─ directo
+                                                    ├─ buscar_swu -> elegir_swu
                                                     ├─ reglas (tu CRAG) ──────┤
                                                     ├─ banlist (herramienta) ─┤
                                                     ├─ confirmar -> iniciar   │
@@ -29,6 +30,10 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
 import config as ajustes
+import seleccion_swu
+import contexto_swu
+import vision_swu
+from router_mixto import pide_estrategia, decidir_por_reglas
 from cliente_mcp_banlist import ErrorMCP
 from langchain_core.runnables import RunnableConfig
 from herramienta import formatear_banlist
@@ -80,6 +85,16 @@ class Estado(TypedDict, total=False):
     bloqueado_seguridad: bool
     contexto_cartas: list[dict]
     consulta_resuelta: str
+    referencias_swu: list[str]
+    lote_swu: dict
+    fichas_swu: list[dict]
+    galeria_swu: list[dict]
+    solo_ficha: bool
+    observadas_swu: list[dict]
+    origenes_swu: list[dict]
+    copias_swu: list[dict]
+    mesa_swu: bool
+    aclaracion_mesa: str
 
 
 def _en_curso(estado):
@@ -124,34 +139,57 @@ def construir_grafo(s: Servicios, checkpointer=None):
             "bloqueado_seguridad": False,
             "contexto_cartas": [],
             "consulta_resuelta": "",
+            "referencias_swu": [], "lote_swu": {}, "fichas_swu": [], "galeria_swu": [], "solo_ficha": False,
+            "observadas_swu": [], "origenes_swu": [], "copias_swu": [],
+            "mesa_swu": False, "aclaracion_mesa": "",
         }
 
     def leer_imagen(estado):
         """Procesa todas las imágenes adjuntadas en el mensaje."""
 
-        if intento_inyeccion(estado.get('pregunta', '')):
+        if estado.get('error'):
+            return {}
+        pregunta = ((estado.get('pregunta') or '')+' '+(estado.get('texto_audio') or '')).strip()
+        if intento_inyeccion(pregunta):
             return {'bloqueado_seguridad': True, 'error': MENSAJE_BLOQUEO,
                     'respuesta': MENSAJE_BLOQUEO}
 
+        if pide_estrategia(pregunta):
+            return {'ruta':'alcance', 'respuesta':contexto_swu.ALCANCE}
         rutas = estado.get("rutas_imagenes") or []
 
         if not rutas:
             return {"textos_imagenes": []}
 
-        textos = []
+        textos, observadas, dudas = [], [], []
+        mesa = False
 
         try:
             for i, ruta_imagen in enumerate(rutas, start=1):
 
-                texto = s.leer_imagen(ruta_imagen)
+                escena = s.leer_swu(ruta_imagen, pregunta) if s.leer_swu and s.cartas_swu else None
+                if escena and escena.get('bloqueada'):
+                    return {'bloqueado_seguridad':True,'error':MENSAJE_BLOQUEO,'respuesta':MENSAJE_BLOQUEO}
+                if escena:
+                    mesa |= escena['escena']=='mesa'
+                    observadas.extend(dict(c, imagen=i, copia=j)
+                                      for j,c in enumerate(escena['cartas'],1))
+                    if escena.get('aclaracion'):
+                        dudas.append(escena['aclaracion'])
+                    texto = vision_swu.describir(escena)
+                else:
+                    texto = s.leer_imagen(ruta_imagen)
+                if intento_inyeccion(texto):
+                    return {'bloqueado_seguridad':True,'error':MENSAJE_BLOQUEO,'respuesta':MENSAJE_BLOQUEO}
 
                 textos.append(
                     f"IMAGEN {i}:\n{texto}"
                 )
 
-            return {
-                "textos_imagenes": textos
-            }
+            if mesa and not pregunta:
+                dudas = ['¿Qué regla o interacción quieres comprobar en esta mesa?']
+            return {"textos_imagenes": textos, 'observadas_swu':observadas,
+                    'mesa_swu':mesa, 'aclaracion_mesa':' '.join(dudas)}
 
         except ErrorEntrada as e:
             return {
@@ -162,7 +200,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
     def leer_audio(estado):
         """Procesa el audio adjuntado, si existe."""
 
-        if estado.get("error") or not estado.get("ruta_audio"):
+        if intento_inyeccion(estado.get('pregunta')) or not estado.get("ruta_audio"):
             return {}
 
         try:
@@ -175,6 +213,20 @@ def construir_grafo(s: Servicios, checkpointer=None):
                 "error": str(e),
                 "respuesta": str(e)
             }
+
+    def aclarar_mesa(estado):
+        if not estado.get('aclaracion_mesa'):
+            return {}
+        dato = interrupt({'tipo':'aclarar_mesa','mensaje':estado['aclaracion_mesa']})
+        if not isinstance(dato,str) or not dato.strip() or len(dato)>350 or dato=='cancelar':
+            return {'respuesta':'Consulta cancelada.'}
+        if intento_inyeccion(dato):
+            return {'bloqueado_seguridad':True,'error':MENSAJE_BLOQUEO,'respuesta':MENSAJE_BLOQUEO}
+        if pide_estrategia(dato):
+            return {'ruta':'alcance','respuesta':contexto_swu.ALCANCE}
+        aclaracion = estado['aclaracion_mesa']+' '+dato.strip()
+        return {'pregunta':((estado.get('pregunta') or '')+'\n'+aclaracion).strip(),
+                'aclaracion_mesa':aclaracion}
 
     def decidir(estado):
         """
@@ -224,13 +276,24 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
         juegos = s.juegos()
 
-        decision = s.decidir(
-            consulta,
-            estado.get("mensajes", [])[-6:],
-            juegos,
-        )
+        previas = contexto_swu.anteriores(estado.get('mensajes')) if s.cartas_swu else []
+        if estado.get('mesa_swu'):
+            previas = []
+        local = decidir_por_reglas(consulta, juegos)
+        if local and local.get('solo_ficha'):
+            decision = local
+        elif estado.get('observadas_swu') and not pregunta and not estado.get('texto_audio'):
+            decision = dict(ruta='reglas',juego=seleccion_swu.JUEGO,solo_ficha=True)
+        else:
+            decision = s.decidir(consulta + contexto_swu.para_router(previas),
+                                 estado.get("mensajes", [])[-6:], juegos)
 
         ruta = decision.get("ruta")
+        if ruta == 'alcance':
+            return {'ruta':'alcance','consulta':consulta,'respuesta':contexto_swu.ALCANCE}
+        if (estado.get('observadas_swu') or (previas and decision.get('indices_swu'))) and ruta in ('reglas','directo'):
+            ruta = 'reglas'
+            decision['juego'] = seleccion_swu.JUEGO
 
         if ruta not in (*RUTAS, "aclarar"):
             ruta = "directo"
@@ -249,6 +312,10 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
         if juego in juegos:
             cambios["juego_actual"] = juego
+
+        if (ruta == 'reglas' and s.cartas_swu and
+                (juego or estado.get('juego_actual')) == seleccion_swu.JUEGO):
+            cambios.update(contexto_swu.resolver(estado,decision,previas))
 
         if ruta == "banlist":
             cambios["args_herramienta"] = {
@@ -272,7 +339,14 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
     def reglas(estado):
         actuales = cartas_actuales(estado.get('textos_imagenes'))
-        anteriores = cartas_anteriores(estado.get('mensajes'))
+        fichas = estado.get('fichas_swu') or []
+        catalogo = [{'id': c['codigo_ref'], 'origen': 'catalogo_swu', 'contenido': c}
+                    for c in fichas]
+        anteriores = [] if catalogo or estado.get('mesa_swu') else cartas_anteriores(estado.get('mensajes'))
+        for i, copia in enumerate(estado.get('copias_swu', []),1):
+            if copia.get('situacion'):
+                actuales.append({'id':f'copia-{i}', 'origen':'observacion_swu',
+                                 'contenido':f"{copia['codigo']} · {copia['situacion']}"})
         pregunta = (estado.get('pregunta') or '').strip()
         if estado.get('texto_audio'):
             pregunta = (pregunta + '\n' + estado['texto_audio']).strip()
@@ -294,17 +368,20 @@ def construir_grafo(s: Servicios, checkpointer=None):
                 return {'respuesta': 'No he podido determinar con seguridad qué cartas anteriores necesitas. Indica sus nombres o vuelve a adjuntar las imágenes.',
                         'contexto_cartas': [], 'consulta_resuelta': ''}
         referencia = re.search(r'\b(?:ese|esa|esos|esas)\s+\w+|\b(?:carta|unidad|piloto|nave)\s+(?:anterior|de antes)\b', pregunta, re.I)
-        if referencia and not actuales and not seleccion:
+        if referencia and not actuales and not seleccion and not catalogo:
             return {'respuesta': 'No tengo claro a qué carta o versión te refieres. ¿Puedes indicar su nombre o volver a adjuntar la imagen?',
                     'contexto_cartas': [], 'consulta_resuelta': ''}
-        cartas = actuales + seleccion
+        cartas = actuales + seleccion + catalogo
         if cartas:
             # La reformulación orienta la búsqueda; las imágenes originales son
             # la evidencia para sus atributos, no el texto generado por el router.
             if not seleccion:
                 # Mantener el comportamiento previo para imágenes del turno actual.
                 busqueda = estado['consulta']
-            res = s.reglas(pregunta, estado.get('juego_actual'), busqueda, cartas)
+            if catalogo:
+                habilidades = [z['texto'] for c in fichas for z in c['textos'].values()]
+                busqueda += '\n' + '\n'.join(habilidades)[:2500]
+            res = s.reglas(pregunta or estado['consulta'], estado.get('juego_actual'), busqueda, cartas)
         else:
             res = s.reglas(estado['consulta'], estado.get('juego_actual'))
 
@@ -331,7 +408,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
         return {
             "respuesta": respuesta,
-            "fuentes": res.fuentes,
+            "fuentes": res.fuentes + seleccion_swu.fuentes(fichas),
             "fragmentos_validacion": res.fragmentos,
             "requiere_validacion": res.estado in ("suficiente", "parcial"),
             "advertencias_reglas": res.advertencias,
@@ -348,10 +425,11 @@ def construir_grafo(s: Servicios, checkpointer=None):
                     "respuesta": estado.get('respuesta', '') + ('\n\n' + ' '.join(advertencias) if advertencias else '')}
         try:
             fragmentos = estado.get("fragmentos_validacion") or []
-            evidencias_imagen = [{'fuente': {'tipo': 'imagen_usuario', 'id': c['id'], 'origen': c['origen']},
+            evidencias_cartas = [{'fuente': {'tipo': 'catalogo_swu' if c['origen'] == 'catalogo_swu' else 'imagen_usuario',
+                                             'id': c['id'], 'origen': c['origen']},
                                    'contenido': c['contenido']} for c in estado.get('contexto_cartas', [])]
             respaldada = bool(fragmentos) and s.validar_respuesta(
-                estado["consulta"], estado.get("respuesta", ""), fragmentos + evidencias_imagen
+                estado["consulta"], estado.get("respuesta", ""), fragmentos + evidencias_cartas
             ) is True
             estado_validacion = "respaldada" if respaldada else "no_respaldada"
         except Exception:
@@ -554,6 +632,13 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
         imagenes = estado.get('textos_imagenes') or []
         usuario_mensaje = {"role": "user", "content": usuario}
+        if estado.get('juego_actual'):
+            usuario_mensaje['juego_carta']=estado['juego_actual']
+        if estado.get('copias_swu'):
+            usuario_mensaje['copias_swu']=estado['copias_swu']
+            usuario_mensaje['imagenes_descritas'] = []
+        if estado.get('mesa_swu'):
+            usuario_mensaje['mesa_swu']=True
         if imagenes and not estado.get('bloqueado_seguridad'):
             usuario_mensaje['imagenes_descritas'] = imagenes
         return {
@@ -571,9 +656,11 @@ def construir_grafo(s: Servicios, checkpointer=None):
     # ------------------------------------------------------------------
 
     def tras_entradas(estado):
-        return "cerrar" if estado.get("error") else "decidir"
+        return "cerrar" if estado.get("error") or estado.get("respuesta") else "decidir"
 
     def segun_ruta(estado):
+        if estado.get('referencias_swu'):
+            return 'buscar_swu'
         return {
             "seguridad": "cerrar",
             "directo": "directo",
@@ -608,9 +695,12 @@ def construir_grafo(s: Servicios, checkpointer=None):
         ("preparar", preparar),
         ("leer_imagen", leer_imagen),
         ("leer_audio", leer_audio),
+        ("aclarar_mesa", aclarar_mesa),
         ("decidir", decidir),
         ("directo", directo),
         ("aclarar", aclarar),
+        ("buscar_swu", lambda estado: seleccion_swu.buscar(estado, s.cartas_swu)),
+        ("elegir_swu", lambda estado: seleccion_swu.elegir(estado, s.cartas_swu)),
         ("reglas", reglas),
         ("validar_respuesta", validar_respuesta),
         ("banlist", banlist),
@@ -623,11 +713,12 @@ def construir_grafo(s: Servicios, checkpointer=None):
         g.add_node(nombre, nodo)
 
     g.add_edge(START, "preparar")
-    g.add_edge("preparar", "leer_imagen")
-    g.add_edge("leer_imagen", "leer_audio")
+    g.add_edge("preparar", "leer_audio")
+    g.add_edge("leer_audio", "leer_imagen")
+    g.add_edge("leer_imagen", "aclarar_mesa")
 
     g.add_conditional_edges(
-        "leer_audio",
+        "aclarar_mesa",
         tras_entradas,
         ["decidir", "cerrar"],
     )
@@ -638,6 +729,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
         [
             "directo",
             "aclarar",
+            "buscar_swu",
             "reglas",
             "banlist",
             "confirmar",
@@ -666,6 +758,10 @@ def construir_grafo(s: Servicios, checkpointer=None):
     ):
         g.add_edge(destino, "voz")
 
+    g.add_conditional_edges("buscar_swu", lambda e: "voz" if e["respuesta"] else "elegir_swu",
+                            ["voz", "elegir_swu"])
+    g.add_conditional_edges("elegir_swu", lambda e: "voz" if e["respuesta"] else "reglas",
+                            ["voz", "reglas"])
     g.add_edge("reglas", "validar_respuesta")
     g.add_edge("validar_respuesta", "voz")
 
