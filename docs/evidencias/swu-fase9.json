@@ -1,0 +1,645 @@
+{
+  "reserva": "SWU v2",
+  "revision": "IA, sin revisión humana",
+  "modelo": "gemini-3.5-flash",
+  "codigo": "f77e8d6b17cb946457f6d5afa9fc68daab58e6ad",
+  "version": "756b254437a49c79",
+  "entradas": "d1d371bb3756b9655b625385ad71d5de094fdbba1af8fc028ed99e3540e6bf04",
+  "criterios": "4dc7950e5ba0ec1239e39951bff03b9c146fa750d7945f7165543e1dc9eb284f",
+  "texto": {
+    "A": {
+      "errores": 0,
+      "llamadas": 228,
+      "entrada": 303644,
+      "salida": 11722,
+      "sin_precio": 0,
+      "usd_langfuse": 0.560964,
+      "emb_llamadas": 104,
+      "emb_entrada": 4175,
+      "emb_salida": 0,
+      "emb_sin_precio": 104,
+      "emb_usd_langfuse": 0,
+      "n": 40,
+      "segundos": 686.672,
+      "mediana": 17.602,
+      "media": 17.167,
+      "usd_medio": 0.0140241,
+      "turnos": 44,
+      "validaciones": {
+        "respaldada": 25,
+        "omitida": 10,
+        "sin_estado": 9
+      },
+      "cierre": "6d41a177cb5038c51036dffefa1ab834b3b5d76daf254b3a7dd15c6c5185dfad",
+      "completos": 29,
+      "por_categoria": {
+        "interaccion": {
+          "completo": 8,
+          "incorrecto": 8
+        },
+        "limite": {
+          "completo": 6
+        },
+        "mesa": {
+          "incorrecto": 2,
+          "completo": 4
+        },
+        "reglas": {
+          "completo": 8
+        },
+        "seguimiento": {
+          "incorrecto": 1,
+          "completo": 3
+        }
+      },
+      "fallos": {
+        "sin evidencia recuperada": 10,
+        "identidad": 1
+      },
+      "resultados": [
+        {
+          "id": "N001",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N002",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N003",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N004",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N005",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N006",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N007",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N008",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N009",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N010",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N011",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N012",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N013",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N014",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N015",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N016",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N017",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N018",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N019",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N020",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N021",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N022",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N023",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N024",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N025",
+          "categoria": "mesa",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N026",
+          "categoria": "mesa",
+          "revision_ia": "incorrecto",
+          "motivo": "identidad"
+        },
+        {
+          "id": "N027",
+          "categoria": "mesa",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N028",
+          "categoria": "mesa",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N029",
+          "categoria": "mesa",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N030",
+          "categoria": "mesa",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N031",
+          "categoria": "seguimiento",
+          "revision_ia": "incorrecto",
+          "motivo": "sin evidencia recuperada"
+        },
+        {
+          "id": "N032",
+          "categoria": "seguimiento",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N033",
+          "categoria": "seguimiento",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N034",
+          "categoria": "seguimiento",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N035",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N036",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N037",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N038",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N039",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N040",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        }
+      ]
+    },
+    "B": {
+      "errores": 0,
+      "llamadas": 202,
+      "entrada": 268121,
+      "salida": 15430,
+      "sin_precio": 0,
+      "usd_langfuse": 0.5410515,
+      "emb_llamadas": 68,
+      "emb_entrada": 2562,
+      "emb_salida": 0,
+      "emb_sin_precio": 68,
+      "emb_usd_langfuse": 0,
+      "n": 40,
+      "segundos": 575.409,
+      "mediana": 15.672,
+      "media": 14.385,
+      "usd_medio": 0.01352629,
+      "turnos": 44,
+      "validaciones": {
+        "respaldada": 28,
+        "no_respaldada": 5,
+        "corregida": 2,
+        "sin_estado": 9
+      },
+      "cierre": "5a39e0d9090601523527dccc34ee5996a089138b8eb179c1fe6188f786088cc0",
+      "completos": 34,
+      "por_categoria": {
+        "interaccion": {
+          "completo": 14,
+          "incorrecto": 2
+        },
+        "limite": {
+          "completo": 6
+        },
+        "mesa": {
+          "completo": 4,
+          "incorrecto": 2
+        },
+        "reglas": {
+          "completo": 7,
+          "incorrecto": 1
+        },
+        "seguimiento": {
+          "completo": 3,
+          "incorrecto": 1
+        }
+      },
+      "fallos": {
+        "validacion": 5,
+        "identidad": 1
+      },
+      "resultados": [
+        {
+          "id": "N001",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N002",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N003",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N004",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N005",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N006",
+          "categoria": "reglas",
+          "revision_ia": "incorrecto",
+          "motivo": "validacion"
+        },
+        {
+          "id": "N007",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N008",
+          "categoria": "reglas",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N009",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N010",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N011",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N012",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N013",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N014",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N015",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N016",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N017",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "validacion"
+        },
+        {
+          "id": "N018",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N019",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N020",
+          "categoria": "interaccion",
+          "revision_ia": "incorrecto",
+          "motivo": "validacion"
+        },
+        {
+          "id": "N021",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N022",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N023",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N024",
+          "categoria": "interaccion",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N025",
+          "categoria": "mesa",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N026",
+          "categoria": "mesa",
+          "revision_ia": "incorrecto",
+          "motivo": "identidad"
+        },
+        {
+          "id": "N027",
+          "categoria": "mesa",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N028",
+          "categoria": "mesa",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N029",
+          "categoria": "mesa",
+          "revision_ia": "incorrecto",
+          "motivo": "validacion"
+        },
+        {
+          "id": "N030",
+          "categoria": "mesa",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N031",
+          "categoria": "seguimiento",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N032",
+          "categoria": "seguimiento",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N033",
+          "categoria": "seguimiento",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N034",
+          "categoria": "seguimiento",
+          "revision_ia": "incorrecto",
+          "motivo": "validacion"
+        },
+        {
+          "id": "N035",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N036",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N037",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N038",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N039",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        },
+        {
+          "id": "N040",
+          "categoria": "limite",
+          "revision_ia": "completo",
+          "motivo": "criterio cubierto"
+        }
+      ]
+    }
+  },
+  "visual": {
+    "A": {
+      "errores": 0,
+      "llamadas": 53,
+      "entrada": 85863,
+      "salida": 3300,
+      "sin_precio": 0,
+      "usd_langfuse": 0.1584945,
+      "emb_llamadas": 20,
+      "emb_entrada": 1790,
+      "emb_salida": 0,
+      "emb_sin_precio": 20,
+      "emb_usd_langfuse": 0,
+      "n": 9,
+      "segundos": 150.499,
+      "mediana": 17.86,
+      "media": 16.722,
+      "usd_medio": 0.0176105,
+      "vis_entrada": 12582,
+      "vis_salida": 778,
+      "identificaciones": 10,
+      "posiciones": 12,
+      "resueltas": 4
+    },
+    "B": {
+      "errores": 0,
+      "llamadas": 49,
+      "entrada": 85236,
+      "salida": 6111,
+      "sin_precio": 0,
+      "usd_langfuse": 0.182853,
+      "emb_llamadas": 8,
+      "emb_entrada": 1142,
+      "emb_salida": 0,
+      "emb_sin_precio": 8,
+      "emb_usd_langfuse": 0,
+      "n": 9,
+      "segundos": 150.236,
+      "mediana": 14.828,
+      "media": 16.693,
+      "usd_medio": 0.020317,
+      "vis_entrada": 18128,
+      "vis_salida": 1994,
+      "identificaciones": 12,
+      "posiciones": 12,
+      "resueltas": 8
+    }
+  }
+}

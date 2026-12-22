@@ -54,3 +54,51 @@ Se reutilizó el brazo con inventario de la [comparación anterior](43-swu-visio
 | Generación en Langfuse | 0,1584945 USD | 0,182853 USD |
 
 La precisión observada supera los objetivos del 95 % de identificación y el 85 % de respuestas visuales en esta muestra pequeña. El coste sube un 15,4 %. La composición de dos cartas se resolvió tras una corrección. La mesa de tres unidades se identificó bien, incluidos los daños 1, 2 y 3. La validación final retuvo la respuesta y se contabiliza como fallo. Quedan pendientes las fotografías de partidas físicas y una revisión humana independiente.
+
+## 9.12 · Comparación de texto en Langfuse
+
+Se ejecutó la versión anterior A y después la candidata B con las mismas entradas y tres procesos por brazo. Se contrastaron los tokens locales con las observaciones de las 80 conversaciones y las nueve pruebas de imagen de la candidata. Las 89 puntuaciones categóricas `swu_fase9_revision_ia` quedaron verificadas en Langfuse. Las trazas, las preguntas, los criterios, las imágenes y el formulario de revisión humana se conservan fuera del repositorio. El [registro agregado](evidencias/swu-fase9.json) incluye el cierre de cada serie y su clasificación por caso.
+
+El criterio de conversación completa exige resolver los turnos previstos y respetar los límites del agente. Una pregunta ambigua puede requerir mostrar opciones y una pregunta sin información suficiente puede exigir una aclaración. Las seis pruebas de límites se cuentan aparte al medir rechazos de consultas contestables. Es una revisión de IA de salidas frente a una clave sintética. La separación de la clave protege la prueba frente a su uso por el agente. La autoría y la revisión no son independientes entre sí.
+
+| Conversaciones completas | A · Fase 8 | B · Fase 9 |
+|---|---:|---:|
+| Reglas | 8/8 | 7/8 |
+| Interacción | 8/16 | 14/16 |
+| Mesa descrita en texto | 4/6 | 4/6 |
+| Seguimiento | 3/4 | 3/4 |
+| Límites | 6/6 | 6/6 |
+| Total | 29/40 (72,5 %) | 34/40 (85 %) |
+
+Nueve casos pasaron de fallo a respuesta completa. Cuatro siguieron el camino inverso. En la fase 9 no se observaron contradicciones entre la conclusión y la explicación publicadas. El objetivo era cero. Esta muestra no permite garantizar esa tasa en producción.
+
+Los 34 casos contestables tuvieron diez abstenciones por falta de evidencia en A y cinco bloqueos de validación en B. Se incumple el objetivo de un rechazo como máximo. Se mide el rechazo final de una pregunta contestable. Para determinar si cada borrador rechazado era correcto habría que auditarlo por separado. Ambos brazos perdieron además una identidad al interpretar un número del título como segundo código de colección. Las cuatro conversaciones de seguimiento conservaron la ficha seleccionada. La última pregunta de una de ellas quedó sin resolver en cada brazo, por lo que tampoco se alcanzó el 100 % de seguimiento ni el 90 % global. Dos respuestas de B se publicaron tras la corrección única.
+
+| Medida en 40 conversaciones y 44 turnos | A | B |
+|---|---:|---:|
+| Tokens de entrada generativa | 303.644 | 268.121 |
+| Tokens de salida generativa | 11.722 | 15.430 |
+| Llamadas generativas | 228 | 202 |
+| Embeddings, llamadas y tokens | 104 y 4.175 | 68 y 2.562 |
+| Tiempo acumulado | 686,672 s | 575,409 s |
+| Duración media por conversación | 17,167 s | 14,385 s |
+| Mediana | 17,602 s | 15,672 s |
+| Generación total | 0,560964 USD | 0,5410515 USD |
+| Generación media | 0,014024 USD | 0,013526 USD |
+
+La media de tiempo baja un 16,2 % y la de coste un 3,5 %. Ambas cumplen los objetivos de 15 segundos y 0,020 USD por conversación de texto. Langfuse no aporta tarifa para embeddings. Estas cifras excluyen infraestructura y créditos. La comparación usa una ejecución por versión y caso, con posibles variaciones de carga y solapamiento con pruebas visuales. La reserva v2 queda como regresión tras este análisis. Las cifras de la [reserva v1](42-swu-reserva.md) corresponden a otras preguntas.
+
+## 9.13 · Producción
+
+| Control | Evidencia |
+|---|---|
+| Código publicado | [f77e8d6](https://github.com/Janunezmendoza1980/agente-tcg-entrega/commit/f77e8d6b17cb946457f6d5afa9fc68daab58e6ad) |
+| Integración continua | [Pruebas 51126917852](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/51126917852). Pasaron 333 pruebas en 14,58 s en GitHub y 333 en local |
+| Entrega continua | [Despliegue AWS 51127171087](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/51127171087). Construcción, publicación, reinicio y salud correctos |
+| Huella visible en Ajustes y verificada por SSM | `756b254437a49c79` |
+| Imagen activa y publicada en ECR | `sha256:9cc76aaa1337312b733859baa1065c43e4b3912bc0f39b22d0f37b55bd7cb8ef` |
+| Configuración en ejecución | Gemini 3.5 Flash en texto y multimodal, Vertex activo, autenticación OIDC, investigación web desactivada |
+
+Se abrió la [aplicación](https://d3q15r9f33zw25.cloudfront.net/) con una cuenta autorizada de Cognito. La consulta **Ficha SWU TWI-017** devolvió el anverso de Palpatine y el reverso de Sidious. Se comprobó visualmente la imagen del anverso en la captura privada. Sin repetir el código, se preguntó qué aspectos tenía cada cara y cuál permitía robar. La respuesta distinguió Astucia y Heroísmo de Astucia y Maldad. Identificó el robo en la cara de Palpatine si una unidad Heroísmo aliada había sido derrotada en esa fase. Se confirmó el cierre de sesión.
+
+La referencia de recuperación es la [versión anterior verificada](44-swu-produccion.md) con huella `7ad1e55dc56b3535`. La revisión documental posterior conserva la imagen de aplicación. Quedan fuera del repositorio las credenciales, las capturas, los identificadores de trazas y la reserva privada.

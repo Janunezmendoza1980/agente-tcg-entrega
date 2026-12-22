@@ -10,9 +10,11 @@ La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración ori
 
 ## Star Wars Unlimited
 
-En Ajustes se muestra la versión desplegada `7ad1e55dc56b3535`. El [registro de producción](docs/44-swu-produccion.md) documenta la imagen, las pruebas funcionales y los límites observados. La [guía de mantenimiento](docs/40-swu-mantenimiento.md) describe la sincronización. Para el rol de corpus de AWS, comprobar también los [permisos de lectura de SWU](docs/44-swu-produccion.md#lectura-del-inventario).
+La versión de producción `756b254437a49c79` incorpora la [fase 9 de precisión, evaluación y despliegue](docs/45-swu-precision.md). La ficha de cada líder distingue aspectos por cara y conserva los símbolos repetidos. Prueba **Ficha SWU TWI-017** y pregunta qué cara permite robar. Las respuestas de reglas pueden corregirse una vez y vuelven a validarse antes de mostrarse.
 
-La [evaluación independiente](docs/42-swu-reserva.md) obtuvo 30/40 conversaciones completas según revisión de IA. La [comparación visual](docs/43-swu-vision.md) midió una reducción del coste de generación del 36 % y una caída de 7/9 a 4/9 consultas resueltas. Sigue pendiente contrastar el reconocimiento con fotos de partidas físicas. Para obtener una ficha precisa se recomienda indicar el código impreso.
+En la reserva v2 la revisión de IA encontró 34/40 conversaciones completas frente a 29/40 con el código anterior. La prueba visual controlada identificó 12/12 posiciones y resolvió 8/9 consultas. Siguen pendientes las fotos de partidas físicas y la revisión humana. Se documentan los fallos y los costes en las [mediciones de fase 9](docs/evidencias/swu-fase9.json).
+
+La [guía de mantenimiento](docs/40-swu-mantenimiento.md) describe la sincronización. Verifica los [permisos de lectura de SWU](docs/44-swu-produccion.md#lectura-del-inventario) y las dos caras de cada líder nuevo. La [evaluación reservada v1](docs/42-swu-reserva.md) y la [comparación visual inicial](docs/43-swu-vision.md) se conservan como antecedentes.
 
 Escribe **Ficha SWU TWI-001** o **Ficha SWU Nala Se** para recuperar una carta. Con **Ficha SWU Darth Vader** se puede elegir entre las coincidencias. En una foto de mesa el asistente distingue copias y pide aclaración si le falta un dato decisivo para aplicar las reglas.
 
