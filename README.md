@@ -10,9 +10,11 @@ La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración ori
 
 ## Star Wars Unlimited
 
-La versión de producción `756b254437a49c79` incorpora la [fase 9 de precisión, evaluación y despliegue](docs/45-swu-precision.md). La ficha de cada líder distingue aspectos por cara y conserva los símbolos repetidos. Prueba **Ficha SWU TWI-017** y pregunta qué cara permite robar. Las respuestas de reglas pueden corregirse una vez y vuelven a validarse antes de mostrarse.
+La versión de producción `55e4086dd1969028` baja automáticamente al final del chat cuando eliges una carta. Puedes probarlo con **Ficha SWU Darth Vader**. Una vez seleccionada la carta se muestra el progreso de la consulta y después la respuesta.
 
-En la reserva v2 la revisión de IA encontró 34/40 conversaciones completas frente a 29/40 con el código anterior. La prueba visual controlada identificó 12/12 posiciones y resolvió 8/9 consultas. Siguen pendientes las fotos de partidas físicas y la revisión humana. Se documentan los fallos y los costes en las [mediciones de fase 9](docs/evidencias/swu-fase9.json).
+La [última regresión y el despliegue](docs/46-swu-seleccion.md) documentan 39/40 conversaciones resueltas y 9/9 consultas visuales controladas según revisión de IA. La media de texto fue de 18,55 segundos. Se corrigió la petición de datos que falló y se probaron aparte las dos aclaraciones afectadas. Las [métricas](docs/evidencias/swu-seleccion.json) distinguen la tanda completa de esta última comprobación. Quedan pendientes las fotografías reales y la revisión humana.
+
+La [fase 9](docs/45-swu-precision.md) incorporó los aspectos por cara, la distinción de símbolos repetidos y una corrección con revalidación. Prueba **Ficha SWU TWI-017** y pregunta qué cara permite robar.
 
 La [guía de mantenimiento](docs/40-swu-mantenimiento.md) describe la sincronización. Verifica los [permisos de lectura de SWU](docs/44-swu-produccion.md#lectura-del-inventario) y las dos caras de cada líder nuevo. La [evaluación reservada v1](docs/42-swu-reserva.md) y la [comparación visual inicial](docs/43-swu-vision.md) se conservan como antecedentes.
 

@@ -1,0 +1,149 @@
+{
+  "modelo": "gemini-3.5-flash",
+  "revision": "IA, sin revisión humana",
+  "tipo": "regresión sobre entradas conocidas",
+  "entradas_sha256": "d1d371bb3756b9655b625385ad71d5de094fdbba1af8fc028ed99e3540e6bf04",
+  "fase9": {
+    "texto": {
+      "errores": 0,
+      "llamadas": 202,
+      "entrada": 268121,
+      "salida": 15430,
+      "sin_precio": 0,
+      "usd_langfuse": 0.5410515,
+      "emb_llamadas": 68,
+      "emb_entrada": 2562,
+      "emb_salida": 0,
+      "emb_sin_precio": 68,
+      "emb_usd_langfuse": 0,
+      "n": 40,
+      "segundos": 575.409,
+      "mediana": 15.672,
+      "media": 14.385,
+      "usd_medio": 0.01352629,
+      "turnos": 44,
+      "validaciones": {
+        "respaldada": 28,
+        "no_respaldada": 5,
+        "corregida": 2,
+        "sin_estado": 9
+      },
+      "cierre": "5a39e0d9090601523527dccc34ee5996a089138b8eb179c1fe6188f786088cc0",
+      "completas": 34
+    },
+    "visual": {
+      "errores": 0,
+      "llamadas": 49,
+      "entrada": 85236,
+      "salida": 6111,
+      "sin_precio": 0,
+      "usd_langfuse": 0.182853,
+      "emb_llamadas": 8,
+      "emb_entrada": 1142,
+      "emb_salida": 0,
+      "emb_sin_precio": 8,
+      "emb_usd_langfuse": 0,
+      "n": 9,
+      "segundos": 150.236,
+      "mediana": 14.828,
+      "media": 16.693,
+      "usd_medio": 0.020317,
+      "vis_entrada": 18128,
+      "vis_salida": 1994,
+      "resueltas": 8,
+      "identificaciones": 12,
+      "posiciones": 12
+    }
+  },
+  "53f12f5": {
+    "texto": {
+      "errores": 4,
+      "llamadas": 205,
+      "entrada": 279369,
+      "salida": 12937,
+      "sin_precio": 0,
+      "usd_langfuse": 0.5354865,
+      "emb_llamadas": 70,
+      "emb_entrada": 2667,
+      "emb_salida": 0,
+      "emb_sin_precio": 70,
+      "emb_usd_langfuse": 0,
+      "n": 40,
+      "segundos": 741.911,
+      "mediana": 16.079,
+      "media": 18.548,
+      "usd_medio": 0.01338716,
+      "turnos": 44,
+      "validaciones": {
+        "respaldada": 35,
+        "sin_estado": 8,
+        "no_respaldada": 1
+      },
+      "cierre": "565a919d75235946fa6dad3abd62c2e3fb847fd3137c358dee1eb8e6cfa14803",
+      "completas": 39,
+      "por_categoria": {
+        "interaccion": {
+          "completo": 16
+        },
+        "limite": {
+          "completo": 5,
+          "incorrecto": 1
+        },
+        "mesa": {
+          "completo": 6
+        },
+        "reglas": {
+          "completo": 8
+        },
+        "seguimiento": {
+          "completo": 4
+        }
+      }
+    },
+    "visual": {
+      "errores": 1,
+      "llamadas": 50,
+      "entrada": 89723,
+      "salida": 5392,
+      "sin_precio": 0,
+      "usd_langfuse": 0.1831125,
+      "emb_llamadas": 9,
+      "emb_entrada": 1156,
+      "emb_salida": 0,
+      "emb_sin_precio": 9,
+      "emb_usd_langfuse": 0,
+      "n": 9,
+      "segundos": 230.893,
+      "mediana": 21.172,
+      "media": 25.655,
+      "usd_medio": 0.02034583,
+      "vis_entrada": 20243,
+      "vis_salida": 2129,
+      "resueltas": 9,
+      "identificaciones": 12,
+      "posiciones": 12
+    }
+  },
+  "100734d": {
+    "aclaraciones": {
+      "errores": 0,
+      "llamadas": 13,
+      "entrada": 20000,
+      "salida": 791,
+      "sin_precio": 0,
+      "usd_langfuse": 0.037119,
+      "emb_llamadas": 5,
+      "emb_entrada": 147,
+      "emb_salida": 0,
+      "emb_sin_precio": 5,
+      "emb_usd_langfuse": 0,
+      "n": 2,
+      "segundos": 35.281,
+      "mediana": 17.64,
+      "media": 17.64,
+      "usd_medio": 0.0185595,
+      "completas": 2,
+      "serie": "solo las dos aclaraciones, fuera de la serie comparativa"
+    }
+  }
+}

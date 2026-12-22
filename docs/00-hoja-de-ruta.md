@@ -2,6 +2,7 @@
 
 ## Ampliación posterior a la entrega · Star Wars Unlimited
 
+- [Selección de carta, regresiones y despliegue vigente](46-swu-seleccion.md).
 - [Catálogo bilingüe y actualización](40-swu-mantenimiento.md) y [contraste de fuentes](41-swu-contraste.md).
 - [Evaluación reservada](42-swu-reserva.md) y [evaluación visual emparejada](43-swu-vision.md) con sus [métricas](evidencias/swu-evaluacion-20261222.json).
 - [Despliegue, pruebas autenticadas y recuperación de fase 8](44-swu-produccion.md).
