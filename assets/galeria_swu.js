@@ -21,7 +21,8 @@ export default function ({parentElement, data, setTriggerValue}) {
     };
     // Únicamente rutas del inventario. Se mantienen los prefijos / y // tal como los da el CDN.
     const valida = url => typeof url === 'string' && url.length <= 512 &&
-        /^https:\/\/cdn\.starwarsunlimited\.com\/\/?[A-Za-z0-9_-]+\.png$/.test(url);
+        (/^https:\/\/cdn\.starwarsunlimited\.com\/\/?[A-Za-z0-9_-]+\.png$/.test(url) ||
+         /^https:\/\/cdn\.svc\.asmodee\.net\/production-payload-swu\/card_medias\/(?:[a-zA-Z0-9_'-]|%20)+\.png$/.test(url));
     for (const carta of data.cartas) {
         const item = crear(grid, 'article', 'carta');
         const imagenes = carta.imagenes || {};
