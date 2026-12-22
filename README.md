@@ -12,7 +12,7 @@ La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración ori
 
 La [fase 10](docs/47-swu-latencia.md) conserva los 24 aciertos en la reserva nueva y reduce el tiempo medio de 12,38 a 8,31 segundos. La regresión conocida obtuvo 39/40 y la visual 9/9 según revisión de IA. Tras ajustar una aclaración parcial, los dos controles específicos pasaron por separado. Consulta los [resultados agregados](docs/evidencias/swu-fase10.json). Quedan pendientes las fotografías reales y la revisión humana.
 
-Prueba **Ficha SWU Darth Vader**. El chat [baja al final cuando eliges una carta](docs/46-swu-seleccion.md), muestra la etapa de la consulta y presenta el resultado.
+La [versión desplegada y verificada](docs/47-swu-latencia.md#1010--publicación-y-verificación) es `6f9eddc611a7c464`. Prueba **Ficha SWU Darth Vader**. El chat [baja al final cuando eliges una carta](docs/46-swu-seleccion.md), muestra la etapa de la consulta y presenta el resultado.
 
 La [fase 9](docs/45-swu-precision.md) incorporó los aspectos por cara, la distinción de símbolos repetidos y una corrección con revalidación. Prueba **Ficha SWU TWI-017** y pregunta qué cara permite robar.
 

@@ -52,3 +52,19 @@ Se conciliaron las llamadas, modelos y tokens con Langfuse y se verificaron 97 c
 ### Prueba puntual de MCP contra Neon
 
 Tras listar juegos, abrir otra sesión para consultar una ficha tardó 2,715 s. Reutilizar la sesión tardó 0,492 s y la repetición desde caché 0,001 s. Con un nombre ambiguo se pasó de 1,529 a 0,467 s y con un título incompatible de 1,571 a 0,453 s. Se conservaron las opciones y el rechazo del conflicto. La primera llamada de listado tardó 1,465 y 1,357 s respectivamente. El objetivo de 2 s para ficha se observó en caliente. Estas medidas aisladas no caracterizan la concurrencia de producción.
+
+## 10.10 · Publicación y verificación
+
+| Comprobación | Resultado |
+|---|---|
+| Código | [20c1bb2](https://github.com/Janunezmendoza1980/agente-tcg-entrega/commit/20c1bb2a8146a6986136dd84f47f44218f4f6928) |
+| Integración continua | [389 pruebas en 14,40 s](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/51190733179) |
+| Despliegue continuo | [Ejecución 51190957430](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/51190957430) completada en la instancia existente |
+| Imagen publicada en ECR | `sha256:7330ec94b6a18108b3101c2286d56bcf5f3e6f8c6b1ed5ba877e74132f9ad52e` |
+| Aplicación | `6f9eddc611a7c464` tanto en local como en Ajustes de [producción](https://d3q15r9f33zw25.cloudfront.net/). Salud de CloudFront con HTTP 200 y cuerpo `ok`. |
+
+En Edge se inició sesión con Cognito, se creó un hilo, se eligió ASH-243 entre doce opciones de Darth Vader y se consultó la curación de ARC-170 (JTL-114) con un daño en la base. Se observaron las etapas de identificación, inventario, reglamento, preparación y verificación. El resultado fue **un máximo de un daño**, con referencias a las páginas 32 y 7. La espera observada en esa consulta fue de 9,53 s. Esta medida web aislada se mantiene fuera de las series anteriores.
+
+El primer control automático buscó el código JTL-114 en el texto y falló porque la interfaz lo mostraba en la galería. Tras cerrar sesión y volver a entrar, se abrió el mismo hilo y se verificaron los códigos ASH-243 y JTL-114 en las fichas y la cantidad en el texto. Se volvió a cerrar sesión. La prueba confirmó la persistencia sin repetir la inferencia.
+
+Se comprobó que los 28 turnos de la reserva v3 no coinciden literalmente con los 44 de v2 tras normalizar el texto. Los cuatro seguimientos mantuvieron la carta en ambas versiones. Se preparó una hoja privada de 48 respuestas con el orden de las variantes oculto para revisión humana posterior.
