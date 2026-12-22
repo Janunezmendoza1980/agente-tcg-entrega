@@ -42,7 +42,7 @@ from memoria import abrir_memoria
 from observabilidad import invocar as invocar_con_traza
 from historial_web import RepositorioWebPostgres, crear_adjunto, referencia_adjunto
 from servicios import servicios_reales
-from galeria_swu import formato_respuesta_swu, galeria
+from galeria_swu import formato_respuesta_swu, galeria, seguir_seleccion
 from version_app import version
 
 
@@ -1102,18 +1102,28 @@ if st.session_state.pendiente:
             st.markdown('**' + escapar_markdown(peticion['mensaje']) + '**')
             prefijo = f"swu_{st.session_state.thread_id}_{peticion['pos']}_"
             eleccion = None
-            if any(o.get('imagenes') for o in peticion['opciones']):
-                eleccion = galeria(peticion['opciones'], prefijo + 'galeria', elegir=True)
-            else:
-                for opcion in peticion['opciones']:
-                    if st.button(opcion['etiqueta'], key=prefijo + opcion['codigo'], **ANCHO_COMPLETO):
-                        eleccion = opcion['codigo']
-            if st.button('Ninguna de estas · Cancelar', key=prefijo + 'cancelar'):
-                eleccion = 'cancelar'
+            selector = st.empty()
+            with selector.container():
+                if any(o.get('imagenes') for o in peticion['opciones']):
+                    eleccion = galeria(peticion['opciones'], prefijo + 'galeria', elegir=True)
+                else:
+                    for opcion in peticion['opciones']:
+                        if st.button(opcion['etiqueta'], key=prefijo + opcion['codigo'], **ANCHO_COMPLETO):
+                            eleccion = opcion['codigo']
+                if st.button('Ninguna de estas · Cancelar', key=prefijo + 'cancelar'):
+                    eleccion = 'cancelar'
             if eleccion:
                 try:
+                    turno = uuid.uuid4().hex
+                    if eleccion != 'cancelar':
+                        # Sustituir todo el bloque de opciones por una única línea.
+                        # Otro contenedor conservaría botones obsoletos hasta el rerun.
+                        selector.caption(f'Carta seleccionada · {eleccion}')
+                        seguir_seleccion(data={'turno':turno}, key='progreso_swu')
                     with st.spinner('Retomando la consulta…'):
                         reanudar(eleccion)
+                    if eleccion != 'cancelar':
+                        st.session_state.seguir_swu = (st.session_state.thread_id, turno)
                     st.rerun()
                 except Exception:
                     st.error('No he podido retomar la consulta. Vuelve a abrir la conversación.')
@@ -1147,3 +1157,7 @@ if st.session_state.pendiente:
                     st.error(f"Error al reanudar el grafo: {error}")
 
 pie_legal()
+
+seguimiento = st.session_state.pop('seguir_swu', None)
+if seguimiento and seguimiento[0] == st.session_state.thread_id:
+    seguir_seleccion(data={'turno':seguimiento[1]}, key='fin_respuesta_swu')

@@ -26,6 +26,13 @@ def formato_respuesta_swu(contenido):
     return '\n\n'.join(parrafos)
 
 
+seguir_seleccion = st.components.v2.component(
+    'seguir_seleccion_swu',
+    html='<span class="fin-swu" aria-hidden="true"></span>',
+    js=(ASSETS / 'seguir_swu.js').read_text(encoding='utf-8'),
+)
+
+
 _galeria = st.components.v2.component(
     'galeria_cartas_swu',
     html='<section class="coleccion" aria-label="Cartas de Star Wars Unlimited"></section>',

@@ -8,6 +8,9 @@ PATRON = re.compile(r'(' + '|'.join(COLECCIONES) + r')[ _#–—-]*(T?)([0-9]{1,
 REIMPRESIONES = json.loads((Path(__file__).parent / 'datos' / 'reimpresiones_swu.json').read_bytes())
 _EN_TITULO = re.compile(r'(?<!\w)' + PATRON.pattern + r'(?!\w)', re.IGNORECASE)
 _NUEVO = re.compile(r'(?<!\w)([A-Z]{2,3}\d{0,2})[-_](T?\d{3})(?!\w)', re.IGNORECASE)
+# Designaciones impresas en títulos y subtítulos de la colección. Se cotejan
+# igualmente con el nombre de la ficha y nunca cuentan como referencia de set.
+MODELOS_IMPRESOS = frozenset({'ARC-170', 'HWK-290', 'ST-149'})
 
 
 def codigo(valor):
@@ -22,7 +25,8 @@ def separar_referencia(texto, *, admitir_nuevos=False):
     """Un único código al principio o al final, con título opcional."""
     hallados = list(_EN_TITULO.finditer(texto))
     if admitir_nuevos:
-        hallados.extend(m for m in _NUEVO.finditer(texto) if m[1].upper() not in COLECCIONES)
+        hallados.extend(m for m in _NUEVO.finditer(texto)
+                        if m[1].upper() not in COLECCIONES and m[0].upper() not in MODELOS_IMPRESOS)
     if len(hallados) != 1:
         return '', texto
     m = hallados[0]

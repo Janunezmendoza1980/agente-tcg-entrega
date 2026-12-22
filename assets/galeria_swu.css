@@ -3,6 +3,8 @@
   max-width:940px; margin:4px 0 10px; font:14px/1.35 "Segoe UI",sans-serif; color:#f3f2ff; }
 .individual { max-width:245px; }
 .pareja { max-width:540px; }
+.continuando { grid-column:1 / -1; color:#c7bcff; font-weight:600; padding:.75rem 0; }
+.elegir:disabled { opacity:.55; cursor:wait; }
 .carta { min-width:0; display:flex; flex-direction:column; padding:10px; border:1px solid #393d54;
   border-radius:14px; background:linear-gradient(155deg,#292c40,#171925); }
 .carta:focus-within { border-color:#a99eff; }

@@ -101,7 +101,13 @@ export default function ({parentElement, data, setTriggerValue}) {
             boton(cabecera, 'voltear', 'Voltear', voltear);
         }
         if (data.elegir) {
-            boton(acciones, 'elegir', 'Elegir', () => setTriggerValue('eleccion', carta.codigo))
+            boton(acciones, 'elegir', 'Elegir', () => {
+                grid.querySelectorAll('.elegir').forEach(b => { b.disabled = true; });
+                const aviso = crear(grid, 'div', 'continuando', 'Consultando ' + carta.etiqueta + '…');
+                aviso.setAttribute('role', 'status');
+                aviso.scrollIntoView({block: 'center', behavior: 'instant'});
+                setTriggerValue('eleccion', carta.codigo);
+            })
                 .setAttribute('aria-label', 'Elegir ' + carta.etiqueta);
         }
         mostrar();
