@@ -14,6 +14,11 @@ if __name__ == '__main__':
     sys.path.insert(0, str(ROOT))
 
 ENTRADAS = 'd1d371bb3756b9655b625385ad71d5de094fdbba1af8fc028ed99e3540e6bf04'
+ENTRADAS_V3 = '3e815da0d6e7c6029651f53a5be7fd2645a63404d0e86f2556c368d6d1910212'
+RESERVAS = {
+    ENTRADAS: ('SWU-reserva-v2', 40, '4dc7950e5ba0ec1239e39951bff03b9c146fa750d7945f7165543e1dc9eb284f'),
+    ENTRADAS_V3: ('SWU-reserva-v3', 24, '7bea41195352255371468e4eb900089da184afb6e41ef045aa4f2a5eb5168181'),
+}
 
 
 def caso(entrada, destino, meta):
@@ -22,7 +27,7 @@ def caso(entrada, destino, meta):
     from scripts.evaluar_swu import conversar, get_client
     cliente = get_client()
     ruta = destino / (entrada['id'] + '.json')
-    with cliente.start_as_current_observation(name='SWU-reserva-v2', input=entrada, metadata=meta) as span:
+    with cliente.start_as_current_observation(name=RESERVAS[meta['entradas']][0], input=entrada, metadata=meta) as span:
         salida = conversar(entrada['turnos'])
         span.update(output=salida)
         registro = dict(id=entrada['id'], traza=span.trace_id, salida=salida)
@@ -40,7 +45,9 @@ def main():
     cli.add_argument('--ejecutar', action='store_true', required=True)
     args = cli.parse_args()
     datos = args.entradas.read_bytes()
-    ds.exigir(hashlib.sha256(datos).hexdigest() == ENTRADAS, 'Entrada alterada')
+    huella = hashlib.sha256(datos).hexdigest()
+    ds.exigir(huella in RESERVAS, 'Entrada alterada')
+    _, cantidad, clave = RESERVAS[huella]
     entradas = list(map(json.loads, datos.splitlines()))
     destino = args.destino.resolve()
     ds.exigir(not destino.is_relative_to(ROOT), 'Usar una carpeta privada externa')
@@ -48,7 +55,7 @@ def main():
               and get_client().auth_check(), 'Revisar servicios')
     meta = dict(inicio=datetime.now(timezone.utc).isoformat(), modelo=config.MODELO_GENERATIVO,
                 embedding=config.MODELO_EMBEDDINGS, reglamento='9.0', cartas=2560,
-                huella='4dc7950e5ba0ec1239e39951bff03b9c146fa750d7945f7165543e1dc9eb284f', entradas=ENTRADAS, procesos=3,
+                huella=clave, entradas=huella, procesos=3,
                 codigo={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in ROOT.glob('*.py')})
     destino.mkdir(parents=True, exist_ok=True)
     manifiesto = destino / 'config.json'
@@ -64,7 +71,7 @@ def main():
         for t in trabajos:
             print(*t.result(), flush=True)
     registros = [(destino / (e['id'] + '.json')).read_bytes() for e in entradas]
-    ds.exigir(len({json.loads(r)['traza'] for r in registros}) == 40, 'Revisar las trazas')
+    ds.exigir(len({json.loads(r)['traza'] for r in registros}) == cantidad, 'Revisar las trazas')
     sello = hashlib.sha256(b'\n'.join(registros)).hexdigest()
     with (destino / 'cierre.sha256').open('x') as f:
         f.write(sello)

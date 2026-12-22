@@ -65,7 +65,7 @@ MAX_CHARS_EVALUACION = 1500
 # --------------------------------------------------
 TIMEOUT_API_SEGUNDOS = _entero("TIMEOUT_API_SEGUNDOS", 30)
 MAX_INTENTOS_API = _entero("MAX_INTENTOS_API", 2)
-MCP_JUEGOS_CACHE_SEGUNDOS = _entero("MCP_JUEGOS_CACHE_SEGUNDOS", 60)
+MCP_JUEGOS_CACHE_SEGUNDOS = _entero("MCP_JUEGOS_CACHE_SEGUNDOS", 300)
 
 # --------------------------------------------------
 # ENTRADAS (límites del enunciado: audio de hasta 30 s)

@@ -10,9 +10,9 @@ La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración ori
 
 ## Star Wars Unlimited
 
-La versión de producción `55e4086dd1969028` baja automáticamente al final del chat cuando eliges una carta. Puedes probarlo con **Ficha SWU Darth Vader**. Una vez seleccionada la carta se muestra el progreso de la consulta y después la respuesta.
+La [fase 10](docs/47-swu-latencia.md) conserva los 24 aciertos en la reserva nueva y reduce el tiempo medio de 12,38 a 8,31 segundos. La regresión conocida obtuvo 39/40 y la visual 9/9 según revisión de IA. Tras ajustar una aclaración parcial, los dos controles específicos pasaron por separado. Consulta los [resultados agregados](docs/evidencias/swu-fase10.json). Quedan pendientes las fotografías reales y la revisión humana.
 
-La [última regresión y el despliegue](docs/46-swu-seleccion.md) documentan 39/40 conversaciones resueltas y 9/9 consultas visuales controladas según revisión de IA. La media de texto fue de 18,55 segundos. Se corrigió la petición de datos que falló y se probaron aparte las dos aclaraciones afectadas. Las [métricas](docs/evidencias/swu-seleccion.json) distinguen la tanda completa de esta última comprobación. Quedan pendientes las fotografías reales y la revisión humana.
+Prueba **Ficha SWU Darth Vader**. El chat [baja al final cuando eliges una carta](docs/46-swu-seleccion.md), muestra la etapa de la consulta y presenta el resultado.
 
 La [fase 9](docs/45-swu-precision.md) incorporó los aspectos por cara, la distinción de símbolos repetidos y una corrección con revalidación. Prueba **Ficha SWU TWI-017** y pregunta qué cara permite robar.
 

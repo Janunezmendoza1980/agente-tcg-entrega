@@ -42,6 +42,8 @@ from multimodal import ErrorEntrada, limitar_frases
 from servicios import RUTAS, Servicios
 from seguridad_prompt import MENSAJE_BLOQUEO, MARCA_HISTORIAL, intento_inyeccion
 from contexto_cartas import cartas_anteriores, cartas_actuales
+from latencia import progreso
+from router_mixto import normalizar
 
 AFIRMATIVOS = {"s", "si", "sí", "y", "yes", "ok", "vale"}
 INVESTIGACION_NO_DISPONIBLE = (
@@ -164,6 +166,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             return {"textos_imagenes": []}
 
         textos, observadas, dudas = [], [], []
+        progreso('Identificando las imágenes')
         mesa = False
 
         try:
@@ -205,6 +208,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
         if intento_inyeccion(estado.get('pregunta')) or not estado.get("ruta_audio"):
             return {}
 
+        progreso('Transcribiendo el audio')
         try:
             return {
                 "texto_audio": s.leer_audio(estado["ruta_audio"])
@@ -276,6 +280,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
                 "ruta": "estado",
             }
 
+        progreso('Identificando la consulta')
         juegos = s.juegos()
 
         previas = contexto_swu.anteriores(estado.get('mensajes')) if s.cartas_swu else []
@@ -284,6 +289,11 @@ def construir_grafo(s: Servicios, checkpointer=None):
         local = decidir_por_reglas(consulta, juegos)
         if local and local.get('solo_ficha'):
             decision = local
+        elif len(previas)==1 and normalizar(consulta) in (
+                'cuantos puntos de vida tiene esa carta', 'que aspectos tiene esa carta',
+                'cuanta vida tiene esa unidad', 'que hace esa carta', 'cuanto cuesta esa carta'):
+            decision = dict(ruta='reglas',juego=seleccion_swu.JUEGO,indices_swu=[1],
+                            origen='reglas',solo_ficha=True)
         elif estado.get('observadas_swu') and not pregunta and not estado.get('texto_audio'):
             decision = dict(ruta='reglas',juego=seleccion_swu.JUEGO,solo_ficha=True)
         else:
@@ -329,6 +339,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
         return cambios
 
     def directo(estado):
+        progreso('Preparando la respuesta')
         return {
             "respuesta": s.responder(
                 estado["consulta"],
@@ -439,6 +450,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             advertencias = estado.get('advertencias_reglas') or []
             return {"validacion_respuesta": "omitida", "fragmentos_validacion": [],
                     "respuesta": estado.get('respuesta', '') + ('\n\n' + ' '.join(advertencias) if advertencias else '')}
+        progreso('Verificando la respuesta')
         try:
             fragmentos = estado.get("fragmentos_validacion") or []
             if estado.get('control_swu') is not None and s.validar_swu:
@@ -480,6 +492,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
         }
 
     def banlist(estado):
+        progreso('Consultando la lista de restricciones')
         try:
             return {
                 "respuesta": formatear_banlist(
@@ -621,6 +634,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
         ):
             return {}
 
+        progreso('Preparando el audio')
         try:
             resumen = limitar_frases(
                 s.resumir(estado["respuesta"])

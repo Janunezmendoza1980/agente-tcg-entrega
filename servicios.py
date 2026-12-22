@@ -19,7 +19,8 @@ import multimodal
 import vision_swu
 import cliente_mcp_banlist
 from router_mixto import decidir_por_reglas, validar_decision_modelo
-from clientes import cliente_general, cliente_investigacion, llamar_gemini
+from clientes import cliente_general, cliente_investigacion, llamar_gemini, limite_inicial
+from latencia import anticipar
 from modelos import EstadoInvestigacion, ResultadoReglas
 
 
@@ -221,6 +222,7 @@ def servicios_reales():
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         system_instruction=INSTRUCCIONES_ROUTER,
+                        http_options=limite_inicial(8),
                         temperature=0,
                         max_output_tokens=400,
                         response_mime_type="application/json",
@@ -331,11 +333,14 @@ def servicios_reales():
 
     def juegos():
         # Si MCP no está disponible, el RAG sigue pudiendo consultar sus juegos.
+        # Las dos listas públicas son independientes y usan conexiones distintas.
+        pendiente = anticipar(cache_juegos.obtener)
+        disponibles = crag.juegos()
         try:
-            juegos_banlist = cache_juegos.obtener()
+            juegos_banlist = pendiente.result()
         except cliente_mcp_banlist.ErrorMCP:
             juegos_banlist = []
-        return sorted(set(crag.juegos()) | set(juegos_banlist))
+        return sorted(set(disponibles) | set(juegos_banlist))
 
     from dictamen_swu import validar
     return Servicios(

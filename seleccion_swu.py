@@ -6,6 +6,7 @@ from cliente_mcp_banlist import ErrorMCP
 
 from contexto_swu import JUEGO, guardar
 from caras_swu import ASPECTOS, coincide
+from latencia import progreso
 ERROR = 'No he podido consultar el inventario de Star Wars Unlimited. Vuelve a intentarlo en unos segundos.'
 
 
@@ -58,6 +59,7 @@ def buscar(estado, servicio, releer=None):
     from vision_swu import referencia, describir, ErrorEntrada
     from seguridad_prompt import MENSAJE_BLOQUEO
     refs = estado['referencias_swu']
+    progreso('Consultando el inventario de cartas')
     try:
         lote = servicio(refs)
         for pos, (ref, r) in enumerate(zip(refs, lote['resultados'], strict=True)):
@@ -124,6 +126,7 @@ def elegir(estado, servicio):
     fichas = dict(lote['fichas'])
     faltan = list(dict.fromkeys(uid for uid in ids if uid not in fichas))
     if faltan:
+        progreso('Recuperando las fichas seleccionadas')
         try:
             fichas.update(servicio(faltan)['fichas'])
         except ErrorMCP:

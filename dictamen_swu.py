@@ -6,7 +6,8 @@ import re
 
 from google.genai import types
 import config
-from clientes import llamar_gemini
+from clientes import llamar_gemini, limite_inicial
+from latencia import progreso
 from caras_swu import ASPECTOS
 from codigos_swu import MODELOS_IMPRESOS
 
@@ -123,9 +124,13 @@ def calcular(operacion, numeros, exigidos=(), aportados=()):
 
 
 def pedir(cliente, tipo, instrucciones, datos, esquema, limite):
+    validacion = tipo=='Validación SWU'
+    progreso({'Validación SWU':'Verificando la respuesta', 'Corrección SWU':'Revisando la respuesta'}.get(
+        tipo, 'Preparando la respuesta'))
     r = llamar_gemini(tipo, lambda: cliente.models.generate_content(
         model=config.MODELO_GENERATIVO, contents=json.dumps(datos, ensure_ascii=False),
         config=types.GenerateContentConfig(system_instruction=instrucciones,
+            http_options=limite_inicial(15 if validacion else 20),
             temperature=0, max_output_tokens=limite, response_mime_type='application/json',
             response_schema=esquema, thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO))),
         max_intentos=2, modelo=config.MODELO_GENERATIVO)
@@ -136,12 +141,21 @@ def datos(pregunta, fragmentos, cartas):
     fichas, observaciones = [], []
     for c in cartas or []:
         if c.get('origen') == 'catalogo_swu':
-            fichas.append({k:v for k,v in c['contenido'].items() if k not in
-                           ('carta_id','imagenes','fuente','fuente_texto','revision','consultado')})
+            ficha = {k:v for k,v in c['contenido'].items() if k not in
+                     ('carta_id','imagenes','fuente','fuente_texto','revision','consultado')}
+            # La ficha de una sola cara ya contiene sus valores impresos. Conservar
+            # siempre las dos caras de líderes y bases, incluidos los iconos repetidos.
+            if len(ficha.get('caras',{}))==1 and ficha.get('tipo')!='Leader':
+                ficha.pop('caras')
+            ficha['notas'] = [{k:v for k,v in nota.items() if k not in ('fuente','nota_id')}
+                              for nota in ficha.get('notas',[])]
+            fichas.append(ficha)
         else:
             observaciones.append(c['contenido'])
-    return dict(pregunta=pregunta, fichas=fichas, observaciones=observaciones,
-                reglamento={f'F{i}':f for i,f in enumerate(fragmentos,1)})
+    reglas = {f'F{i}':dict(contenido=f['contenido'],
+              fuente={k:v for k,v in f['fuente'].items() if k in ('documento','paginas')})
+              for i,f in enumerate(fragmentos,1)}
+    return dict(pregunta=pregunta, fichas=fichas, observaciones=observaciones, reglamento=reglas)
 
 
 def comprobar_operaciones(operaciones):
@@ -158,6 +172,17 @@ def comprobar_operaciones(operaciones):
         if type(op['resultado']) is not int or real != op['resultado']:
             return f"Revisa {op}. Con esos operandos el resultado es {real}."
     return ''
+
+
+def precisar_vida(pregunta, aclaracion):
+    """En combate, la vida impresa no basta para decidir una derrota."""
+    if (re.search(r'\b(?:atac\w*|ataque\w*|combate|defensor\w*)\b', pregunta, re.I)
+            and re.search(r'\b(?:muer\w*|derrot\w*|sobreviv\w*|destru\w*|letal)\b', pregunta, re.I)
+            and re.search(r'\bvida\b', aclaracion, re.I)
+            and not re.search(r'\b(?:vida|da[ñn]o\w*|pv|hp|herid\w*)\b', pregunta, re.I)
+            and not re.search(r'\b(?:restante\w*|actual\w*|queda\w*|da[ñn]o\w*|herid\w*)\b', aclaracion, re.I)):
+        return aclaracion + ' Para la vida, indica cuánto le queda al defensor tras aplicar modificadores y descontar el daño acumulado.'
+    return aclaracion
 
 
 def generar(cliente, pregunta, fragmentos, cartas, correccion=None):
@@ -180,6 +205,8 @@ def generar(cliente, pregunta, fragmentos, cartas, correccion=None):
                     r'\b(?:necesito|necesitamos|indica|indícame|dime|confirma|aclara|precisa|especifica)\b',
                     conclusion, re.I):
                 return '', {'fallo':'Pide únicamente el dato decisivo que falta mediante una pregunta concreta.'}
+            if not cartas:
+                conclusion = precisar_vida(pregunta, conclusion)
             bloques = []
         elif r['estado']=='resolver' and r['fundamentos']:
             bloques = r['fundamentos']

@@ -25,6 +25,9 @@ import os
 import re
 import shutil
 import uuid
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
+from queue import Empty, SimpleQueue
 from datetime import date, datetime
 from pathlib import Path
 
@@ -44,6 +47,7 @@ from historial_web import RepositorioWebPostgres, crear_adjunto, referencia_adju
 from servicios import servicios_reales
 from galeria_swu import formato_respuesta_swu, galeria, seguir_seleccion
 from version_app import version
+from latencia import avisar
 
 
 # ------------------------------------------------------------
@@ -570,7 +574,32 @@ def invocar(entrada, cfg):
     """Invoca el grafo y devuelve el resultado o la interrupción."""
     if config.MEMORIA_BACKEND == 'postgres' and not repositorio_web().pertenece(cfg['configurable']['thread_id']):
         raise PermissionError('La conversación no está disponible.')
-    return invocar_con_traza(grafo, entrada, cfg)
+    # La interfaz solo recibe nombres de etapas. El trabajo no accede a Streamlit.
+    cola = SimpleQueue()
+    def ejecutar():
+        token = avisar.set(cola.put)
+        try:
+            return invocar_con_traza(grafo, entrada, cfg)
+        finally:
+            avisar.reset(token)
+
+    etiqueta = 'Retomando la consulta…' if isinstance(entrada, Command) else 'Procesando la consulta…'
+    panel = st.empty()
+    estado = panel.status(etiqueta, expanded=False)
+    try:
+        with ThreadPoolExecutor(max_workers=1, thread_name_prefix='turno-tcg') as pool:
+            tarea = pool.submit(copy_context().run, ejecutar)
+            while not tarea.done():
+                try:
+                    paso = cola.get(timeout=0.08)
+                except Empty:
+                    continue
+                if paso != etiqueta:
+                    etiqueta = paso
+                    estado.update(label=paso+'…')
+            return tarea.result()
+    finally:
+        panel.empty()
 
 
 def procesar_resultado(resultado):
@@ -1050,7 +1079,7 @@ if entrada_grafo is not None:
 
     with st.chat_message("assistant"):
         st.markdown('<div class="tcg-message-role tcg-message-assistant">Respuesta</div>', unsafe_allow_html=True)
-        with st.spinner("El asistente está pensando…"):
+        with st.container():
             try:
                 procesar_resultado(invocar(entrada_grafo, cfg))
 
@@ -1120,8 +1149,7 @@ if st.session_state.pendiente:
                         # Otro contenedor conservaría botones obsoletos hasta el rerun.
                         selector.caption(f'Carta seleccionada · {eleccion}')
                         seguir_seleccion(data={'turno':turno}, key='progreso_swu')
-                    with st.spinner('Retomando la consulta…'):
-                        reanudar(eleccion)
+                    reanudar(eleccion)
                     if eleccion != 'cancelar':
                         st.session_state.seguir_swu = (st.session_state.thread_id, turno)
                     st.rerun()

@@ -1,0 +1,314 @@
+{
+  "modelo": "gemini-3.5-flash",
+  "embedding": "gemini-embedding-001",
+  "cartas": 2560,
+  "reglamento": "9.0",
+  "revision": "IA",
+  "fotos_fisicas": 0,
+  "revision_humana": false,
+  "unidades": "Tiempos de conversación en segundos. Costes generativos de Langfuse en USD. Embeddings sin precio.",
+  "versiones": {
+    "A": "55e4086dd1969028",
+    "B": "212ed876abc7612a",
+    "ajuste": "6f9eddc611a7c464"
+  },
+  "series": {
+    "C": {
+      "intentos_fallidos": 4,
+      "llamadas": 205,
+      "entrada": 279369,
+      "salida": 12937,
+      "sin_precio": 0,
+      "usd_langfuse": 0.5354865,
+      "emb_llamadas": 70,
+      "emb_entrada": 2667,
+      "emb_salida": 0,
+      "emb_sin_precio": 70,
+      "emb_usd_langfuse": null,
+      "n": 40,
+      "turnos": 44,
+      "segundos": 741.911,
+      "mediana": 16.079,
+      "media": 18.548,
+      "p95": 45.657,
+      "usd_medio": 0.01338716,
+      "pasos": {
+        "Router": 39,
+        "Embedding": 70,
+        "Evaluación": 70,
+        "Reformulación": 24,
+        "Generación SWU": 36,
+        "Validación SWU": 35,
+        "Corrección SWU": 1
+      },
+      "validacion": {
+        "respaldada": 35,
+        "sin_etiqueta": 8,
+        "no_respaldada": 1
+      },
+      "completas_ia": 39,
+      "parciales_ia": 0,
+      "sha256_entradas": "d1d371bb3756b9655b625385ad71d5de094fdbba1af8fc028ed99e3540e6bf04",
+      "sha256_criterios": "4dc7950e5ba0ec1239e39951bff03b9c146fa750d7945f7165543e1dc9eb284f",
+      "sha256_cierre": "565a919d75235946fa6dad3abd62c2e3fb847fd3137c358dee1eb8e6cfa14803"
+    },
+    "F10": {
+      "intentos_fallidos": 1,
+      "llamadas": 158,
+      "entrada": 216459,
+      "salida": 12238,
+      "sin_precio": 0,
+      "usd_langfuse": 0.4348305,
+      "emb_llamadas": 39,
+      "emb_entrada": 1840,
+      "emb_salida": 0,
+      "emb_sin_precio": 39,
+      "emb_usd_langfuse": null,
+      "n": 40,
+      "turnos": 44,
+      "segundos": 389.547,
+      "mediana": 9.742,
+      "media": 9.739,
+      "p95": 13.968,
+      "usd_medio": 0.01087076,
+      "pasos": {
+        "Router": 39,
+        "Embedding": 39,
+        "Evaluación": 39,
+        "Generación SWU": 36,
+        "Validación SWU": 36,
+        "Reformulación": 8
+      },
+      "validacion": {
+        "respaldada": 36,
+        "sin_etiqueta": 8
+      },
+      "completas_ia": 39,
+      "parciales_ia": 1,
+      "sha256_entradas": "d1d371bb3756b9655b625385ad71d5de094fdbba1af8fc028ed99e3540e6bf04",
+      "sha256_criterios": "4dc7950e5ba0ec1239e39951bff03b9c146fa750d7945f7165543e1dc9eb284f",
+      "sha256_cierre": "c6914e48e17c82db815801e9eba6f321bf334d3e48e2b5a736a2192b77522ac5"
+    },
+    "A": {
+      "intentos_fallidos": 0,
+      "llamadas": 115,
+      "entrada": 149139,
+      "salida": 7131,
+      "sin_precio": 0,
+      "usd_langfuse": 0.2878875,
+      "emb_llamadas": 36,
+      "emb_entrada": 1139,
+      "emb_salida": 0,
+      "emb_sin_precio": 36,
+      "emb_usd_langfuse": null,
+      "n": 24,
+      "turnos": 28,
+      "segundos": 297.215,
+      "mediana": 13.226,
+      "media": 12.384,
+      "p95": 16.968,
+      "usd_medio": 0.01199531,
+      "pasos": {
+        "Router": 23,
+        "Embedding": 36,
+        "Evaluación": 36,
+        "Reformulación": 12,
+        "Generación SWU": 22,
+        "Validación SWU": 22
+      },
+      "validacion": {
+        "respaldada": 22,
+        "sin_etiqueta": 6
+      },
+      "completas_ia": 24,
+      "parciales_ia": 0,
+      "sha256_entradas": "3e815da0d6e7c6029651f53a5be7fd2645a63404d0e86f2556c368d6d1910212",
+      "sha256_criterios": "7bea41195352255371468e4eb900089da184afb6e41ef045aa4f2a5eb5168181",
+      "sha256_cierre": "e30ddf2386ae0fc79ba1579c0f279f42171c6ac0668bb97d316f1c8dc7fac359"
+    },
+    "B": {
+      "intentos_fallidos": 0,
+      "llamadas": 88,
+      "entrada": 112201,
+      "salida": 6598,
+      "sin_precio": 0,
+      "usd_langfuse": 0.2276835,
+      "emb_llamadas": 18,
+      "emb_entrada": 747,
+      "emb_salida": 0,
+      "emb_sin_precio": 18,
+      "emb_usd_langfuse": null,
+      "n": 24,
+      "turnos": 28,
+      "segundos": 199.511,
+      "mediana": 8.078,
+      "media": 8.313,
+      "p95": 12.844,
+      "usd_medio": 0.00948681,
+      "pasos": {
+        "Router": 23,
+        "Embedding": 18,
+        "Evaluación": 18,
+        "Generación SWU": 22,
+        "Validación SWU": 22,
+        "Reformulación": 3
+      },
+      "validacion": {
+        "respaldada": 22,
+        "sin_etiqueta": 6
+      },
+      "completas_ia": 24,
+      "parciales_ia": 0,
+      "sha256_entradas": "3e815da0d6e7c6029651f53a5be7fd2645a63404d0e86f2556c368d6d1910212",
+      "sha256_criterios": "7bea41195352255371468e4eb900089da184afb6e41ef045aa4f2a5eb5168181",
+      "sha256_cierre": "ece856a31cb263fcd23f3d55787aa0fb747d2b672661538795b281078b1b60dd"
+    },
+    "vision10": {
+      "intentos_fallidos": 1,
+      "llamadas": 50,
+      "entrada": 89723,
+      "salida": 5392,
+      "sin_precio": 0,
+      "usd_langfuse": 0.1831125,
+      "emb_llamadas": 9,
+      "emb_entrada": 1156,
+      "emb_salida": 0,
+      "emb_sin_precio": 9,
+      "emb_usd_langfuse": null,
+      "n": 9,
+      "turnos": 9,
+      "segundos": 230.893,
+      "mediana": 21.172,
+      "media": 25.655,
+      "p95": 49.641,
+      "usd_medio": 0.02034583,
+      "pasos": {
+        "Imagen SWU media": 6,
+        "Router": 9,
+        "Imagen SWU alta": 5,
+        "Generación SWU": 9,
+        "Validación SWU": 9,
+        "Embedding": 9,
+        "Evaluación": 9,
+        "Reformulación": 3
+      },
+      "validacion": {
+        "respaldada": 9
+      },
+      "completas_ia": 9,
+      "parciales_ia": 0,
+      "posiciones_identificadas": 12,
+      "posiciones": 12
+    },
+    "vision-fase10": {
+      "intentos_fallidos": 0,
+      "llamadas": 41,
+      "entrada": 68008,
+      "salida": 5117,
+      "sin_precio": 0,
+      "usd_langfuse": 0.148065,
+      "emb_llamadas": 3,
+      "emb_entrada": 963,
+      "emb_salida": 0,
+      "emb_sin_precio": 3,
+      "emb_usd_langfuse": null,
+      "n": 9,
+      "turnos": 9,
+      "segundos": 102.67,
+      "mediana": 10.859,
+      "media": 11.408,
+      "p95": 14.328,
+      "usd_medio": 0.01645167,
+      "pasos": {
+        "Imagen SWU media": 6,
+        "Router": 9,
+        "Imagen SWU alta": 5,
+        "Generación SWU": 9,
+        "Validación SWU": 9,
+        "Embedding": 3,
+        "Evaluación": 3
+      },
+      "validacion": {
+        "respaldada": 9
+      },
+      "completas_ia": 9,
+      "parciales_ia": 0,
+      "posiciones_identificadas": 12,
+      "posiciones": 12
+    }
+  },
+  "comparaciones": [
+    {
+      "referencia": "C",
+      "candidata": "F10",
+      "mas_rapidas": 38,
+      "reduccion_pct": {
+        "segundos": 47.49,
+        "mediana": 39.41,
+        "entrada": 22.52,
+        "salida": 5.4,
+        "usd_langfuse": 18.8,
+        "llamadas": 22.93
+      }
+    },
+    {
+      "referencia": "A",
+      "candidata": "B",
+      "mas_rapidas": 24,
+      "reduccion_pct": {
+        "segundos": 32.87,
+        "mediana": 38.92,
+        "entrada": 24.77,
+        "salida": 7.47,
+        "usd_langfuse": 20.91,
+        "llamadas": 23.48
+      }
+    },
+    {
+      "referencia": "vision10",
+      "candidata": "vision-fase10",
+      "mas_rapidas": 9,
+      "reduccion_pct": {
+        "segundos": 55.53,
+        "mediana": 48.71,
+        "entrada": 24.2,
+        "salida": 5.1,
+        "usd_langfuse": 19.14,
+        "llamadas": 18.0
+      }
+    }
+  ],
+  "control_tras_ajuste": {
+    "completas_ia": 2,
+    "n": 2,
+    "segundos": [
+      11.672,
+      12.25
+    ],
+    "entrada": 16431,
+    "salida": 752,
+    "emb_entrada": 110,
+    "usd_langfuse": 0.0314145
+  },
+  "mcp_segundos": {
+    "orden": [
+      "listar_juegos",
+      "ficha",
+      "ambigua",
+      "conflicto"
+    ],
+    "nueva_sesion": [
+      1.465,
+      2.715,
+      1.529,
+      1.571
+    ],
+    "reutilizacion": [
+      1.357,
+      0.492,
+      0.467,
+      0.453
+    ],
+    "ficha_en_cache": 0.001
+  }
+}

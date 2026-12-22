@@ -7,6 +7,7 @@ sin esperar de verdad).
 """
 
 import logging
+from contextvars import ContextVar
 import time
 import httpx
 
@@ -18,6 +19,15 @@ import consumo
 from observabilidad import observacion, actualizar
 
 log = logging.getLogger(__name__)
+_intento = ContextVar('intento_vertex', default=1)
+
+
+def limite_inicial(segundos):
+    """Un primer intento corto. El único reintento conserva el plazo habitual."""
+    if not config.USAR_VERTEX or _intento.get() != 1:
+        return None
+    return types.HttpOptions(timeout=1000 * min(segundos, config.TIMEOUT_API_SEGUNDOS),
+                             retry_options=types.HttpRetryOptions(attempts=1))
 
 
 class ErrorConfiguracion(RuntimeError):
@@ -169,7 +179,11 @@ def llamar_gemini(tipo, funcion, max_intentos=None, dormir=time.sleep, *, modelo
         try:
             with observacion(tipo, 'embedding' if tipo.startswith('Embedding') else 'generation',
                              model=modelo, metadata={'intento': intento}) as span:
-                resultado = _ejecutar_gemini_con_traza(tipo, funcion, modelo, intento)
+                turno = _intento.set(intento)
+                try:
+                    resultado = _ejecutar_gemini_con_traza(tipo, funcion, modelo, intento)
+                finally:
+                    _intento.reset(turno)
                 try:
                     uso = consumo.uso_de_respuesta(resultado)
                     detalles = {k: v for k, v in {'input': uso.get('entrada'),

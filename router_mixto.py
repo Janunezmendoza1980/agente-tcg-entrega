@@ -2,6 +2,7 @@
 
 import re
 import unicodedata
+from codigos_swu import PATRON, separar_referencia
 
 
 def normalizar(texto):
@@ -35,6 +36,37 @@ def pide_estrategia(texto):
         r'best (?:play|move)|win this turn)\b', normalizar(texto)))
 
 
+_SWU = 'star_wars_unlimited'
+_FICHA = re.compile(
+    r'(?:qué hace|que hace|muéstrame|muestrame|enséñame|ensename|dame el texto de|'
+    r'cuánto cuesta|cuanto cuesta|qué aspectos tiene|que aspectos tiene|'
+    r'cuántos puntos de vida tiene|cuantos puntos de vida tiene) (?:la carta )?(.{2,120})',re.I)
+_CODIGO = re.compile(r'(?<!\w)'+PATRON.pattern+r'(?!\w)',re.I)
+
+
+def _swu(consulta):
+    """Solo expresiones completas. Una carta nombrada nunca pierde su título."""
+    limpia = consulta.strip(' ¿?!.')
+    prefijo = re.match(r'^(?:en )?(?:swu|star wars unlimited)\b[.,: ]*', limpia, re.I)
+    if prefijo:
+        limpia = limpia[prefijo.end():].lstrip(' ¿')
+    if re.search(r'\b(?:web|busca|investiga|internet|recomienda|mejor|estrategia|combo)\b',
+                 normalizar(limpia)) or pide_estrategia(limpia):
+        return None
+    ban = re.fullmatch(r'est[áa] (?:banead[ao]|prohibid[ao]) (.{2,80}?) en (Premier|Twin Suns|Eternal)', limpia, re.I)
+    if prefijo and ban and not re.search(r'\b(?:y|o)\b|[?¿]',ban[1],re.I):
+        return dict(ruta='banlist',juego=_SWU,carta=ban[1],formato=ban[2],origen='reglas')
+    if re.search(r'\b(?:prohibid\w*|banead\w*|banlist|legal|permitid\w*|magic|lorcana|pokemon|digimon)\b',
+                 normalizar(limpia)):
+        return None
+    ficha = _FICHA.fullmatch(limpia)
+    if ficha and _CODIGO.search(ficha[1]):
+        ref,nombre = separar_referencia(ficha[1], admitir_nuevos=True)
+        if ref and not re.search(r'\b(?:si|al|cuando|con|contra|o|y|en|tras|puedo)\b|[?¿,]',nombre,re.I):
+            return dict(ruta='reglas',juego=_SWU,cartas_swu=[ficha[1]],solo_ficha=True,origen='reglas')
+    return None
+
+
 def decidir_por_reglas(consulta, juegos):
     """Devuelve una decisión solo cuando el mensaje entero encaja sin ambigüedad."""
     # Las descripciones de adjuntos pueden contener frases que no son una petición.
@@ -50,6 +82,11 @@ def decidir_por_reglas(consulta, juegos):
     if ficha and 'star_wars_unlimited' in juegos:
         return {'ruta': 'reglas', 'origen': 'reglas', 'juego': 'star_wars_unlimited',
                 'cartas_swu': [ficha[1].strip()], 'solo_ficha': True}
+
+    if _SWU in juegos:
+        local = _swu(consulta)
+        if local:
+            return local
 
     lista = re.fullmatch(
         r'(?:lista de cartas (?:baneadas|prohibidas)|que cartas (?:estan )?(?:baneadas|prohibidas))'
