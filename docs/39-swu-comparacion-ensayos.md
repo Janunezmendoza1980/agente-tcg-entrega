@@ -1,5 +1,7 @@
 # Fase 6.3 · Correcciones y comparación de ensayos SWU
 
+> Estado histórico de esta fase. La ejecución posterior de la reserva y las pruebas de imagen se documentan en [evaluación independiente](42-swu-reserva.md) y [comparación visual](43-swu-vision.md).
+
 El 22 de diciembre de 2026 se volvió a ejecutar el [ensayo de ocho conversaciones](37-swu-evaluacion-independiente.md). La revisión de IA pasó de **5/8 a 8/8 completos**. Mejoraron los dos casos de búsqueda fallida y la aclaración de coste. Se conservaron los cinco aciertos anteriores.
 
 [Comparar en Langfuse](https://cloud.langfuse.com/project/cmv6g3qpk01u9ad0edjyqt9y6/experiments/results?baseline=851a230745f589ee&c=6ee09f22f9dcf0e6&layout=grid&diff=comparison) · [Primera ejecución](https://cloud.langfuse.com/project/cmv6g3qpk01u9ad0edjyqt9y6/experiments/results?baseline=851a230745f589ee) · [Segunda ejecución](https://cloud.langfuse.com/project/cmv6g3qpk01u9ad0edjyqt9y6/experiments/results?baseline=6ee09f22f9dcf0e6)

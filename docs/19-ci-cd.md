@@ -1,5 +1,7 @@
 # Preparación de CI y CD
 
+La [fase 8](44-swu-produccion.md) identifica la versión de SWU, el resultado de los flujos y la comprobación funcional posterior. El control de salud HTTP se complementa con la verificación de una consulta real mediante Cognito y el MCP.
+
 `tests.yml` ejecuta la batería en cada push y pull request. `deploy.yml` está preparado para publicar una imagen ECR etiquetada con el SHA exacto y actualizar la instancia solo después de una ejecución satisfactoria de `Pruebas` para un push a `main`. Usa OIDC de GitHub con credenciales temporales, no claves de AWS guardadas como secretos. Requiere las variables de repositorio `AWS_GITHUB_ROLE_ARN`, `AWS_INSTANCE_ID` y `DEMO_URL`, y un rol IAM cuya confianza limite `aud=sts.amazonaws.com` y `sub` al repositorio y rama exactos. En esta cuenta el `sub` incluye los identificadores inmutables del propietario y el repositorio; se ajustó la confianza después de comprobar el valor en CloudTrail. El rol necesita permisos limitados para subir al ECR de esta demo y ejecutar `AWS-RunShellScript` únicamente en la instancia prevista. El permiso de SSM permite ejecutar comandos en el servidor y debe tratarse como sensible.
 
 La acción reinicia el servicio con la nueva imagen y comprueba la salud local y pública; el script remoto intenta restaurar el archivo de servicio anterior si falla la actualización o la salud local. No verifica el inicio de sesión ni preguntas reales y no garantiza reversión si la instancia queda inaccesible o si falla solo la comprobación pública.

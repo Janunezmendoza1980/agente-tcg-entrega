@@ -10,6 +10,8 @@ La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración ori
 
 ## Star Wars Unlimited
 
+En Ajustes se muestra la versión desplegada `7ad1e55dc56b3535`. El [registro de producción](docs/44-swu-produccion.md) documenta la imagen, las pruebas funcionales y los límites observados. La [guía de mantenimiento](docs/40-swu-mantenimiento.md) describe la sincronización. Para el rol de corpus de AWS, comprobar también los [permisos de lectura de SWU](docs/44-swu-produccion.md#lectura-del-inventario).
+
 La [evaluación independiente](docs/42-swu-reserva.md) obtuvo 30/40 conversaciones completas según revisión de IA. La [comparación visual](docs/43-swu-vision.md) midió una reducción del coste de generación del 36 % y una caída de 7/9 a 4/9 consultas resueltas. Sigue pendiente contrastar el reconocimiento con fotos de partidas físicas. Para obtener una ficha precisa se recomienda indicar el código impreso.
 
 Escribe **Ficha SWU TWI-001** o **Ficha SWU Nala Se** para recuperar una carta. Con **Ficha SWU Darth Vader** se puede elegir entre las coincidencias. En una foto de mesa el asistente distingue copias y pide aclaración si le falta un dato decisivo para aplicar las reglas.
@@ -67,7 +69,7 @@ La aplicación emplea `DATABASE_URL` para reglamentos y banlist. `MEMORIA_DATABA
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-La batería pasó con 310 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse inicial contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
+La batería pasó con 311 pruebas en local y se ejecuta en cada push y pull request mediante GitHub Actions. El dataset Langfuse inicial contiene seis casos. Se ha comprobado una consulta real por cada uno de los seis reglamentos indexados, fijando juego y ruta; las respuestas principales coincidieron con las referencias. Digimon dispone de banlist parcial, pero su reglamento no está indexado. Las pruebas, resultados y límites figuran en [`docs/20-comprobacion-entrega.md`](docs/20-comprobacion-entrega.md) y [`docs/10-dataset-langfuse.md`](docs/10-dataset-langfuse.md). Los scripts reales pueden consumir créditos de Vertex y acceder a Neon y Langfuse.
 
 La [comparación de modelos multimodales](docs/23-resultados-comparacion-modelos.md) documenta 86 mediciones de velocidad y calidad, sus datos de prueba sintéticos y la decisión de conservar el modelo desplegado.
 

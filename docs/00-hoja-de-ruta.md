@@ -1,5 +1,11 @@
 # Proyecto final: agente de reglas de juegos de cartas
 
+## Ampliación posterior a la entrega · Star Wars Unlimited
+
+- [Catálogo bilingüe y actualización](40-swu-mantenimiento.md) y [contraste de fuentes](41-swu-contraste.md).
+- [Evaluación reservada](42-swu-reserva.md) y [evaluación visual emparejada](43-swu-vision.md) con sus [métricas](evidencias/swu-evaluacion-20261222.json).
+- [Despliegue, pruebas autenticadas y recuperación](44-swu-produccion.md).
+
 ## Objetivo
 
 Evolucionar la práctica 12 hasta cumplir el ejercicio básico y el reto de la sesión 20. El dominio inicial es la consulta de reglamentos y legalidad de cartas. Se conservará una explicación de las decisiones, pruebas, resultados y limitaciones para preparar la memoria final.

@@ -1,5 +1,7 @@
 # Fase 6.1 · Evaluación de Star Wars Unlimited · v1
 
+> Estado histórico de esta fase. La ejecución posterior de la reserva y las pruebas de imagen se documentan en [evaluación independiente](42-swu-reserva.md) y [comparación visual](43-swu-vision.md).
+
 ¿Cuándo resuelve el asistente una duda correctamente y cuándo debe pedir más información? La unidad de evaluación es **una conversación completa**. Cada una tiene una conclusión de referencia, el fundamento mínimo que debe conservar la respuesta, un ejemplo de error crítico y, cuando procede, apartados y páginas del reglamento y códigos de carta.
 
 ## Dos grupos con funciones distintas

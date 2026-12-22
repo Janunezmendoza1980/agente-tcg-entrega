@@ -1,0 +1,106 @@
+{
+  "fecha": "2026-12-22",
+  "modelo": "gemini-3.5-flash",
+  "fuente_coste": "Langfuse · únicamente generación, USD",
+  "reserva": {
+    "version": 1,
+    "cierre": "f973b7515d78f0036b229321f2b4deadc774efe1de8a3ba61013a45c3828f68b",
+    "turnos": 46,
+    "revision_ia": {
+      "completo": 30,
+      "incorrecto": 8,
+      "parcial": 2
+    },
+    "revision_humana": null,
+    "segundos": 731.829,
+    "mediana_s": 17.477,
+    "errores": 0,
+    "llamadas": 241,
+    "entrada": 369636,
+    "salida": 16350,
+    "sin_precio": 0,
+    "usd_langfuse": 0.701604,
+    "emb_llamadas": 100,
+    "emb_entrada": 6117,
+    "emb_salida": 0,
+    "emb_sin_precio": 100,
+    "emb_usd_langfuse": 0
+  },
+  "vision": {
+    "antes": "f40eabd",
+    "despues": "86550e2",
+    "partidas_fisicas": null,
+    "A": {
+      "resueltas_ia": 7,
+      "n": 9,
+      "total": {
+        "errores": 0,
+        "llamadas": 67,
+        "entrada": 117578,
+        "salida": 7929,
+        "sin_precio": 0,
+        "usd_langfuse": 0.247728,
+        "emb_llamadas": 26,
+        "emb_entrada": 5359,
+        "emb_salida": 0,
+        "emb_sin_precio": 26,
+        "emb_usd_langfuse": 0,
+        "vis_entrada": 12392,
+        "vis_salida": 4748,
+        "segundos": 178.704,
+        "mediana": 19.094
+      },
+      "resueltas_por_ambas": {
+        "n": 4,
+        "segundos": 83.985,
+        "errores": 0,
+        "llamadas": 31,
+        "entrada": 63651,
+        "salida": 4717,
+        "sin_precio": 0,
+        "usd_langfuse": 0.1379295,
+        "emb_llamadas": 11,
+        "emb_entrada": 3150,
+        "emb_salida": 0,
+        "emb_sin_precio": 11,
+        "emb_usd_langfuse": 0
+      }
+    },
+    "B": {
+      "resueltas_ia": 4,
+      "n": 9,
+      "total": {
+        "errores": 0,
+        "llamadas": 53,
+        "entrada": 85863,
+        "salida": 3300,
+        "sin_precio": 0,
+        "usd_langfuse": 0.1584945,
+        "emb_llamadas": 20,
+        "emb_entrada": 1790,
+        "emb_salida": 0,
+        "emb_sin_precio": 20,
+        "emb_usd_langfuse": 0,
+        "vis_entrada": 12582,
+        "vis_salida": 778,
+        "segundos": 150.499,
+        "mediana": 17.86
+      },
+      "resueltas_por_ambas": {
+        "n": 4,
+        "segundos": 78.172,
+        "errores": 0,
+        "llamadas": 31,
+        "entrada": 55398,
+        "salida": 2194,
+        "sin_precio": 0,
+        "usd_langfuse": 0.102843,
+        "emb_llamadas": 11,
+        "emb_entrada": 1098,
+        "emb_salida": 0,
+        "emb_sin_precio": 11,
+        "emb_usd_langfuse": 0
+      }
+    }
+  }
+}

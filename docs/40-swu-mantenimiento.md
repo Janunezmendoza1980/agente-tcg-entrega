@@ -1,5 +1,7 @@
 # Fase 7 · Catálogo bilingüe y mantenimiento de Star Wars Unlimited
 
+> Estado histórico de esta fase. La ejecución posterior de la reserva y las pruebas de imagen se documentan en [evaluación independiente](42-swu-reserva.md) y [comparación visual](43-swu-vision.md).
+
 **22 de diciembre de 2026** · La consulta por nombre en español alcanza las **2.560 identidades de juego** de Neon. Una traducción comparte el identificador de la carta original. Una reimpresión conserva el mismo identificador y puede consultarse por otro código.
 
 ## 7.1 · Qué ha cambiado
