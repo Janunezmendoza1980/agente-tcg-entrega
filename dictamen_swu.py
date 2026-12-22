@@ -174,8 +174,12 @@ def generar(cliente, pregunta, fragmentos, cartas, correccion=None):
         if not conclusion:
             raise ValueError()
         if r['estado']=='aclarar':
-            if not conclusion.endswith('?'):
-                raise ValueError()
+            # Una petición indirecta puede terminar en punto. Validar su finalidad
+            # y el dato que falta antes de mostrarla, sin publicar otros bloques.
+            if not conclusion.endswith('?') and not re.search(
+                    r'\b(?:necesito|necesitamos|indica|indícame|dime|confirma|aclara|precisa|especifica)\b',
+                    conclusion, re.I):
+                return '', {'fallo':'Pide únicamente el dato decisivo que falta mediante una pregunta concreta.'}
             bloques = []
         elif r['estado']=='resolver' and r['fundamentos']:
             bloques = r['fundamentos']
@@ -196,6 +200,8 @@ def generar(cliente, pregunta, fragmentos, cartas, correccion=None):
         texto = _citar_swu(json.dumps([dict(texto='**'+conclusion+'**',fuentes=[])]+bloques),fuentes)
         if not texto:
             raise ValueError()
+        if r['estado']=='aclarar':
+            return texto, {'aclaracion':True}
         fallo = comprobar_operaciones(r['calculos'])
         if fallo:
             return texto, {'fallo':fallo}
@@ -215,9 +221,17 @@ def revisar(cliente, pregunta, respuesta, fragmentos, cartas, control):
         return 'Utiliza únicamente los códigos de las fichas recuperadas.'
     evidencia = datos(pregunta,fragmentos,cartas)
     evidencia.update(respuesta=respuesta, calculos=control.get('calculos',[]))
-    r = pedir(cliente,'Validación SWU',REVISION,evidencia,
-              objeto(estado=opciones('ok','contradiccion','identidad','calculo','incompleta',
-                                     'sin_respaldo','aclaracion'), detalle=TEXTO),350)
+    instrucciones = REVISION
+    motivos = ('contradiccion','identidad','calculo','incompleta','sin_respaldo','aclaracion')
+    if control.get('aclaracion'):
+        motivos = ('dato_innecesario', 'peticion_imprecisa', 'sin_respaldo')
+        instrucciones += """
+Esta salida es una solicitud de aclaración. Acepta una pregunta directa o una petición
+indirecta que termine en punto. Solo es válida si pide un dato concreto, necesario y
+ausente. Rechaza una conclusión, cifra o regla sin justificar, o una petición genérica.
+Si pide correctamente los datos faltantes, devuelve estado ok."""
+    r = pedir(cliente,'Validación SWU',instrucciones,evidencia,
+              objeto(estado=opciones('ok',*motivos), detalle=TEXTO),350)
     if r['estado']=='ok' and isinstance(r.get('detalle'), str):
         return ''
     return f"{r['estado']} · {r['detalle'][:500]}"
