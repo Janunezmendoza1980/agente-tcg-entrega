@@ -33,7 +33,7 @@ def resolver(estado, decision, previas):
     observadas = estado.get('observadas_swu', [])
     refs = [referencia(c) for c in observadas]
     copias = [dict(c) for c in observadas]
-    indices = [] if estado.get('mesa_swu') else (decision.get('indices_swu') or [])
+    indices = [] if estado.get('mesa_swu') or (observadas and not previas) else (decision.get('indices_swu') or [])
     if any(i < 1 or i > len(previas) for i in indices):
         return {'ruta':'error','respuesta':'¿Puedes precisar a qué cartas anteriores te refieres?'}
     for i in indices:
@@ -69,7 +69,8 @@ def guardar(estado, ids, fichas):
             salida.append(dict(datos['previa'], reutilizada=True))
             continue
         situacion = ', '.join(f'{k}={v}' for k,v in datos.items()
-                             if k not in ('nombre','subtitulo','codigo','tipo'))
+                             if k not in ('nombre','subtitulo','codigo','tipo','alta','rasgos',
+                                          'aspectos','coste','fuerza','vida'))
         if datos and estado.get('aclaracion_mesa'):
             situacion += ' · Aclaración de la escena: ' + estado['aclaracion_mesa']
         salida.append(dict(uid=uid, codigo=c['codigo_ref'], titulo=' '.join(

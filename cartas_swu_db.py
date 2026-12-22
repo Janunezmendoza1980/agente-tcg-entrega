@@ -9,6 +9,7 @@ import psycopg
 from psycopg.rows import dict_row
 
 import config
+from caras_swu import proyectar
 from codigos_swu import separar_referencia
 from imagenes_swu import imagenes
 
@@ -78,6 +79,12 @@ WITH refs AS (
     SELECT carta_id, regexp_replace(lower(correcciones->>'nombre'), '[^a-z0-9]', '', 'g'),
            regexp_replace(subtitulo_clave, '[^a-z0-9]', '', 'g')
     FROM public.swu_texto WHERE correcciones ? 'nombre'
+    UNION ALL
+    SELECT carta_id, alias, sub FROM public.swu_carta
+    CROSS JOIN (VALUES ('cancillerpalpatine','juegaadosbandas'),
+                       ('darthsidious','playingbothsides'),
+                       ('darthsidious','juegaadosbandas')) AS lados(alias,sub)
+    WHERE codigo_ref='TWI-017'
 ), aciertos AS (
     SELECT r.pos, c.carta_id, (r.clave IS NULL OR EXISTS (
         SELECT 1 FROM nombres n WHERE n.carta_id=c.carta_id
@@ -186,7 +193,7 @@ def _ficha(fila, idioma, detalle):
                                    'verificacion') if n.get(k) is not None}
         dato.update(idioma=lang, texto=n['texto_' + lang])
         ficha['notas'].append(dato)
-    return ficha
+    return proyectar(ficha)
 
 
 def buscar(consulta, idioma='es', tipo=None, limite=8):

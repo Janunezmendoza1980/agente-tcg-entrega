@@ -488,6 +488,16 @@ class ReglasCRAG:
 
     def consultar(self, pregunta, juego=None, consulta_busqueda=None, cartas=None):
         self._cache.clear()
+        from dictamen_swu import generar
+        fichas = [c for c in cartas or [] if c.get('origen') == 'catalogo_swu']
+        # La ficha puede resolver un efecto literal. Las interacciones y reglas pasan por CRAG.
+        simple = juego == SWU and len(fichas) == 1 and not re.search(
+            r'\b(?:reglamento|prioridad|simultáne\w*|penalizaci\w*|recursos preparados|'
+            r'arrollar|escudos?|supervivencia|sobrevive|derrotad[ao]s?|combate|daños?)\b',pregunta,re.I)
+        if simple:
+            texto, control = generar(self.cliente, pregunta, [], cartas)
+            if texto is not None:
+                return ResultadoReglas('suficiente', juego=SWU, respuesta=texto, control_swu=control)
         busqueda = consulta_busqueda or pregunta
         if juego == SWU and re.search(r'\b(?:pagar|pago|costes?|cuesta|recursos?)\b', pregunta, re.I) \
                 and re.search(r'\b(?:alcanza\w*|suficiente\w*|basta\w*|pagar|jugar\w*|cuesta)\b', pregunta, re.I):
@@ -506,6 +516,8 @@ class ReglasCRAG:
 
         resultados = self._buscar(emb, juego=juego)
         if not resultados:
+            if fichas and juego == SWU and not simple:
+                return self._con_fichas(pregunta, cartas)
             return ResultadoReglas(
                 "insuficiente", juego=juego, respuesta=MENSAJE_SIN_EVIDENCIA
             )
@@ -545,6 +557,8 @@ class ReglasCRAG:
         relevantes = [e["fragmento"] for e in estado.values() if e["relevante"]]
 
         if not relevantes:
+            if fichas and juego == SWU and not simple:
+                return self._con_fichas(pregunta, cartas)
             return ResultadoReglas(
                 "insuficiente", juego=juego, respuesta=MENSAJE_SIN_EVIDENCIA,
                 advertencias=advertencias,
@@ -552,6 +566,14 @@ class ReglasCRAG:
 
         relevantes.sort(key=lambda r: float(r["distancia"]))
         usados = relevantes[: config.NUM_RESULTADOS_USADOS]
+        fragmentos = [{"fuente": _fuente(r), "contenido": r["contenido"]} for r in usados]
+        control = None
+        if juego == SWU:
+            texto, control = generar(self.cliente, pregunta, fragmentos, cartas)
+            if texto is None:
+                return ResultadoReglas('insuficiente', juego=SWU, respuesta=MENSAJE_SIN_EVIDENCIA)
+        else:
+            texto = self._generar(pregunta, usados, cartas)
         return ResultadoReglas(
             estado=(
                 "suficiente"
@@ -559,9 +581,16 @@ class ReglasCRAG:
                 else "parcial"
             ),
             juego=juego,
-            respuesta=self._generar(pregunta, usados, cartas),
+            respuesta=texto, control_swu=control,
             fuentes=[_fuente(r) for r in usados],
             relevantes=len(relevantes),
-            fragmentos=[{"fuente": _fuente(r), "contenido": r["contenido"]} for r in usados],
+            fragmentos=fragmentos,
             advertencias=advertencias,
         )
+
+    def _con_fichas(self, pregunta, cartas):
+        from dictamen_swu import generar
+        texto, control = generar(self.cliente, pregunta, [], cartas)
+        if texto is None:
+            return ResultadoReglas('insuficiente', juego=SWU, respuesta=MENSAJE_SIN_EVIDENCIA)
+        return ResultadoReglas('suficiente', juego=SWU, respuesta=texto, control_swu=control)

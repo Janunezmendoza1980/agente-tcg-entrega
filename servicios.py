@@ -41,6 +41,8 @@ class Servicios:
     investigacion_disponible: Callable[[], bool] | None = None
     cartas_swu: Callable | None = None
     leer_swu: Callable | None = None
+    releer_swu: Callable | None = None
+    validar_swu: Callable | None = None
 
 
 # --------------------------------------------------
@@ -74,10 +76,14 @@ comprobar su concordancia. Incluye subtítulo solo si consta. Si solo se aporta 
 de los dos datos, conserva ese dato sin completarlo. Si dice
 «Darth Vader», devuelve «Darth Vader» sin elegir una versión. No inventes códigos.
 Marca solo_ficha=true únicamente si pide ver la carta, su texto, atributos o qué hace.
+Si pregunta por un efecto específico o aplica una condición, usa solo_ficha=false.
+Si retoma una ficha ya identificada, usa su índice incluso si no repite el nombre.
 Para dudas de reglas o interacciones entre efectos, solo_ficha=false.
 Si hay un bloque de referencias previas SWU, devuelve en indices_swu únicamente los
 índices enteros (desde 1) que la pregunta retoma. Respeta las referencias «la primera»,
 «la segunda», «esa unidad», «las dos anteriores». No inventes nombres de cartas del historial.
+Sin bloque de referencias previas devuelve indices_swu=[] incluso si aparece una imagen.
+Los números de copia de la imagen actual nunca son índices de historial.
 En cartas_swu incluye solo cartas mencionadas por escrito o voz en este turno y distintas
 de las ya extraídas de la imagen o seleccionadas por índice. No añadas cartas de tu conocimiento.
 Si se pide optimizar una jugada, ganar este turno o predecir movimientos, marca
@@ -222,10 +228,13 @@ def servicios_reales():
                         thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO),
                     ),
                 ),
-                max_intentos=1, modelo=config.MODELO_GENERATIVO,
+                max_intentos=2, modelo=config.MODELO_GENERATIVO,
             )
             return validar_decision_modelo(json.loads(r.text), juegos)
-        except Exception:
+        except Exception as error:
+            from clientes import error_transitorio
+            if error_transitorio(error):
+                return {"ruta": "aclarar", "origen": "error_tecnico"}
             return {"ruta": "aclarar", "origen": "error_modelo"}
 
     def responder(consulta, historial):
@@ -328,7 +337,9 @@ def servicios_reales():
             juegos_banlist = []
         return sorted(set(crag.juegos()) | set(juegos_banlist))
 
+    from dictamen_swu import validar
     return Servicios(
+        validar_swu=lambda *args: validar(cliente, *args),
         leer_imagen=lambda ruta: multimodal.describir_imagen(cliente, ruta),
         leer_audio=lambda ruta: multimodal.transcribir_audio(cliente, ruta),
         juegos=juegos,
@@ -339,6 +350,7 @@ def servicios_reales():
         banlist=cliente_mcp_banlist.consultar_banlist,
         cartas_swu=cliente_mcp_banlist.consultar_cartas_swu,
         leer_swu=lambda ruta, pregunta: vision_swu.leer(cliente, ruta, pregunta),
+        releer_swu=lambda ruta, pregunta: vision_swu.leer(cliente, ruta, pregunta, forzar_alta=True),
         investigacion_iniciar=iniciar,
         investigacion_esperar=esperar_y_guardar,
         resumir=resumir,

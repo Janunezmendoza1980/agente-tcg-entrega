@@ -37,6 +37,7 @@ class ResultadoReglas:
     relevantes: int = 0
     fragmentos: list[dict] = field(default_factory=list)
     advertencias: list[str] = field(default_factory=list)
+    control_swu: dict | None = None
 
 
 @dataclass

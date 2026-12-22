@@ -5,8 +5,7 @@ from cartas_swu_db import TIPOS
 from cliente_mcp_banlist import ErrorMCP
 
 from contexto_swu import JUEGO, guardar
-ASPECTOS = {'Villainy': 'Maldad', 'Heroism': 'Heroísmo', 'Command': 'Mando',
-            'Aggression': 'Agresividad', 'Vigilance': 'Vigilancia', 'Cunning': 'Astucia'}
+from caras_swu import ASPECTOS, coincide
 ERROR = 'No he podido consultar el inventario de Star Wars Unlimited. Vuelve a intentarlo en unos segundos.'
 
 
@@ -28,31 +27,71 @@ def visual(c):
             'corregida': any(z.get('corregido') for z in c.get('textos', {}).values())}
 
 
-def buscar(estado, servicio):
+def _cotejar(copia, resultado, lote, servicio):
+    if not copia or copia.get('previa'):
+        return resultado
+    if resultado['estado'] == 'sin_coincidencia' and not copia.get('codigo') and copia.get('subtitulo'):
+        # El título solo recupera candidatos. El subtítulo se comprueba después.
+        extra = servicio([copia['nombre']])
+        resultado = extra['resultados'][0]
+        lote['fichas'].update(extra['fichas'])
+    if resultado['estado'] == 'identificada':
+        if not coincide(copia, lote['fichas'][resultado['carta_id']], TIPOS):
+            return {'estado':'conflicto'}
+    elif resultado['estado'] in ('ambigua','parcial'):
+        opciones = resultado['candidatas']
+        if opciones and len(opciones) == resultado['total']:
+            fichas = servicio([o['carta_id'] for o in opciones])['fichas']
+            validas = [o for o in opciones if o['carta_id'] in fichas
+                       and coincide(copia, fichas[o['carta_id']], TIPOS)]
+            if not validas:
+                return {'estado':'conflicto'}
+            if len(validas) == 1 and validas[0].get('exacta'):
+                uid = validas[0]['carta_id']
+                lote['fichas'][uid] = fichas[uid]
+                return {'estado':'identificada', 'carta_id':uid}
+            return dict(resultado, candidatas=validas, total=len(validas))
+    return resultado
+
+
+def buscar(estado, servicio, releer=None):
+    from vision_swu import referencia, describir, ErrorEntrada
+    from seguridad_prompt import MENSAJE_BLOQUEO
+    refs = estado['referencias_swu']
     try:
-        lote = servicio(estado['referencias_swu'])
+        lote = servicio(refs)
+        for pos, (ref, r) in enumerate(zip(refs, lote['resultados'], strict=True)):
+            copia = estado['origenes_swu'][pos]
+            r = _cotejar(copia, r, lote, servicio)
+            lote['resultados'][pos] = r
+            if (r['estado'] != 'identificada' and releer and copia.get('alta') is False
+                    and len(refs)==1 and len(estado.get('rutas_imagenes', []))==1 and not estado.get('mesa_swu')):
+                try:
+                    escena = releer(estado['rutas_imagenes'][0], estado.get('pregunta',''))
+                except ErrorEntrada:
+                    escena = None
+                if escena and escena.get('bloqueada'):
+                    return {'respuesta':MENSAJE_BLOQUEO, 'bloqueado_seguridad':True}
+                if escena and escena['escena']=='carta' and len(escena['cartas'])==1:
+                    nueva = dict(escena['cartas'][0], alta=True, imagen=1, copia=1)
+                    texto = 'IMAGEN 1:\n' + describir(escena)
+                    cambios = dict(referencias_swu=[referencia(nueva)], origenes_swu=[nueva],
+                                   observadas_swu=[nueva], textos_imagenes=[texto],
+                                   consulta=estado['consulta'].replace(estado['textos_imagenes'][0], texto))
+                    return {**cambios, **buscar({**estado, **cambios}, servicio)}
+            if r['estado'] == 'incompatible':
+                return {'respuesta': f'El nombre y el código de «{ref}» no coinciden en el catálogo. '
+                                     '¿Puedes confirmar el título, el subtítulo o el código correcto?'}
+            if r['estado'] == 'conflicto':
+                return {'respuesta':'Los datos que leo en la foto y la ficha recuperada no coinciden. '
+                                    '¿Puedes confirmar el código, la cara y el subtítulo de la carta?'}
+            if r['estado'] == 'sin_coincidencia':
+                if estado.get('textos_imagenes') and not estado.get('observadas_swu'):
+                    continue
+                return {'respuesta': f'No he encontrado «{ref}» en el catálogo. '
+                                     'Indica el nombre y subtítulo o solicita transcribir el texto impreso.'}
     except ErrorMCP:
         return {'respuesta': ERROR}
-    from router_mixto import normalizar
-    for pos, (ref, r) in enumerate(zip(estado['referencias_swu'], lote['resultados'], strict=True)):
-        copia = estado['origenes_swu'][pos]
-        if r['estado'] == 'incompatible':
-            return {'respuesta': f'El nombre y el código de «{ref}» no coinciden en el catálogo. '
-                                 '¿Puedes confirmar el título, el subtítulo o el código correcto?'}
-        if r['estado'] == 'identificada' and copia.get('nombre'):
-            ficha = lote['fichas'][r['carta_id']]
-            titulos = ficha.get('titulos', {})
-            if titulos and not any(
-                normalizar(copia['nombre']) == normalizar(nombre) and
-                (not copia.get('subtitulo') or normalizar(copia['subtitulo']) == normalizar(sub or ''))
-                for nombre, sub in titulos.values()):
-                return {'respuesta':'El nombre que leo en la foto y la ficha recuperada no coinciden. '
-                                    '¿Puedes confirmar el código y subtítulo de la carta?'}
-        if r['estado'] == 'sin_coincidencia':
-            if estado.get('textos_imagenes') and not estado.get('observadas_swu'):
-                continue
-            return {'respuesta': f'No he encontrado «{ref}» en el catálogo. '
-                                 'Indica el nombre y subtítulo o solicita transcribir el texto impreso.'}
     return {'lote_swu': lote}
 
 
@@ -114,9 +153,15 @@ def formatear(c):
     valores = [f"{nombre} {c[k]}" for k, nombre in
                [('fuerza','Fuerza'), ('vida','Vida'), ('fuerza_mejora','Fuerza de mejora'),
                 ('vida_mejora','Vida de mejora')] if c.get(k) is not None]
-    valores += [f'{ASPECTOS.get(nombre, nombre)} ×{cantidad}' for nombre, cantidad in c['aspectos'].items()]
+    if not c.get('caras'):
+        valores += [f'{ASPECTOS.get(nombre, nombre)} ×{cantidad}' for nombre, cantidad in c['aspectos'].items()]
     if valores:
         partes.append(' · '.join(valores))
+    for lado, cara in c.get('caras', {}).items():
+        iconos = cara['aspectos']
+        texto = ('aspectos sin verificar' if iconos is None else
+                 ' + '.join(ASPECTOS.get(a,a) for a in iconos) or 'sin aspectos')
+        partes.append(f"{lado.capitalize()} · {cara['nombre']} · {texto}")
     for k, zona in c['textos'].items():
         nombre = {'anverso':'Anverso', 'reverso':'Reverso', 'despliegue':'Despliegue',
                   'accion_epica':'Acción épica o pilotaje'}[k]

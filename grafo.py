@@ -90,6 +90,7 @@ class Estado(TypedDict, total=False):
     fichas_swu: list[dict]
     galeria_swu: list[dict]
     solo_ficha: bool
+    control_swu: dict | None
     observadas_swu: list[dict]
     origenes_swu: list[dict]
     copias_swu: list[dict]
@@ -139,6 +140,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             "bloqueado_seguridad": False,
             "contexto_cartas": [],
             "consulta_resuelta": "",
+            "control_swu": None,
             "referencias_swu": [], "lote_swu": {}, "fichas_swu": [], "galeria_swu": [], "solo_ficha": False,
             "observadas_swu": [], "origenes_swu": [], "copias_swu": [],
             "mesa_swu": False, "aclaracion_mesa": "",
@@ -172,7 +174,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
                     return {'bloqueado_seguridad':True,'error':MENSAJE_BLOQUEO,'respuesta':MENSAJE_BLOQUEO}
                 if escena:
                     mesa |= escena['escena']=='mesa'
-                    observadas.extend(dict(c, imagen=i, copia=j)
+                    observadas.extend(dict(c, imagen=i, copia=j, alta=escena.get('alta', True))
                                       for j,c in enumerate(escena['cartas'],1))
                     if escena.get('aclaracion'):
                         dudas.append(escena['aclaracion'])
@@ -335,9 +337,22 @@ def construir_grafo(s: Servicios, checkpointer=None):
         }
 
     def aclarar(estado):
+        if estado.get('origen_router') == 'error_tecnico':
+            return {'respuesta':'El servicio de clasificación no responde. Vuelve a intentarlo en unos segundos.'}
         return {"respuesta": "No he podido determinar cómo atender tu consulta. ¿Puedes reformularla e indicar el juego?"}
 
     def reglas(estado):
+        from clientes import error_transitorio
+        import psycopg2
+        try:
+            return resolver_reglas(estado)
+        except Exception as error:
+            if not (error_transitorio(error) or isinstance(error, (psycopg2.OperationalError, psycopg2.InterfaceError))):
+                raise
+            mensaje = 'No se ha podido completar la consulta por un problema técnico. Vuelve a intentarlo.'
+            return {'respuesta':mensaje, 'error':mensaje}
+
+    def resolver_reglas(estado):
         actuales = cartas_actuales(estado.get('textos_imagenes'))
         fichas = estado.get('fichas_swu') or []
         catalogo = [{'id': c['codigo_ref'], 'origen': 'catalogo_swu', 'contenido': c}
@@ -410,6 +425,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             "respuesta": respuesta,
             "fuentes": res.fuentes + seleccion_swu.fuentes(fichas),
             "fragmentos_validacion": res.fragmentos,
+            "control_swu": res.control_swu,
             "requiere_validacion": res.estado in ("suficiente", "parcial"),
             "advertencias_reglas": res.advertencias,
             "juego_actual": res.juego or estado.get("juego_actual"),
@@ -425,6 +441,18 @@ def construir_grafo(s: Servicios, checkpointer=None):
                     "respuesta": estado.get('respuesta', '') + ('\n\n' + ' '.join(advertencias) if advertencias else '')}
         try:
             fragmentos = estado.get("fragmentos_validacion") or []
+            if estado.get('control_swu') is not None and s.validar_swu:
+                texto, verificacion = s.validar_swu(
+                    estado['consulta'], estado['respuesta'], fragmentos,
+                    estado.get('contexto_cartas', []), estado['control_swu'])
+                if texto and verificacion in ('respaldada','corregida'):
+                    avisos = estado.get('advertencias_reglas') or []
+                    return {'respuesta':texto + ('\n\n'+' '.join(avisos) if avisos else ''),
+                            'validacion_respuesta':verificacion, 'fragmentos_validacion':[], 'control_swu':None}
+                return {'respuesta':'No he podido verificar la conclusión con las fuentes disponibles. '
+                        '¿Puedes precisar la interacción o el estado de la partida?',
+                        'validacion_respuesta':'no_respaldada', 'fuentes':[], 'fragmentos_validacion':[],
+                        'control_swu':None}
             evidencias_cartas = [{'fuente': {'tipo': 'catalogo_swu' if c['origen'] == 'catalogo_swu' else 'imagen_usuario',
                                              'id': c['id'], 'origen': c['origen']},
                                    'contenido': c['contenido']} for c in estado.get('contexto_cartas', [])]
@@ -699,7 +727,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
         ("decidir", decidir),
         ("directo", directo),
         ("aclarar", aclarar),
-        ("buscar_swu", lambda estado: seleccion_swu.buscar(estado, s.cartas_swu)),
+        ("buscar_swu", lambda estado: seleccion_swu.buscar(estado, s.cartas_swu, s.releer_swu)),
         ("elegir_swu", lambda estado: seleccion_swu.elegir(estado, s.cartas_swu)),
         ("reglas", reglas),
         ("validar_respuesta", validar_respuesta),
