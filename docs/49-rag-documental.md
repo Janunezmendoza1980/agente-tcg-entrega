@@ -48,7 +48,7 @@ La [comparativa](../scripts/comparar_indices.py) usa 38 preguntas con un pasaje 
 | Nuevo antes de expandir | 30/38 | 33/38 | 0,6032 | Misma consulta |
 | Nuevo expandido | 32/38 | 35/38 | 0,6295 | 47,0 ms |
 
-El ancla mide recuperación textual. En R002 se perdió el ancla § 1.2.3 y la respuesta fue correcta con evidencia alternativa. En las cuatro series de texto v2 se cotejaron 197 apariciones de fuentes con su regla y localizadores. Las 159 menciones de página detectadas con el patrón «pág. N» figuraban en las fuentes del turno. Esta comprobación de integridad no evalúa por sí misma la interpretación de cada cita.
+El ancla mide recuperación textual. En R002 se perdió el ancla § 1.2.3 y la respuesta fue correcta con evidencia alternativa. En las cuatro series de texto v2 se cotejaron 197 apariciones de fuentes con su regla y localizadores. Las 159 citas del reglamento coincidieron en documento y paginación con las fuentes del turno, incluidas las seis citas con un intervalo de páginas. Esta comprobación de integridad no evalúa por sí misma la interpretación de cada cita.
 
 ## 11.10 · Respuestas, tiempo y coste
 
@@ -83,3 +83,17 @@ python scripts/ingerir_documental.py ../privado/swu.json ../privado/SWH_Comp_Rul
 ```
 
 Antes de publicar, usar `comparacion` y `RAG_REVISION` con la huella verificada en un entorno de ensayo. El [publicador](../scripts/publicar_documental.py) exige el manifiesto activo con `--actual` y el conjunto deseado con `--nueva`. Sin `--ejecutar` revierte la operación. Para la primera publicación el conjunto actual está vacío. El parámetro `--lector` concede lectura en las vistas al rol de aplicación identificado. Mantener fuera del repositorio originales, OCR, vectores, respuestas completas y credenciales.
+
+## Verificación en producción
+
+| Control | Evidencia |
+|---|---|
+| Código desplegado | [2e8c22b](https://github.com/Janunezmendoza1980/agente-tcg-entrega/commit/2e8c22b71592ddce2eae4305fe4535f9d40c57c2) |
+| Pruebas | 416 en local y [416 en Linux en 17,42 s](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/51569806897) |
+| Despliegue | [GitHub Actions en AWS](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/51569973095) |
+| Imagen | `sha256:f7041c823bc8de48f7dafe8b9addc8009a09c08aa4926bbeb9a95df4593619be` |
+| Versión de aplicación | `1c8f87ea778145b6` en local y en Ajustes de [producción](https://d3q15r9f33zw25.cloudfront.net/) |
+
+CloudFront devolvió HTTP 200 y cuerpo `ok`. Tras iniciar sesión en Edge con Cognito se abrió un hilo y se preguntó si se pueden mirar los recursos propios boca abajo durante el turno rival. La respuesta fue afirmativa, con las reglas § 1.7.3 (página 6) y § 4.5.2 (página 20) visibles en «Fuentes consultadas». Se verificó el cierre de sesión. La espera hasta las fuentes fue de 9,53 segundos en esta consulta aislada, fuera de las series de evaluación.
+
+Se comprobó la reproducibilidad de la extracción con PyMuPDF 2.2. Una nueva ejecución local con el PDF original produjo el mismo paquete de SWU. Las 40 preguntas de la reserva son distintas entre sí y no coinciden literalmente, tras normalizar, con los 44 turnos de v2 ni los 28 de v3. La comparación de respuestas se hizo por series, primero A y después B. Solo la medición específica de recuperación alternó el orden por caso. Se preparó una hoja privada con las 80 respuestas de la reserva en orden aleatorio por pregunta para su futura revisión humana.
