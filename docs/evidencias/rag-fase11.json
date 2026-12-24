@@ -1,0 +1,292 @@
+{
+  "series": {
+    "A4": {
+      "fallos_api": 3,
+      "llamadas": 164,
+      "entrada": 229922,
+      "salida": 10962,
+      "sin_precio": 0,
+      "usd_langfuse": 0.443541,
+      "emb_llamadas": 47,
+      "emb_entrada": 992,
+      "emb_salida": 0,
+      "emb_sin_precio": 47,
+      "turnos": 40,
+      "reformulaciones": 5,
+      "n": 40,
+      "completas_ia": 37,
+      "media": 10.686,
+      "mediana": 9.617,
+      "p95": 17.657,
+      "sha256": "cf288035ef5723b9ef970558392a3e3d9862cbb9f1f56dc2df013f255ffd1391"
+    },
+    "B4": {
+      "fallos_api": 0,
+      "llamadas": 157,
+      "entrada": 223469,
+      "salida": 11007,
+      "sin_precio": 0,
+      "usd_langfuse": 0.4342665,
+      "emb_llamadas": 41,
+      "emb_entrada": 872,
+      "emb_salida": 0,
+      "emb_sin_precio": 41,
+      "turnos": 40,
+      "reformulaciones": 2,
+      "n": 40,
+      "completas_ia": 39,
+      "media": 10.627,
+      "mediana": 10.992,
+      "p95": 12.531,
+      "sha256": "c5b1fe47353adcbf64da8b47f388d1ad985fd0baa308b103700971dacb77fae7"
+    },
+    "A2": {
+      "fallos_api": 0,
+      "llamadas": 158,
+      "entrada": 216107,
+      "salida": 12218,
+      "sin_precio": 0,
+      "usd_langfuse": 0.4341225,
+      "emb_llamadas": 39,
+      "emb_entrada": 1841,
+      "emb_salida": 0,
+      "emb_sin_precio": 39,
+      "turnos": 44,
+      "reformulaciones": 8,
+      "n": 40,
+      "completas_ia": 40,
+      "media": 10.123,
+      "mediana": 10.43,
+      "p95": 15.547,
+      "sha256": "68371792a223339c37a62842f5e829b3c0966abe036e73eb4b09f2a0009a1f83"
+    },
+    "B2": {
+      "fallos_api": 0,
+      "llamadas": 152,
+      "entrada": 239220,
+      "salida": 12336,
+      "sin_precio": 0,
+      "usd_langfuse": 0.469854,
+      "emb_llamadas": 35,
+      "emb_entrada": 1727,
+      "emb_salida": 0,
+      "emb_sin_precio": 35,
+      "turnos": 44,
+      "reformulaciones": 6,
+      "n": 40,
+      "completas_ia": 39,
+      "media": 10.592,
+      "mediana": 11.524,
+      "p95": 15.641,
+      "sha256": "508127345752f2126c872314176389cb05ae183a00157df70fce5255d8440655"
+    },
+    "C2": {
+      "fallos_api": 0,
+      "llamadas": 155,
+      "entrada": 242740,
+      "salida": 12493,
+      "sin_precio": 0,
+      "usd_langfuse": 0.476547,
+      "emb_llamadas": 36,
+      "emb_entrada": 1730,
+      "emb_salida": 0,
+      "emb_sin_precio": 36,
+      "turnos": 44,
+      "reformulaciones": 6,
+      "n": 40,
+      "completas_ia": 40,
+      "media": 10.075,
+      "mediana": 10.57,
+      "p95": 14.906,
+      "sha256": "3f2edc1f34a2f1c8754c1ba9ef99a0faed83464374f811e087b27d2be8f8a922"
+    },
+    "A3": {
+      "fallos_api": 0,
+      "llamadas": 88,
+      "entrada": 112179,
+      "salida": 6519,
+      "sin_precio": 0,
+      "usd_langfuse": 0.2269395,
+      "emb_llamadas": 18,
+      "emb_entrada": 764,
+      "emb_salida": 0,
+      "emb_sin_precio": 18,
+      "turnos": 28,
+      "reformulaciones": 3,
+      "n": 24,
+      "completas_ia": 24,
+      "media": 9.124,
+      "mediana": 8.453,
+      "p95": 14.047,
+      "sha256": "57b7206506d4c45e1a94f1ef16d72c1979c3572e91e7d6e9b07e086469b2d15c"
+    },
+    "B3": {
+      "fallos_api": 0,
+      "llamadas": 88,
+      "entrada": 127177,
+      "salida": 6698,
+      "sin_precio": 0,
+      "usd_langfuse": 0.2510475,
+      "emb_llamadas": 18,
+      "emb_entrada": 730,
+      "emb_salida": 0,
+      "emb_sin_precio": 18,
+      "turnos": 28,
+      "reformulaciones": 3,
+      "n": 24,
+      "completas_ia": 24,
+      "media": 9.801,
+      "mediana": 9.156,
+      "p95": 15.734,
+      "sha256": "57f238ae20eaa3dc62ec5283c119c6afa364cad1af4a9f94de748615fc0a1965"
+    },
+    "AV": {
+      "fallos_api": 0,
+      "llamadas": 40,
+      "entrada": 65891,
+      "salida": 4937,
+      "sin_precio": 0,
+      "usd_langfuse": 0.1432695,
+      "turnos": 9,
+      "reformulaciones": 0,
+      "emb_llamadas": 3,
+      "emb_entrada": 963,
+      "emb_salida": 0,
+      "emb_sin_precio": 3,
+      "n": 9,
+      "completas_ia": 9,
+      "media": 12.5,
+      "mediana": 11.36,
+      "p95": 16.031,
+      "sha256": "b281ab29f8a63e974c1b35e953803e70ada8d3aaa732e68ccbf3e239047b09ed"
+    },
+    "BV": {
+      "fallos_api": 0,
+      "llamadas": 40,
+      "entrada": 72200,
+      "salida": 5117,
+      "sin_precio": 0,
+      "usd_langfuse": 0.154353,
+      "turnos": 9,
+      "reformulaciones": 0,
+      "emb_llamadas": 3,
+      "emb_entrada": 963,
+      "emb_salida": 0,
+      "emb_sin_precio": 3,
+      "n": 9,
+      "completas_ia": 9,
+      "media": 12.87,
+      "mediana": 11.781,
+      "p95": 17.094,
+      "sha256": "d8b7d1cc2ebf776aab2de2419a9c1da44a7b06ec68ed1fd98f9efda69c6e097f"
+    }
+  },
+  "ranking": {
+    "A": {
+      "n": 38,
+      "top5": 18,
+      "top10": 23,
+      "mrr": 0.2864,
+      "mediana_sql": 0.0465
+    },
+    "sin_expansion": {
+      "n": 38,
+      "top5": 30,
+      "top10": 33,
+      "mrr": 0.6032,
+      "mediana_sql": null
+    },
+    "B": {
+      "n": 38,
+      "top5": 32,
+      "top10": 35,
+      "mrr": 0.6295,
+      "mediana_sql": 0.047
+    }
+  },
+  "aplicacion": "1c8f87ea778145b6",
+  "anterior": "6f9eddc611a7c464",
+  "revision": "7fe1f1fdad533a188f42cca93b6f5dbb47093a93c75906f26013ca4ff2949ac5",
+  "modelo": "gemini-3.5-flash",
+  "embedding": "gemini-embedding-001",
+  "tokens_ingesta": 49655,
+  "revision_ia_langfuse": 266,
+  "perfiles": {
+    "cyberpunk_tcg": {
+      "fragmentos": 915,
+      "relaciones": 30,
+      "paginas_con_contenido": 51,
+      "paginas_ocr": 48
+    },
+    "digimon": {
+      "fragmentos": 49,
+      "relaciones": 0,
+      "paginas_con_contenido": 49,
+      "paginas_ocr": 49
+    },
+    "flesh_and_blood": {
+      "fragmentos": 1767,
+      "relaciones": 166,
+      "paginas_con_contenido": 125,
+      "paginas_ocr": 0
+    },
+    "disney_lorcana": {
+      "fragmentos": 849,
+      "relaciones": 78,
+      "paginas_con_contenido": 56,
+      "paginas_ocr": 0
+    },
+    "magic_the_gathering": {
+      "fragmentos": 3822,
+      "relaciones": 219,
+      "paginas_con_contenido": 313,
+      "paginas_ocr": 0
+    },
+    "one_piece_card_game": {
+      "fragmentos": 501,
+      "relaciones": 0,
+      "paginas_con_contenido": 28,
+      "paginas_ocr": 0
+    },
+    "star_wars_unlimited": {
+      "fragmentos": 658,
+      "relaciones": 57,
+      "paginas_con_contenido": 53,
+      "paginas_ocr": 0
+    }
+  },
+  "citas_texto": {
+    "A2": {
+      "fuentes": 40,
+      "paginas_citadas": 26
+    },
+    "A3": {
+      "fuentes": 16,
+      "paginas_citadas": 13
+    },
+    "A4": {
+      "fuentes": 66,
+      "paginas_citadas": 56
+    },
+    "B2": {
+      "fuentes": 49,
+      "referencias_verificadas": 49,
+      "paginas_citadas": 37
+    },
+    "B3": {
+      "fuentes": 23,
+      "referencias_verificadas": 23,
+      "paginas_citadas": 19
+    },
+    "B4": {
+      "fuentes": 77,
+      "referencias_verificadas": 77,
+      "paginas_citadas": 69
+    },
+    "C2": {
+      "fuentes": 48,
+      "referencias_verificadas": 48,
+      "paginas_citadas": 34
+    }
+  }
+}

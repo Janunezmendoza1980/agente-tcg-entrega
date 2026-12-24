@@ -45,7 +45,8 @@ def mostrar(resultado):
 
     for f in resultado.get("fuentes") or []:
         if "documento" in f:
-            print(f"  · {f['documento']} (pág. {f['paginas']}, chunk {f['chunk']})")
+            ref = '§ '+f['referencia'] if f.get('referencia') else f"chunk {f['chunk']}"
+            print(f"  · {f['documento']} (pág. {f['paginas']}, {ref})")
         else:
             print(f"  · {f.get('titulo') or ''} {f['url']}")
 

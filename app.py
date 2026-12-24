@@ -1044,7 +1044,8 @@ def mostrar_mensaje(mensaje, indice):
                     if "documento" in fuente:
                         st.write(
                             f"📄 {fuente['documento']} "
-                            f"(pág. {fuente['paginas']}, chunk {fuente['chunk']})"
+                            + (f"· § {fuente['referencia']} · pág. {fuente['paginas']}"
+                               if fuente.get('referencia') else f"(pág. {fuente['paginas']}, chunk {fuente['chunk']})")
                         )
                     else:
                         titulo = fuente.get("titulo") or "Fuente"

@@ -1,5 +1,11 @@
 # Proyecto final: agente de reglas de juegos de cartas
 
+## Modelo documental multijuego
+
+La [fase 11.2](48-modelo-documental-universal.md) define las tres tablas comunes, la vigencia, la recuperación y la migración reversible. Incluye el [contrato JSON](modelo-documental/paquete-v1.schema.json) y un [ejemplo ficticio](modelo-documental/ejemplo-v1.json).
+
+Las [fases 11.3 a 11.11](49-rag-documental.md) implementan el modelo y evalúan el piloto SWU. Consulta las [mediciones de recuperación y respuesta](evidencias/rag-fase11.json) y el procedimiento de reversión.
+
 ## Ampliación posterior a la entrega · Star Wars Unlimited
 
 - [Fase 10, latencia, precisión y reserva v3](47-swu-latencia.md) y [mediciones agregadas](evidencias/swu-fase10.json).

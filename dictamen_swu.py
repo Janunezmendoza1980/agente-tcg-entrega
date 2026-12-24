@@ -185,6 +185,18 @@ def precisar_vida(pregunta, aclaracion):
     return aclaracion
 
 
+def orden_eventos(fragmentos):
+    """Separar la secuencia completa de la secuencia de sucesos que cumplen el requisito."""
+    if any((f.get('fuente') or {}).get('referencia','').startswith('8.8.') for f in fragmentos):
+        return """
+Identifica el evento concreto que pregunta el usuario en la secuencia ya descrita.
+Cuenta solo las ocurrencias que cumplen TODOS los requisitos de la habilidad
+en su intervalo. El ordinal general y el ordinal entre los eventos válidos
+pueden diferir. No añadas un evento posterior imaginario. Comprueba que la
+conclusión y la explicación se refieran al mismo evento."""
+    return ''
+
+
 def generar(cliente, pregunta, fragmentos, cartas, correccion=None):
     from reglas_crag import _citar_swu
     evidencia = datos(pregunta,fragmentos,cartas)
@@ -192,7 +204,7 @@ def generar(cliente, pregunta, fragmentos, cartas, correccion=None):
         evidencia['revision_previa'] = correccion
     try:
         r = pedir(cliente,'Corrección SWU' if correccion else 'Generación SWU',
-                  INDICACIONES,evidencia,esquema_para(evidencia),1250)
+                  INDICACIONES+orden_eventos(fragmentos),evidencia,esquema_para(evidencia),1250)
         if r['estado']=='falta_regla':
             return None, {}
         conclusion = ' '.join(r['conclusion'].replace('**','').split())
@@ -248,7 +260,7 @@ def revisar(cliente, pregunta, respuesta, fragmentos, cartas, control):
         return 'Utiliza únicamente los códigos de las fichas recuperadas.'
     evidencia = datos(pregunta,fragmentos,cartas)
     evidencia.update(respuesta=respuesta, calculos=control.get('calculos',[]))
-    instrucciones = REVISION
+    instrucciones = REVISION+orden_eventos(fragmentos)
     motivos = ('contradiccion','identidad','calculo','incompleta','sin_respaldo','aclaracion')
     if control.get('aclaracion'):
         motivos = ('dato_innecesario', 'peticion_imprecisa', 'sin_respaldo')

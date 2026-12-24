@@ -16,6 +16,8 @@ if __name__ == '__main__':
 ENTRADAS = 'd1d371bb3756b9655b625385ad71d5de094fdbba1af8fc028ed99e3540e6bf04'
 ENTRADAS_V3 = '3e815da0d6e7c6029651f53a5be7fd2645a63404d0e86f2556c368d6d1910212'
 RESERVAS = {
+    '3c3421fc661b52f13ed6f5a739eb9ea98b0c62abf99a613297fe3a01f49531be':
+        ('SWU-reserva-v4', 40, 'ec0fe6dbfb211202ae56a566eaec77d8fb4a30d9569ad7fcff1e7ddb168467fd'),
     ENTRADAS: ('SWU-reserva-v2', 40, '4dc7950e5ba0ec1239e39951bff03b9c146fa750d7945f7165543e1dc9eb284f'),
     ENTRADAS_V3: ('SWU-reserva-v3', 24, '7bea41195352255371468e4eb900089da184afb6e41ef045aa4f2a5eb5168181'),
 }

@@ -10,6 +10,8 @@ La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración ori
 
 ## Star Wars Unlimited
 
+La [fase 11](docs/49-rag-documental.md) incorpora la búsqueda por regla, con continuaciones y excepciones. En la reserva nueva pasó de 37 a 39 respuestas completas sobre 40 según revisión de IA. La mediana subió de 9,62 a 10,99 s. [Mediciones](docs/evidencias/rag-fase11.json). En Docker sin el nuevo esquema de Neon, añade `-e RAG_MODO_STAR_WARS_UNLIMITED=actual` para usar el índice anterior.
+
 La [fase 10](docs/47-swu-latencia.md) conserva los 24 aciertos en la reserva nueva y reduce el tiempo medio de 12,38 a 8,31 segundos. La regresión conocida obtuvo 39/40 y la visual 9/9 según revisión de IA. Tras ajustar una aclaración parcial, los dos controles específicos pasaron por separado. Consulta los [resultados agregados](docs/evidencias/swu-fase10.json). Quedan pendientes las fotografías reales y la revisión humana.
 
 La [versión desplegada y verificada](docs/47-swu-latencia.md#1010--publicación-y-verificación) es `6f9eddc611a7c464`. Prueba **Ficha SWU Darth Vader**. El chat [baja al final cuando eliges una carta](docs/46-swu-seleccion.md), muestra la etapa de la consulta y presenta el resultado.

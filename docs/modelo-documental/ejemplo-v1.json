@@ -1,0 +1,152 @@
+{
+  "contrato": "tcg.documento.v1",
+  "documento": {
+    "juego": "juego_ficticio",
+    "familia": "reglamento_general",
+    "idioma": "es",
+    "ambito": "general",
+    "nombre": "Manual de prueba",
+    "tipo": "reglamento",
+    "version": "1.0",
+    "fuente": "archivo:ejemplo-sintetico.pdf",
+    "sha256_archivo": "0000000000000000000000000000000000000000000000000000000000000000",
+    "perfil_ingesta": "ejemplo-sintetico-v1",
+    "modelo_embedding": "gemini-embedding-001",
+    "dimensiones": 768,
+    "vigente_desde": "2026-01-01",
+    "metadatos": {
+      "autoridad": "complementaria",
+      "paginas_pdf": 15
+    }
+  },
+  "fragmentos": [
+    {
+      "clave": "fase",
+      "orden": 1,
+      "tipo": "seccion",
+      "titulo": "Cierre de la ronda",
+      "referencia": "4",
+      "uso": "estructura",
+      "localizadores": [
+        {
+          "pagina": 12,
+          "impresa": "10"
+        },
+        {
+          "pagina": 13,
+          "impresa": "11"
+        }
+      ],
+      "metodo_extraccion": "texto",
+      "estado_revision": "automatico"
+    },
+    {
+      "clave": "reserva",
+      "padre": "fase",
+      "orden": 2,
+      "tipo": "regla",
+      "titulo": "Reserva de energía",
+      "referencia": "4-B",
+      "uso": "evidencia",
+      "contenido_original": "Al cerrar la ronda, conserva una ficha de energía\nsi tienes una estación activa.",
+      "contenido_normalizado": "Al cerrar la ronda, conserva una ficha de energía si tienes una estación activa.",
+      "localizadores": [
+        {
+          "pagina": 12,
+          "impresa": "10"
+        },
+        {
+          "pagina": 13,
+          "impresa": "11"
+        }
+      ],
+      "metodo_extraccion": "texto",
+      "estado_revision": "automatico",
+      "metadatos": {
+        "alias": [
+          {
+            "idioma": "en",
+            "terminos": [
+              "energy reserve"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "clave": "bloqueo",
+      "padre": "fase",
+      "orden": 3,
+      "tipo": "excepcion",
+      "referencia": "4-B.1",
+      "uso": "evidencia",
+      "contenido_original": "Con el símbolo ◇ no puedes conservar fichas.",
+      "contenido_normalizado": "Con el símbolo de bloqueo (◇) no puedes conservar fichas.",
+      "localizadores": [
+        {
+          "pagina": 13,
+          "impresa": "11",
+          "region": [
+            0.1,
+            0.2,
+            0.9,
+            0.38
+          ]
+        }
+      ],
+      "metodo_extraccion": "mixto",
+      "estado_revision": "pendiente",
+      "metadatos": {
+        "requiere_revision_visual": true,
+        "transformaciones": [
+          {
+            "original": "◇",
+            "sustitucion": "de bloqueo (◇)",
+            "motivo": "Etiqueta visual ficticia pendiente de cotejo."
+          }
+        ]
+      }
+    },
+    {
+      "clave": "caso",
+      "orden": 4,
+      "padre": "fase",
+      "tipo": "ejemplo",
+      "uso": "apoyo",
+      "contenido_original": "Con dos estaciones activas se conserva una sola ficha.",
+      "contenido_normalizado": "Con dos estaciones activas se conserva una sola ficha.",
+      "localizadores": [
+        {
+          "pagina": 13,
+          "impresa": "11"
+        }
+      ],
+      "metodo_extraccion": "texto",
+      "estado_revision": "automatico"
+    }
+  ],
+  "relaciones": [
+    {
+      "origen": "bloqueo",
+      "destino": {
+        "clave": "reserva"
+      },
+      "tipo": "excepcion",
+      "origen_relacion": "explicita",
+      "estado_revision": "pendiente",
+      "metadatos": {
+        "ancla_origen": "4-B.1",
+        "condicion": "Presencia del símbolo de bloqueo"
+      }
+    },
+    {
+      "origen": "caso",
+      "destino": {
+        "clave": "reserva"
+      },
+      "tipo": "ejemplo",
+      "origen_relacion": "editorial",
+      "estado_revision": "automatico"
+    }
+  ]
+}

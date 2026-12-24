@@ -26,6 +26,7 @@ from google.genai import types
 from pgvector.psycopg2 import register_vector
 
 import config
+import rag_documental as documental
 from clientes import cliente_general, llamar_gemini, opciones_http_general, limite_inicial
 from latencia import CachePublica, progreso
 from modelos import ResultadoReglas
@@ -91,9 +92,11 @@ def por_turno(funcion):
     @wraps(funcion)
     def aislada(*args, **kwargs):
         token = _memoria_turno.set({})
+        corpus = documental.turno.set({})
         try:
             return funcion(*args, **kwargs)
         finally:
+            documental.turno.reset(corpus)
             _memoria_turno.reset(token)
     return aislada
 
@@ -245,6 +248,10 @@ def _fuente(r):
         "paginas": f"{inicio}" if inicio == fin else f"{inicio}-{fin}",
         "chunk": r["numero_chunk"],
         "distancia": round(float(r["distancia"]), 4),
+        **(dict(revision_id=r['documento_id'],fragmento_id=r['fragmento_id'],referencia=r['numero_regla'],
+                version=r['version'],localizadores=r['localizadores'],ruta=r['seccion'],
+                origen_recuperacion=r['origen_recuperacion'],puntuacion=r['puntuacion'])
+           if 'fragmento_id' in r else {}),
     }
 
 
@@ -273,6 +280,8 @@ def _citar_swu(texto, fuentes):
             for clave in ids:
                 f = fuentes[clave]
                 cita = f"{f['documento']}, pág. {f['paginas']}"
+                if f.get('referencia'):
+                    cita += ' · § ' + f['referencia']
                 if cita not in citas:
                     citas.append(cita)
             parrafos.append(frase + (' (' + ' · '.join(citas) + ')' if citas else ''))
@@ -404,10 +413,14 @@ class ReglasCRAG:
             return []
         swu = all(r.get('juego')==SWU for r in resultados)
 
-        bloques = [
-            f"FRAGMENTO {i}\n{r['contenido'][:config.MAX_CHARS_EVALUACION]}"
-            for i, r in enumerate(resultados, start=1)
-        ]
+        bloques = []
+        for i,r in enumerate(resultados, 1):
+            if 'fragmento_id' in r:
+                contenido = '\n'.join(f"{x['numero_regla']} · {x['contenido']}"
+                                      for x in documental.expandir([r]))
+            else:
+                contenido = r['contenido'][:config.MAX_CHARS_EVALUACION]
+            bloques.append(f"FRAGMENTO {i}\n{contenido}")
         prompt = f"PREGUNTA:\n{pregunta}\n\nFRAGMENTOS:\n" + "\n\n---\n\n".join(bloques)
 
         response = llamar_gemini(
@@ -571,9 +584,24 @@ class ReglasCRAG:
 
         publica = juego==SWU and not cartas and busqueda in PUBLICAS and busqueda==pregunta
         clave = (juego,config.MODELO_EMBEDDINGS,config.DIMENSIONES,busqueda)
+        try:
+            revision = documental.fijar(self.db, juego) if documental.modo(juego)!='actual' else None
+        except (LookupError, ValueError):
+            return ResultadoReglas('insuficiente', juego=juego, respuesta=MENSAJE_SIN_EVIDENCIA)
+        if revision:
+            clave += revision
+        def buscar(vector, texto, excluir=()):
+            if revision:
+                with observacion('pgvector_hibrido','retriever') as span:
+                    encontrados = documental.recuperar(self.db,juego,revision,vector,texto,excluir)
+                    actualizar(span,metadata={'revision':revision[1],'fragmentos':len(encontrados)})
+                    return encontrados
+            if excluir:
+                return self._buscar(vector,juego=juego,excluidos=excluir)
+            return self._buscar(vector,juego=juego)
         resultados = self._fragmentos.obtener(clave) if publica else None
         if resultados is None:
-            resultados = self._buscar(emb, juego=juego)
+            resultados = buscar(emb,busqueda)
             if publica and resultados:
                 self._fragmentos.guardar(clave,resultados)
         if not resultados:
@@ -602,8 +630,9 @@ class ReglasCRAG:
         if (juego==SWU and getattr(inicial,'suficiente',False)
                 and 0 < len(inicial) < config.MIN_FRAGMENTOS_VALIDOS
                 and len(inicial) <= config.NUM_RESULTADOS_USADOS):
-            fuentes = [_fuente(r) for r in inicial]
-            frag = [dict(fuente=f,contenido=r['contenido']) for f,r in zip(fuentes,inicial)]
+            completos = documental.expandir(inicial) if revision else inicial
+            fuentes = [_fuente(r) for r in completos]
+            frag = [dict(fuente=f,contenido=r['contenido']) for f,r in zip(fuentes,completos)]
             texto, control = generar(self.cliente, pregunta, frag, cartas)
             if texto and not control.get('fallo'):
                 return ResultadoReglas('suficiente', juego=SWU, respuesta=texto,
@@ -618,7 +647,7 @@ class ReglasCRAG:
                     if n_relevantes() >= config.MIN_FRAGMENTOS_VALIDOS:
                         break
                     e = self._embeddings([consulta])[0]
-                    candidatos = self._buscar(e, juego=juego, excluidos=estado.keys())
+                    candidatos = buscar(e,consulta,estado.keys())
                     if not candidatos:
                         continue
                     # Siempre se evalúa contra la pregunta ORIGINAL.
@@ -637,8 +666,13 @@ class ReglasCRAG:
                 advertencias=advertencias,
             )
 
-        relevantes.sort(key=lambda r: float(r["distancia"]))
+        if revision:
+            relevantes.sort(key=lambda r: -r['puntuacion'])
+        else:
+            relevantes.sort(key=lambda r: float(r["distancia"]))
         usados = relevantes[: config.NUM_RESULTADOS_USADOS]
+        if revision:
+            usados = documental.expandir(usados)
         fragmentos = [{"fuente": _fuente(r), "contenido": r["contenido"]} for r in usados]
         control = None
         if juego == SWU:

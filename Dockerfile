@@ -1,6 +1,7 @@
 FROM python:3.11-slim
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ENV RAG_MODO_STAR_WARS_UNLIMITED=v2
 COPY requirements-verificados.txt ./
 RUN pip install --no-cache-dir -r requirements-verificados.txt \
     && useradd --create-home --uid 10001 agente
