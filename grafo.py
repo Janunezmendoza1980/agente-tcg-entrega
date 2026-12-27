@@ -33,6 +33,7 @@ import config as ajustes
 import seleccion_swu
 import contexto_swu
 import vision_swu
+import eventos_swu
 from router_mixto import pide_estrategia, decidir_por_reglas
 from cliente_mcp_banlist import ErrorMCP
 from langchain_core.runnables import RunnableConfig
@@ -98,6 +99,7 @@ class Estado(TypedDict, total=False):
     copias_swu: list[dict]
     mesa_swu: bool
     aclaracion_mesa: str
+    ambito_evento: str
 
 
 def _en_curso(estado):
@@ -142,6 +144,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             "bloqueado_seguridad": False,
             "contexto_cartas": [],
             "consulta_resuelta": "",
+            "ambito_evento": "",
             "control_swu": None,
             "referencias_swu": [], "lote_swu": {}, "fichas_swu": [], "galeria_swu": [], "solo_ficha": False,
             "observadas_swu": [], "origenes_swu": [], "copias_swu": [],
@@ -283,6 +286,29 @@ def construir_grafo(s: Servicios, checkpointer=None):
         progreso('Identificando la consulta')
         juegos = s.juegos()
 
+        # Solo utilizar la pregunta del usuario, nunca una etiqueta leída de una imagen.
+        texto = (pregunta+' '+(estado.get('texto_audio') or '')).strip()
+        recientes = estado.get('mensajes', [])[-2:]
+        previa = recientes[0].get('consulta_evento','') if recientes and recientes[0].get('role')=='user' else ''
+
+        def organizado(modelo=False):
+            if not texto or eventos_swu.SWU not in juegos:
+                return None
+            plan = eventos_swu.plan(texto, estado.get('juego_actual'), previa, modelo)
+            if not plan:
+                return None
+            salida = dict(consulta=consulta, ruta='eventos_swu',
+                          origen_router='modelo' if modelo else 'reglas')
+            if plan == 'preguntar':
+                return dict(salida,ambito_evento='preguntar',consulta_resuelta=texto)
+            ambito, completa = plan
+            return dict(salida,ambito_evento=ambito,consulta_resuelta=completa,
+                        juego_actual=eventos_swu.SWU)
+
+        evento = organizado()
+        if evento:
+            return evento
+
         previas = contexto_swu.anteriores(estado.get('mensajes')) if s.cartas_swu else []
         if estado.get('mesa_swu'):
             previas = []
@@ -301,6 +327,8 @@ def construir_grafo(s: Servicios, checkpointer=None):
                                  estado.get("mensajes", [])[-6:], juegos)
 
         ruta = decision.get("ruta")
+        if ruta == 'eventos_swu':
+            return organizado(True) or dict(consulta=consulta,ruta='aclarar',origen_router='modelo')
         if ruta == 'alcance':
             return {'ruta':'alcance','consulta':consulta,'respuesta':contexto_swu.ALCANCE}
         if (estado.get('observadas_swu') or (previas and decision.get('indices_swu'))) and ruta in ('reglas','directo'):
@@ -362,6 +390,21 @@ def construir_grafo(s: Servicios, checkpointer=None):
                 raise
             mensaje = 'No se ha podido completar la consulta por un problema técnico. Vuelve a intentarlo.'
             return {'respuesta':mensaje, 'error':mensaje}
+
+    def juego_organizado(estado):
+        if estado['ambito_evento'] == 'preguntar':
+            return dict(respuesta='¿De qué juego es el evento? Para Star Wars Unlimited puedes responder «SWU».')
+        if not s.eventos_swu:
+            return dict(respuesta='No tengo disponibles las normas de juego organizado de SWU.')
+        try:
+            res = s.eventos_swu(estado['consulta_resuelta'], estado['ambito_evento'])
+        except Exception as exc:
+            import logging
+            logging.getLogger(__name__).warning('Juego organizado no disponible (%s)', type(exc).__name__)
+            return dict(respuesta='No he podido consultar las normas de juego organizado de SWU. '
+                                  'Vuelve a intentarlo o consulta al juez del evento.', error='consulta_eventos')
+        return dict(respuesta=res.respuesta,fuentes=res.fuentes,fragmentos_validacion=res.fragmentos,
+                    requiere_validacion=res.estado=='suficiente')
 
     def resolver_reglas(estado):
         actuales = cartas_actuales(estado.get('textos_imagenes'))
@@ -469,7 +512,8 @@ def construir_grafo(s: Servicios, checkpointer=None):
                                              'id': c['id'], 'origen': c['origen']},
                                    'contenido': c['contenido']} for c in estado.get('contexto_cartas', [])]
             respaldada = bool(fragmentos) and s.validar_respuesta(
-                estado["consulta"], estado.get("respuesta", ""), fragmentos + evidencias_cartas
+                estado["consulta_resuelta"] if estado.get('ambito_evento') else estado["consulta"],
+                estado.get("respuesta", ""), fragmentos + evidencias_cartas
             ) is True
             estado_validacion = "respaldada" if respaldada else "no_respaldada"
         except Exception:
@@ -674,6 +718,8 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
         imagenes = estado.get('textos_imagenes') or []
         usuario_mensaje = {"role": "user", "content": usuario}
+        if estado.get('ambito_evento') and not estado.get('bloqueado_seguridad'):
+            usuario_mensaje['consulta_evento'] = estado['consulta_resuelta'][:800]
         if estado.get('juego_actual'):
             usuario_mensaje['juego_carta']=estado['juego_actual']
         if estado.get('copias_swu'):
@@ -708,6 +754,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             "directo": "directo",
             "aclarar": "aclarar",
             "reglas": "reglas",
+            "eventos_swu": "eventos_swu",
             "banlist": "banlist",
             "investigar": "confirmar",
             "estado": "consultar_investigacion",
@@ -744,6 +791,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
         ("buscar_swu", lambda estado: seleccion_swu.buscar(estado, s.cartas_swu, s.releer_swu)),
         ("elegir_swu", lambda estado: seleccion_swu.elegir(estado, s.cartas_swu)),
         ("reglas", reglas),
+        ("eventos_swu", juego_organizado),
         ("validar_respuesta", validar_respuesta),
         ("banlist", banlist),
         ("confirmar", confirmar),
@@ -773,6 +821,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             "aclarar",
             "buscar_swu",
             "reglas",
+            "eventos_swu",
             "banlist",
             "confirmar",
             "consultar_investigacion",
@@ -805,6 +854,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
     g.add_conditional_edges("elegir_swu", lambda e: "voz" if e["respuesta"] else "reglas",
                             ["voz", "reglas"])
     g.add_edge("reglas", "validar_respuesta")
+    g.add_edge("eventos_swu", "validar_respuesta")
     g.add_edge("validar_respuesta", "voz")
 
     g.add_edge("voz", "cerrar")

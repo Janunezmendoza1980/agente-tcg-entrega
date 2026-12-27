@@ -2,6 +2,8 @@
 
 ## Modelo documental multijuego
 
+La [ampliación de torneos y conducta](50-swu-eventos.md) incorpora la guía oficial de eventos y el código de conducta de FFG, con [ensayos de la ruta de juego organizado](evidencias/eventos-swu.json).
+
 La [fase 11.2](48-modelo-documental-universal.md) define las tres tablas comunes, la vigencia, la recuperación y la migración reversible. Incluye el [contrato JSON](modelo-documental/paquete-v1.schema.json) y un [ejemplo ficticio](modelo-documental/ejemplo-v1.json).
 
 Las [fases 11.3 a 11.11](49-rag-documental.md) implementan el modelo y evalúan el piloto SWU. Consulta las [mediciones de recuperación y respuesta](evidencias/rag-fase11.json) y el procedimiento de reversión.

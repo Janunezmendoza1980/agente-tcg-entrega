@@ -107,7 +107,7 @@ def decidir_por_reglas(consulta, juegos):
 
 def validar_decision_modelo(decision, juegos):
     """Descarta formas o argumentos inseguros y evita inventar una ruta."""
-    if not isinstance(decision, dict) or decision.get('ruta') not in {'directo', 'reglas', 'banlist', 'investigar'}:
+    if not isinstance(decision, dict) or decision.get('ruta') not in {'directo', 'reglas', 'banlist', 'investigar', 'eventos_swu'}:
         return {'ruta': 'aclarar', 'origen': 'error_modelo'}
     resultado = {'ruta': decision['ruta'], 'origen': 'modelo'}
     if decision.get('estrategia') is True:
@@ -116,6 +116,8 @@ def validar_decision_modelo(decision, juegos):
     if juego is not None and (not isinstance(juego, str) or juego not in juegos):
         return {'ruta': 'aclarar', 'origen': 'error_modelo'}
     resultado['juego'] = juego
+    if resultado['ruta'] == 'eventos_swu' and juego not in (_SWU, None):
+        return {'ruta':'aclarar','origen':'error_modelo'}
     for campo in ('carta', 'formato'):
         valor = decision.get(campo)
         if valor is not None and (not isinstance(valor, str) or not 2 <= len(valor.strip()) <= 80):

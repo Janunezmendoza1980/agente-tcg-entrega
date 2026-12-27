@@ -1,0 +1,176 @@
+{
+  "modelo": "gemini-3.5-flash",
+  "diseño": "Ensayo sintético local con Neon y Vertex, dos hilos de ejecución, sin consultas al inventario. Validación automática.",
+  "fuentes": [
+    {
+      "nombre": "Comprehensive Event Guide v1.6",
+      "url": "https://cdn.svc.asmodee.net/production-payload-swu/media/IC27%20Comprehensive%20Event%20Guide%20v1.6_FINAL.pdf",
+      "archivo_sha256": "157df7625bf9a4e91b8b5e0971b1ebb7db35ba0cae4afdf44ad4d1ca76f0be3f",
+      "paquete_sha256": "313bea30e4380f559d75aec97777fa859a00c9102722f59c06f4641b0896326f",
+      "nodos": 201,
+      "evidencias": 185
+    },
+    {
+      "nombre": "FFG Code of Conduct",
+      "url": "https://cdn.svc.asmodee.net/production-payload-swu/media/Fantasy_Flight_Games_Code_of_Conduct_EN.pdf",
+      "archivo_sha256": "7cc6f8181c8e47711c02f00decd6c70714fb38c9cca7f658d26e2728dd999b62",
+      "paquete_sha256": "8d168fb7d3919f6911223643b28404eb03f4300df160cd2db9fe538841edc446",
+      "nodos": 20,
+      "evidencias": 18
+    }
+  ],
+  "turnos_historicos_sin_desvio_por_regla": [
+    44,
+    28,
+    40
+  ],
+  "mediana_s": 7.04,
+  "ensayos": [
+    {
+      "id": 0,
+      "ruta": "eventos_swu",
+      "ambito": "eventos",
+      "validacion": "respaldada",
+      "fuentes": [
+        "TR 5.2.4",
+        "TR C.1"
+      ],
+      "segundos": 8.28,
+      "tema": "Duración de suizo al mejor de tres"
+    },
+    {
+      "id": 1,
+      "ruta": "eventos_swu",
+      "ambito": "eventos",
+      "validacion": "respaldada",
+      "fuentes": [
+        "TR 5.7",
+        "TR 3.2.6.2",
+        "CPG 2.1",
+        "TR 3.2.6"
+      ],
+      "segundos": 8.64,
+      "tema": "Apelación al juez principal"
+    },
+    {
+      "id": 2,
+      "ruta": "eventos_swu",
+      "ambito": "conducta",
+      "validacion": "respaldada",
+      "fuentes": [
+        "CoC 4.3"
+      ],
+      "segundos": 7.69,
+      "tema": "Recurso de suspensión"
+    },
+    {
+      "id": 3,
+      "ruta": "eventos_swu",
+      "ambito": "conducta",
+      "validacion": "respaldada",
+      "fuentes": [
+        "CoC 5"
+      ],
+      "segundos": 6.48,
+      "tema": "Comunicar incidentes"
+    },
+    {
+      "id": 4,
+      "ruta": "eventos_swu",
+      "ambito": "eventos",
+      "validacion": "respaldada",
+      "fuentes": [
+        "CPG 4.1"
+      ],
+      "segundos": 7.89,
+      "tema": "Retraso de seis minutos en competitivo"
+    },
+    {
+      "id": 5,
+      "ruta": "eventos_swu",
+      "ambito": "eventos",
+      "validacion": "respaldada",
+      "fuentes": [
+        "RPG Common Disruptions",
+        "TR A"
+      ],
+      "segundos": 6.45,
+      "tema": "Robo extra en presentación"
+    },
+    {
+      "id": 6,
+      "ruta": "eventos_swu",
+      "ambito": "eventos",
+      "validacion": "respaldada",
+      "fuentes": [
+        "TR 4.2",
+        "TR 3.3.4",
+        "TR A",
+        "TR 2.3.3"
+      ],
+      "segundos": 6.66,
+      "tema": "Fundas en Planetary Qualifier"
+    },
+    {
+      "id": 7,
+      "ruta": "eventos_swu",
+      "ambito": "eventos",
+      "validacion": "respaldada",
+      "fuentes": [
+        "TR 5.14",
+        "TR 6.5"
+      ],
+      "segundos": 7.06,
+      "tema": "Teléfono como marcador"
+    },
+    {
+      "id": 8,
+      "ruta": "eventos_swu",
+      "ambito": "eventos",
+      "validacion": "respaldada",
+      "fuentes": [
+        "TR 6.5"
+      ],
+      "segundos": 7.02,
+      "tema": "Notas de partida"
+    },
+    {
+      "id": 9,
+      "ruta": "eventos_swu",
+      "ambito": "conducta",
+      "validacion": "respaldada",
+      "fuentes": [
+        "CoC 3.1",
+        "CoC 3"
+      ],
+      "segundos": 6.5,
+      "tema": "Amenazas por redes sociales"
+    },
+    {
+      "id": 10,
+      "ruta": "eventos_swu",
+      "ambito": "eventos",
+      "validacion": "respaldada",
+      "fuentes": [
+        "TR 5.2.6"
+      ],
+      "segundos": 6.78,
+      "tema": "Fin de tiempo en suizo"
+    },
+    {
+      "id": 11,
+      "ruta": "eventos_swu",
+      "ambito": "mixta",
+      "validacion": "respaldada",
+      "fuentes": [
+        "CoC 4.3",
+        "TR 5.7",
+        "TR 3.2.6.2",
+        "CPG 2.1",
+        "TR 3.2.6"
+      ],
+      "segundos": 7.22,
+      "tema": "Apelación en mesa y recurso disciplinario"
+    }
+  ]
+}

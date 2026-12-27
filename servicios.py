@@ -44,18 +44,23 @@ class Servicios:
     leer_swu: Callable | None = None
     releer_swu: Callable | None = None
     validar_swu: Callable | None = None
+    eventos_swu: Callable | None = None
 
 
 # --------------------------------------------------
 # PROMPTS
 # --------------------------------------------------
 
-RUTAS = ("directo", "reglas", "banlist", "investigar")
+RUTAS = ("directo", "reglas", "banlist", "investigar", "eventos_swu")
 
 INSTRUCCIONES_ROUTER = """
 Eres el enrutador de un asistente sobre juegos de cartas coleccionables (TCG).
 Elige UNA ruta para el mensaje del usuario:
 
+- "eventos_swu": solo para juego organizado de Star Wars Unlimited, trámites de
+  torneos, arbitraje, infracciones, conducta y disciplina. Si pregunta por el
+  efecto de una carta o mecánica durante un torneo, usa reglas. La legalidad de
+  cartas suspendidas se consulta por banlist. No infieras cartas de una infracción.
 - "reglas": pregunta sobre cartas, reglas, mecánicas, fases, interacciones o términos de un
   juego, que se responde con los reglamentos oficiales cargados.
 - "banlist": pregunta por cartas prohibidas, limitadas o suspendidas según los datos
@@ -182,7 +187,12 @@ def servicios_reales():
             lambda: cliente.models.generate_content(
                 model=config.MODELO_GENERATIVO, contents=prompt,
                 config=types.GenerateContentConfig(
-                    system_instruction=INSTRUCCIONES_VALIDACION,
+                    system_instruction=INSTRUCCIONES_VALIDACION + (
+                        ' En juego organizado, TR son reglas de torneo, CPG políticas competitivas y Master, '
+                        'RPG políticas de eventos relajados y CoC el código de conducta. Rechaza sanciones '
+                        'de otro nivel, confusión entre apelaciones y extrapolaciones de plazos o excepciones. '
+                        'No admitas prohibiciones adicionales ni condiciones inventadas.'
+                        if any(f.get('fuente', {}).get('familia') in ('eventos','conducta') for f in reglamentos) else ''),
                     temperature=0, max_output_tokens=256,
                     response_mime_type='application/json',
                     response_schema={'type': 'OBJECT', 'properties': {
@@ -343,7 +353,9 @@ def servicios_reales():
         return sorted(set(disponibles) | set(juegos_banlist))
 
     from dictamen_swu import validar
+    from eventos_swu import consultar
     return Servicios(
+        eventos_swu=lambda pregunta, ambito: consultar(crag, pregunta, ambito),
         validar_swu=lambda *args: validar(cliente, *args),
         leer_imagen=lambda ruta: multimodal.describir_imagen(cliente, ruta),
         leer_audio=lambda ruta: multimodal.transcribir_audio(cliente, ruta),
