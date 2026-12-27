@@ -62,3 +62,16 @@ En una base de pruebas con el esquema de [fase 11](49-rag-documental.md), el imp
 - En la primera serie de diez casos se observó un 504 recuperado tras reintento y una respuesta sobre notas con una restricción más amplia que el texto de la guía. Se ajustaron las instrucciones de generación y validación.
 - En la [serie final de 12 preguntas](evidencias/eventos-swu.json), Gemini 3.5 Flash respondió y el validador aceptó 12/12. Las 26 referencias correspondían a secciones existentes. La mediana fue de 7,04 segundos y el máximo de 8,64. Se midió el grafo local con dos hilos, Neon y Vertex, lista de juegos fijada a SWU y sin inventario ni interfaz. Son ensayos dirigidos con revisión de IA. La muestra no permite estimar la precisión general ni la latencia web.
 - Se probó un hilo con consulta de notas, aclaración del juego y regreso al reglamento de partida. La pregunta sobre recursos propios recuperó § 1.7.3 y § 4.5.2.
+
+## Verificación en producción
+
+El [commit 569ca6e](https://github.com/Janunezmendoza1980/agente-tcg-entrega/commit/569ca6e8d9dfe3d6d188a750e5fd558752f2c875) superó [437 pruebas en Linux en 18,80 s](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/52166088140). El [despliegue de GitHub Actions](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/52166215429) publicó en ECR la imagen `sha256:0abe96d453135662c3dbbde459e1b4be8867842d08c289c81d40737a9ed5a4bc` y actualizó la instancia de AWS mediante Systems Manager.
+
+CloudFront respondió con HTTP 200 y cuerpo `ok`. Tras iniciar sesión mediante Cognito, Ajustes mostró `b1f58b4191aaa2b7`, la misma versión calculada en local. Se hicieron dos consultas en un hilo de prueba y se verificó el cierre de sesión.
+
+| Consulta | Resultado observado | Fuentes visibles |
+|---|---|---|
+| Duración de la ronda suiza al mejor de tres en nivel competitivo | 55 minutos | Guía v1.6, TR 5.2.4 (pp. 28–29) y TR C.1 (p. 60) |
+| Recurso de suspensión disciplinaria | 14 días desde la recepción de la suspensión | Código de conducta, CoC 4.3 (p. 6) |
+
+La espera hasta que aparecieron las fuentes fue de 6,97 s y 4,91 s, respectivamente. Estas comprobaciones verifican la ruta en producción y se mantienen separadas de las métricas de los ensayos locales.
