@@ -1,0 +1,126 @@
+{
+  "series": {
+    "base": {
+      "n": 40,
+      "p50": 9.781,
+      "media": 9.934,
+      "p95": 15.094,
+      "rapidas": 3,
+      "pasos": {
+        "Router": 38,
+        "Embedding x1": 41,
+        "Evaluación (10 fragm.)": 33,
+        "Generación SWU": 39,
+        "Validación SWU": 36,
+        "Evaluación (9 fragm.)": 7,
+        "Reformulación x2": 2,
+        "Evaluación (8 fragm.)": 1
+      },
+      "entrada": 224944,
+      "salida": 11342,
+      "validacion": {
+        "respaldada": 36,
+        "omitida": 2,
+        "None": 2
+      },
+      "sello": "e3f6053bc2c08764f6d446d47f40b12ab270242d7a9b051f964e35b394ebca96",
+      "citas": 70,
+      "solo_reglas_p50": 9.836,
+      "menos_que_base": 0,
+      "texto_entrada_generativo": 224045,
+      "tokens_validador_salida": 1969,
+      "p50_respaldadas": 9.836,
+      "respuestas_respaldadas": 36
+    },
+    "candidato": {
+      "n": 40,
+      "p50": 7.852,
+      "media": 7.804,
+      "p95": 9.813,
+      "rapidas": 24,
+      "pasos": {
+        "Embedding x1": 37,
+        "Generación SWU": 37,
+        "Validación SWU": 37,
+        "Router": 2,
+        "Evaluación (10 fragm.)": 1
+      },
+      "entrada": 156416,
+      "salida": 7494,
+      "validacion": {
+        "respaldada": 37,
+        "omitida": 1,
+        "None": 2
+      },
+      "sello": "25fa363ec447f816948767f446a844a67103cc7a7b39f9541693f3f3c75be17d",
+      "citas": 66,
+      "solo_reglas_p50": 7.8985,
+      "menos_que_base": 36,
+      "texto_entrada_generativo": 155620,
+      "tokens_validador_salida": 2162,
+      "p50_respaldadas": 7.906,
+      "respuestas_respaldadas": 37
+    },
+    "breve": {
+      "n": 40,
+      "p50": 7.6795,
+      "media": 7.949,
+      "p95": 9.875,
+      "rapidas": 25,
+      "pasos": {
+        "Embedding x1": 37,
+        "Generación SWU": 37,
+        "Validación SWU": 37,
+        "Router": 2,
+        "Evaluación (10 fragm.)": 1
+      },
+      "entrada": 157481,
+      "salida": 5931,
+      "validacion": {
+        "respaldada": 37,
+        "omitida": 1,
+        "None": 2
+      },
+      "sello": "788ca58ce2f8f6b3c87e418b5094bc8d34aad21acb63c742bd95c0991c307047",
+      "citas": 67,
+      "solo_reglas_p50": 7.742,
+      "menos_que_base": 35,
+      "texto_entrada_generativo": 156685,
+      "tokens_validador_salida": 613,
+      "p50_respaldadas": 7.75,
+      "respuestas_respaldadas": 37
+    }
+  },
+  "grafo_reutilizado": {
+    "b1f58b4191aaa2b7": {
+      "tiempos_s": [
+        11.907,
+        5.531,
+        4.89,
+        8.516,
+        5.547,
+        5.672,
+        5.344,
+        4.937
+      ],
+      "p50": 5.539,
+      "p50_sin_primera": 5.531,
+      "respaldadas": 8
+    },
+    "aaa57bb1af8886ad": {
+      "tiempos_s": [
+        9.344,
+        2.859,
+        2.609,
+        2.438,
+        5.0,
+        2.906,
+        3.156,
+        2.407
+      ],
+      "p50": 2.8825000000000003,
+      "p50_sin_primera": 2.859,
+      "respaldadas": 8
+    }
+  }
+}

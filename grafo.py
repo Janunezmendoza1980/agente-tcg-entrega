@@ -44,7 +44,7 @@ from servicios import RUTAS, Servicios
 from seguridad_prompt import MENSAJE_BLOQUEO, MARCA_HISTORIAL, intento_inyeccion
 from contexto_cartas import cartas_anteriores, cartas_actuales
 from latencia import progreso
-from router_mixto import normalizar
+from router_mixto import normalizar, mecanica_swu
 
 AFIRMATIVOS = {"s", "si", "sí", "y", "yes", "ok", "vale"}
 INVESTIGACION_NO_DISPONIBLE = (
@@ -315,6 +315,10 @@ def construir_grafo(s: Servicios, checkpointer=None):
         local = decidir_por_reglas(consulta, juegos)
         if local and local.get('solo_ficha'):
             decision = local
+        elif (not estado.get('mensajes') and not previas and not textos_imagenes
+              and not estado.get('texto_audio') and eventos_swu.SWU in juegos
+              and mecanica_swu(consulta)):
+            decision = dict(ruta='reglas',juego=eventos_swu.SWU,origen='mecanica')
         elif len(previas)==1 and normalizar(consulta) in (
                 'cuantos puntos de vida tiene esa carta', 'que aspectos tiene esa carta',
                 'cuanta vida tiene esa unidad', 'que hace esa carta', 'cuanto cuesta esa carta'):

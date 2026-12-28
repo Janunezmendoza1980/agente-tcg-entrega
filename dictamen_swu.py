@@ -197,14 +197,18 @@ conclusión y la explicación se refieran al mismo evento."""
     return ''
 
 
-def generar(cliente, pregunta, fragmentos, cartas, correccion=None):
+def generar(cliente, pregunta, fragmentos, cartas, correccion=None, *, seleccionar=False):
     from reglas_crag import _citar_swu
     evidencia = datos(pregunta,fragmentos,cartas)
     if correccion:
         evidencia['revision_previa'] = correccion
     try:
+        filtro = """
+Evalúa la pertinencia de los candidatos antes de responder. Selecciona solo las reglas que
+resuelven la pregunta y sus excepciones. Si la cobertura es parcial, devuelve falta_regla.
+Prefiere un fundamento breve sin repetir la conclusión y cita todas las reglas necesarias.""" if seleccionar else ''
         r = pedir(cliente,'Corrección SWU' if correccion else 'Generación SWU',
-                  INDICACIONES+orden_eventos(fragmentos),evidencia,esquema_para(evidencia),1250)
+                  INDICACIONES+orden_eventos(fragmentos)+filtro,evidencia,esquema_para(evidencia),1250)
         if r['estado']=='falta_regla':
             return None, {}
         conclusion = ' '.join(r['conclusion'].replace('**','').split())
@@ -244,7 +248,11 @@ def generar(cliente, pregunta, fragmentos, cartas, correccion=None):
         fallo = comprobar_operaciones(r['calculos'])
         if fallo:
             return texto, {'fallo':fallo}
-        return texto, {'calculos':r['calculos']}
+        control = {'calculos':r['calculos']}
+        if seleccionar:
+            control['mecanica'] = True
+            control['seleccion'] = sorted({int(k[1:])-1 for b in bloques for k in b['fuentes']})
+        return texto, control
     except (ValueError, KeyError, TypeError, AttributeError):
         return '', {'fallo':'Rehacer el formato, las citas y los operandos con los datos proporcionados.'}
 
@@ -261,6 +269,10 @@ def revisar(cliente, pregunta, respuesta, fragmentos, cartas, control):
     evidencia = datos(pregunta,fragmentos,cartas)
     evidencia.update(respuesta=respuesta, calculos=control.get('calculos',[]))
     instrucciones = REVISION+orden_eventos(fragmentos)
+    if control.get('mecanica'):
+        instrucciones += """
+Haz todas las comprobaciones. Si el estado es ok, devuelve detalle como cadena vacía.
+Si hay un error, incluye siempre el detalle necesario para corregirlo."""
     motivos = ('contradiccion','identidad','calculo','incompleta','sin_respaldo','aclaracion')
     if control.get('aclaracion'):
         motivos = ('dato_innecesario', 'peticion_imprecisa', 'sin_respaldo')

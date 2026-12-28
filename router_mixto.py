@@ -37,6 +37,50 @@ def pide_estrategia(texto):
 
 
 _SWU = 'star_wars_unlimited'
+
+# Vocabulario cerrado para preguntas de mecánica sin nombres de cartas.
+_MECANICAS = set("""accion acciones arena arenas arrollar aspecto aspectos atacante atacar ataque baraja base
+bases carta cartas centinela combate coste credito dano danos defensa defensor descarte
+draft duelo efecto efectos emboscada escudo escudos eternal experiencia fase ficha fichas
+formato fuerza habilidad habilidades incursion iniciativa lider lideres mano mazo mazos
+mejora mejoras mulligan partida premier preparacion reagrupamiento reagrupar recuperacion
+recurso recursos ronda sabotaje sellado suns teson turno turnos twin unidad unidades vida""".split())
+_GENERICAS = _MECANICAS | set("""a abajo abre activa activar ademas adicional adicionales agotada agotado al algo alguien
+aliada aliadas aliado aliados ambas ambos antes aparte arriba atacar aumenta bastan boca
+cada cantidad cero cinco clave como con considera contadores contando contar contra
+contraria contrario contrarios copia copias costes cual cuales cuando cuanta cuantas cuanto
+cuantos cuatro cuenta cuentan cuesta curado curar curo dados danada danado danar de debe
+deben debo decidir decido del derrotada derrotado desde despues dice diez diferente
+diferentes directamente disponibles distintas distintos donde dos durante e efecto efectos
+el elegir empatadas empate empezar empleado en enemiga enemigas enemigo enemigos entre es
+especial esta estan estas este estos ficha fichas final forma fuente funciona gana general
+hace hacer hasta hay identidad ignora ignorar indica inicial iniciales inicio juego jugador
+jugar jugarse la las limite limites llevar llevo lo los mas maxima maximo mayor me menor
+menos mi minima minimas minimo minimos mirar mis misma mismo mismos necesita necesitan ni
+ningun ninguna ninguno no nombre normal normalmente nueva nueve numero o objetivo objetivos
+ocho oculta oculto oponente origina otra otras otro otros pagar palabra para parte pasa paso
+permiten pide pierde pila podemos podria pone poner pongo por posiciones preparada preparado
+preparar primer primera primero prioridad propia propias propio propios protege publica
+publico puede pueden puedo punto puntos que queda quedan quedar quien recibe recibido
+reducir reduzco regla reglas representar requieren resolver restante resto rival robar robo
+sale se segunda segundo seis si siempre siete sin sobres sola solo son star su subtitulo
+sucede suficientes sufre sufrir suma sus swu tamano tambien tengo tercera tercero termina
+texto tiene titulo todas todo todos tokens tomar trata tres tu tus ultima ultimo un una unas
+unicamente unlimited unos usar utiliza utilizar va vacio vale valido valor veces ver vez
+wars y ya""".split())
+
+
+def mecanica_swu(consulta):
+    if len(consulta)>300 or re.search(r'[\n\[\]"/«»]', consulta):
+        return False
+    texto = normalizar(consulta)
+    if re.search(r'\b(?:ficha swu|que hace|texto de|nombre de la unidad|como (?:gano|se gana))\b', texto):
+        return False
+    if not re.search(r'\b(swu|star wars unlimited)\b', texto) or pide_estrategia(consulta):
+        return False
+    palabras = {p for p in texto.split() if not p.isdecimal()}
+    return bool(palabras & _MECANICAS) and palabras <= _GENERICAS
+
 _FICHA = re.compile(
     r'(?:qué hace|que hace|muéstrame|muestrame|enséñame|ensename|dame el texto de|'
     r'cuánto cuesta|cuanto cuesta|qué aspectos tiene|que aspectos tiene|'

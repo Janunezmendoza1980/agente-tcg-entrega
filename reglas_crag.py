@@ -624,6 +624,22 @@ class ReglasCRAG:
         def n_relevantes():
             return sum(1 for e in estado.values() if e["relevante"])
 
+        from router_mixto import mecanica_swu
+        if revision and juego == SWU and not cartas and mecanica_swu(pregunta):
+            candidatos = documental.expandir(resultados)
+            if sum(len(x['contenido']) for x in candidatos) <= 14000:
+                bloques = [dict(fuente=_fuente(x), contenido=x['contenido']) for x in candidatos]
+                texto, control = generar(self.cliente, pregunta, bloques, [], seleccionar=True)
+                indices = control.pop('seleccion', [])
+                if texto and indices and not control.get('fallo'):
+                    # El revisor recibe también continuaciones y excepciones de cada grupo citado.
+                    ids = {_clave(candidatos[i]) for i in indices}
+                    grupos = [g for g in resultados if any(_clave(x) in ids for x in documental.expandir([g]))]
+                    completos = documental.expandir(grupos)
+                    fuentes = [_fuente(x) for x in completos]
+                    frag = [dict(fuente=f,contenido=x['contenido']) for f,x in zip(fuentes,completos)]
+                    return ResultadoReglas('suficiente', juego=SWU, respuesta=texto,
+                        control_swu=control, fuentes=fuentes, fragmentos=frag, relevantes=len(frag))
         inicial = self._evaluar(busqueda, resultados)
         registrar(resultados, inicial)
         # Si el generador detecta una laguna, conservar la recuperación correctiva.
