@@ -35,4 +35,23 @@ En la base hubo 36 respuestas respaldadas, dos abstenciones y dos controles de c
 
 Con un grafo reutilizado por versión y ocho hilos de conversación aislados, la mediana bajó de 5,54 a 2,88 segundos. La primera pregunta tardó 11,91 y 9,34 segundos respectivamente. Sin ella, las medianas fueron 5,53 y 2,86 segundos. Se probaron mano inicial, iniciativa, robo, vida restante, Incursión, recursos agotados, Emboscada y colocación opcional de recursos. Las ocho conclusiones coincidieron con el criterio previsto en ambas versiones. Siete usaron la ruta breve en la variante elegida. Son casos dirigidos nuevos, sin coincidencias literales con las tres baterías anteriores. Son pruebas del grafo local, sin el navegador ni el almacenamiento de conversaciones de AWS.
 
-Versión candidata local `aaa57bb1af8886ad`. La comprobación en producción queda pendiente.
+## Verificación en producción
+
+[El código e0182e4](https://github.com/Janunezmendoza1980/agente-tcg-entrega/commit/e0182e485a4e498b3adaff7f50dfa8a3735a5f34) superó [455 pruebas en Linux en 18,94 s](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/52377968649). El [despliegue automático en AWS](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/52378157059) actualizó la instancia con la imagen ECR `sha256:1ec25e1900ec1a77a66eb1e293bed88b138b75afa89e642b3081b4c1177958f3`.
+
+La medición incluye el recorrido web por CloudFront desde la pulsación de Enter hasta que aparecen las fuentes de la respuesta en Edge. Se usó la cuenta de demostración con Cognito y un hilo nuevo por pregunta, en serie y en el mismo orden para ambas versiones. Se excluyeron inicio de sesión, creación del hilo y apertura del panel de fuentes. La primera consulta de cada tanda se identifica por separado. No se forzó un arranque en frío.
+
+En la versión anterior se verificó el identificador al inicio. La comprobación adicional de Ajustes al terminar falló después de guardar los ocho tiempos. Se confirmó que la instalación de P01 seguía pendiente en GitHub Actions. En ambas series se comprobó el cierre de sesión.
+
+| Consulta | Anterior (s) | P01 (s) |
+|---|---:|---:|
+| Mano inicial | 8,531 | 9,031 |
+| Iniciativa | 9,000 | 5,454 |
+| Robo al reagrupar | 8,500 | 5,406 |
+| Vida restante | 12,609 | 5,953 |
+| Incursión | 6,937 | 7,469 |
+| Recurso agotado | 7,484 | 5,422 |
+| Emboscada | 7,500 | 5,438 |
+| Recurso opcional | 8,515 | 4,391 |
+
+La versión `aaa57bb1af8886ad` se comprobó en Ajustes al principio y al final. La mediana pasó de 8,51 a 5,45 s (36 % menos), la media de 8,63 a 6,07 s y la mediana de las siete posteriores de 8,50 a 5,44 s. Pasaron de tres a siete las consultas por debajo de ocho segundos. Empeoraron la mano inicial y la consulta de Incursión. Las ocho conclusiones de cada versión coincidieron con los criterios previstos según revisión de IA y mostraron fuentes. Una tanda por versión con ocho preguntas generales no permite garantizar estos tiempos para otras rutas o bajo carga concurrente.

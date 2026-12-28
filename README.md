@@ -16,7 +16,7 @@ La [fase 11](docs/49-rag-documental.md) incorpora la búsqueda por regla, con co
 
 La [fase 10](docs/47-swu-latencia.md) conserva los 24 aciertos en la reserva nueva y reduce el tiempo medio de 12,38 a 8,31 segundos. La regresión conocida obtuvo 39/40 y la visual 9/9 según revisión de IA. Tras ajustar una aclaración parcial, los dos controles específicos pasaron por separado. Consulta los [resultados agregados](docs/evidencias/swu-fase10.json). Quedan pendientes las fotografías reales y la revisión humana.
 
-La [versión desplegada y verificada](docs/50-swu-eventos.md#verificación-en-producción) es `b1f58b4191aaa2b7`. Prueba **En SWU, ¿puedo mirar mis propios recursos boca abajo durante el turno contrario?** y abre «Fuentes consultadas» para ver § 1.7.3. También puedes probar **Ficha SWU Darth Vader**. El chat [baja al final cuando eliges una carta](docs/46-swu-seleccion.md), muestra la etapa de la consulta y presenta el resultado.
+La [versión desplegada y verificada](docs/51-swu-latencia.md#verificación-en-producción) es `aaa57bb1af8886ad`. Prueba **En SWU, ¿puedo mirar mis propios recursos boca abajo durante el turno contrario?** y abre «Fuentes consultadas» para ver § 1.7.3. También puedes probar **Ficha SWU Darth Vader**. El chat [baja al final cuando eliges una carta](docs/46-swu-seleccion.md), muestra la etapa de la consulta y presenta el resultado.
 
 La [fase 9](docs/45-swu-precision.md) incorporó los aspectos por cara, la distinción de símbolos repetidos y una corrección con revalidación. Prueba **Ficha SWU TWI-017** y pregunta qué cara permite robar.
 
