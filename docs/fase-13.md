@@ -32,3 +32,16 @@ El presupuesto inicial es de 2 USD por día y 30 USD por mes natural UTC para to
 El ensayo aislado de PostgreSQL con cuatro admisiones simultáneas y una sola consulta disponible aceptó una. Con cuatro reservas de 600 microdólares y 1000 disponibles se autorizó una. También se probaron el límite mensual, el cambio de perfil, suspensión y el presupuesto compartido por administración. El esquema efímero se retiró al terminar.
 
 La versión 3b8fe0ebacd0924b superó 463 pruebas locales y CI. En producción, el propietario vio los límites 2 y 30, el panel y el selector de voz. Una pregunta sobre la mano inicial de SWU respondió seis cartas con dos fuentes en 7596 ms de grafo, con 4324 tokens y 8128 microdólares de consumo protegido. Son datos de un turno, no una media ni una factura.
+
+### Comprobación final en AWS
+
+La [integración continua](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/52630659875) y el [despliegue](https://github.com/Janunezmendoza1980/agente-tcg-entrega/actions/runs/52630826182) del commit d79ff7c6 terminaron correctamente. La web mostró la versión 50dc17808c6ebec0. Se observó un 504 transitorio durante la sustitución del contenedor. Tras la recuperación se verificaron la [política pública](https://d3q15r9f33zw25.cloudfront.net/?privacidad=1) y el cierre de sesión.
+
+Google Auth Platform quedó en producción para público externo, en un proyecto de acceso separado de Vertex. Cognito mostró las dos opciones. Se inició sesión real con la cuenta de soporte como usuario estándar. El historial inicial estaba vacío y no aparecían administración, micrófono ni respuesta en audio. La cuenta permaneció como usuario.
+
+| Turno de usuario | Duración del grafo | Llamadas | Tokens | USD de protección | Consultas usadas |
+|---|---:|---:|---:|---:|---:|
+| Ficha SOR 001, Director Krennic | 2,403 s | 0 | 0 | 0 | 0/10 |
+| Mano inicial de SWU, seis cartas y dos fuentes | 6,353 s | 4 | 5.829 | 0,011296 | 1/10 |
+
+El ensayo de Streamlit AppTest con PostgreSQL aislado guardó un presupuesto diario de 0,85 y límites de 7 y 40 consultas. Al marcar y desmarcar Colaborador la primera cuenta pasó de 7 a 40 y volvió a 7. La segunda conservó 7. Se retiró el esquema de ensayo. Producción mantiene los valores iniciales.
