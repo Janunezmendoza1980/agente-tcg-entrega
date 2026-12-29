@@ -34,6 +34,7 @@ import seleccion_swu
 import contexto_swu
 import vision_swu
 import eventos_swu
+import control_tcg
 from router_mixto import pide_estrategia, decidir_por_reglas
 from cliente_mcp_banlist import ErrorMCP
 from langchain_core.runnables import RunnableConfig
@@ -111,6 +112,8 @@ def _en_curso(estado):
 def construir_grafo(s: Servicios, checkpointer=None):
 
     def investigacion_disponible():
+        if control_tcg.web():  # Deep Research no ofrece una cota por llamada.
+            return False
         try:
             return callable(s.investigacion_disponible) and s.investigacion_disponible() is True
         except Exception:
@@ -211,6 +214,8 @@ def construir_grafo(s: Servicios, checkpointer=None):
         if intento_inyeccion(estado.get('pregunta')) or not estado.get("ruta_audio"):
             return {}
 
+        if not control_tcg.voz_permitida():
+            raise control_tcg.Limite("Audio reservado al administrador.")
         progreso('Transcribiendo el audio')
         try:
             return {
@@ -676,7 +681,8 @@ def construir_grafo(s: Servicios, checkpointer=None):
         """Resume en ≤3 frases y las convierte en audio si está activado."""
 
         if (
-            not estado.get("quiere_voz")
+            not control_tcg.voz_permitida()
+            or not estado.get("quiere_voz")
             or not estado.get("respuesta")
             or estado.get("error")
         ):

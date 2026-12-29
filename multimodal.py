@@ -18,6 +18,7 @@ from google.genai import types
 from PIL import Image
 
 import config
+from presupuesto import protegido
 from clientes import llamar_gemini
 
 
@@ -118,7 +119,7 @@ def describir_imagen(cliente, ruta):
     datos, mime = validar_imagen(ruta)
     respuesta = llamar_gemini(
         "Imagen",
-        lambda: cliente.models.generate_content(
+        lambda: protegido(cliente.models.generate_content,
             model=config.MULTIMODAL_MODEL_ID,
             contents=[types.Part.from_bytes(data=datos, mime_type=mime), PROMPT_IMAGEN],
             config=types.GenerateContentConfig(
@@ -154,7 +155,7 @@ def transcribir_audio(cliente, ruta):
     datos, mime, _ = validar_audio(ruta)
     respuesta = llamar_gemini(
         "Audio",
-        lambda: cliente.models.generate_content(
+        lambda: protegido(cliente.models.generate_content,
             model=config.MULTIMODAL_MODEL_ID,
             contents=[types.Part.from_bytes(data=datos, mime_type=mime), PROMPT_AUDIO],
             config=types.GenerateContentConfig(
@@ -191,7 +192,7 @@ def sintetizar_voz(cliente, texto, destino):
     """
     respuesta = llamar_gemini(
         "TTS",
-        lambda: cliente.models.generate_content(
+        lambda: protegido(cliente.models.generate_content,
             model=config.TTS_MODEL_ID,
             contents=texto,
             config=types.GenerateContentConfig(

@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Literal
 
 import config
+from presupuesto import protegido
 from clientes import llamar_gemini
 from codigos_swu import separar_referencia
 from multimodal import validar_imagen, ErrorEntrada
@@ -117,7 +118,7 @@ Una composición de cartas con daños también se clasifica como mesa."""
         try:
             r = llamar_gemini(
                 'Imagen SWU alta' if alta else 'Imagen SWU media',
-                lambda: cliente.models.generate_content(
+                lambda: protegido(cliente.models.generate_content,
                     model=config.MULTIMODAL_MODEL_ID,
                     contents=[types.Part.from_bytes(data=datos, mime_type=mime),
                               json.dumps({'pregunta':pregunta[:1800]}, ensure_ascii=False)],

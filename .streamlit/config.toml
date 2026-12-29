@@ -9,5 +9,9 @@ textColor = "#f2f3fb"
 [browser]
 gatherUsageStats = false
 
+[client]
+showErrorDetails = "none"
+
 [server]
+maxUploadSize = 16
 address = "127.0.0.1"

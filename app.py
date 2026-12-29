@@ -40,6 +40,8 @@ from langgraph.types import Command
 import config
 from acceso import proteger_interfaz, propietario_heredado
 import consumo
+import control_tcg as ctl
+import panel_tcg
 from grafo import construir_grafo
 from memoria import abrir_memoria
 from observabilidad import invocar as invocar_con_traza
@@ -172,8 +174,14 @@ if imagen_universos.is_file():
         st.image(str(imagen_universos), width="stretch", alt="Ilustración de universos de fantasía, ciencia ficción y cyberpunk")
         st.markdown('<div class="tcg-hero-title" role="heading" aria-level="1">Asistente TCG</div>', unsafe_allow_html=True)
 if os.getenv('APP_DEMO', '0') == '1':
-    st.caption('Esta demostración guarda las conversaciones y puede registrar las consultas para evaluar el funcionamiento. Evita introducir datos personales.')
+    st.caption('Historial privado · Soporte en asistentereglastcg@gmail.com')
 
+
+try:
+    ADMIN = panel_tcg.entrada(st, PROPIETARIO)
+except (psycopg.Error, PoolTimeout):
+    st.error("No se pudo verificar el acceso y los límites. Inténtalo más tarde.")
+    st.stop()
 
 # Compatibilidad entre versiones de Streamlit: `width="stretch"` sustituye a
 # `use_container_width=True` en las versiones recientes.
@@ -187,7 +195,7 @@ PARAMETROS_CHAT_INPUT = inspect.signature(st.chat_input).parameters
 TITULO_BORRADOR = "Nueva conversación"
 EXTENSIONES_IMAGEN = {".png", ".jpg", ".jpeg", ".webp"}
 # El grafo solo admite WAV (ver multimodal.validar_audio).
-EXTENSIONES_AUDIO = {".wav"}
+EXTENSIONES_AUDIO = {".wav"} if ADMIN else set()
 
 SUGERENCIAS = [
     "En Star Wars: Unlimited, ¿una unidad rescatada puede activar Emboscada?",
@@ -570,7 +578,7 @@ if st.query_params.get("hilo") != st.session_state.thread_id:
 # FUNCIONES DEL GRAFO
 # ------------------------------------------------------------
 
-def invocar(entrada, cfg):
+def invocar(entrada, cfg, autorizacion):
     """Invoca el grafo y devuelve el resultado o la interrupción."""
     if config.MEMORIA_BACKEND == 'postgres' and not repositorio_web().pertenece(cfg['configurable']['thread_id']):
         raise PermissionError('La conversación no está disponible.')
@@ -579,7 +587,10 @@ def invocar(entrada, cfg):
     def ejecutar():
         token = avisar.set(cola.put)
         try:
-            return invocar_con_traza(grafo, entrada, cfg)
+            with ctl.ejecutar(autorizacion) as resumen:
+                resultado = invocar_con_traza(grafo, entrada, cfg)
+                resumen['juego'] = resultado.get('juego_actual')
+                return resultado
         finally:
             avisar.reset(token)
 
@@ -642,7 +653,12 @@ def procesar_resultado(resultado):
 def reanudar(decision):
     """Reanuda el grafo después de una confirmación del usuario."""
     cfg = {"configurable": {"thread_id": st.session_state.thread_id}}
-    resultado = invocar(Command(resume=decision), cfg)
+    try:
+        permiso = ctl.iniciar(PROPIETARIO,consulta=False)
+        resultado = invocar(Command(resume=decision), cfg, permiso)
+    except ctl.Limite as error:
+        st.warning(str(error))
+        st.stop()
     procesar_resultado(resultado)
 
 
@@ -705,7 +721,7 @@ def preparar_turno(texto, imagenes, audio):
         "pregunta": texto,
         "rutas_imagenes": rutas_imagenes,
         "ruta_audio": ruta_audio,
-        "quiere_voz": st.session_state.quiere_voz,
+        "quiere_voz": ADMIN and st.session_state.quiere_voz,
     }
 
 
@@ -838,11 +854,13 @@ with st.sidebar:
     st.divider()
 
     with st.expander("Ajustes"):
-        st.toggle(
-            "🔊 Responder también por voz",
-            key="quiere_voz",
-            help="Genera un audio de máximo 3 frases con la respuesta.",
-        )
+        if ADMIN:
+            st.toggle(
+                "🔊 Responder también por voz",
+                key="quiere_voz",
+                help="Genera un audio de máximo 3 frases con la respuesta.",
+            )
+        st.caption(panel_tcg.AVISO)
         st.caption("Identificador del hilo")
         st.code(st.session_state.thread_id, language=None)
         st.caption("Cada conversación tiene su propia memoria.")
@@ -865,11 +883,11 @@ if "accept_file" in PARAMETROS_CHAT_INPUT:
         e.lstrip(".") for e in EXTENSIONES_IMAGEN | EXTENSIONES_AUDIO
     )
 
-if "accept_audio" in PARAMETROS_CHAT_INPUT:
+if ADMIN and "accept_audio" in PARAMETROS_CHAT_INPUT:
     opciones_entrada["accept_audio"] = True
 
 valor_chat = st.chat_input(
-    "Pregunta sobre reglas, cartas o banlists…  (📎 imágenes · 🎤 voz)",
+    "Pregunta sobre reglas, cartas o banlists…  (📎 imágenes · 🎤 voz)" if ADMIN else "Pregunta sobre reglas, cartas o banlists…  (📎 imágenes)",
     **opciones_entrada,
 )
 
@@ -888,7 +906,16 @@ if entrada_usuario is not None:
     if st.session_state.pendiente:
         st.toast("Resuelve primero la confirmación pendiente.", icon="⚠️")
     elif texto.strip() or imagenes or audio:
-        entrada_grafo = preparar_turno(texto, imagenes, audio)
+        from router_mixto import decidir_por_reglas
+        try:
+            if len(texto)>4000 or len(imagenes)>5 or any(f.size>config.MAX_IMAGEN_BYTES for f in imagenes):
+                raise ctl.Limite("Máximo de 4.000 caracteres y 5 imágenes dentro del tamaño admitido.")
+            estatica = not (audio or imagenes or ADMIN) and bool(
+                (decidir_por_reglas(texto,['star_wars_unlimited']) or {}).get('solo_ficha'))
+            autorizacion = ctl.iniciar(PROPIETARIO,len(imagenes),bool(audio),not estatica,estatica)
+            entrada_grafo = preparar_turno(texto, imagenes, audio)
+        except ctl.Limite as error:
+            st.warning(str(error))
 
 
 # ------------------------------------------------------------
@@ -938,7 +965,7 @@ if conversacion_vacia and not st.session_state.pendiente:
             **ANCHO_COMPLETO,
         )
 
-    st.markdown('<p class="tcg-footnote">Adjunta imágenes de cartas o haz tu consulta por voz. '
+    st.markdown('<p class="tcg-footnote">Adjunta imágenes de cartas. '
                 'La cobertura depende de los reglamentos disponibles.</p>', unsafe_allow_html=True)
 
 
@@ -1011,8 +1038,8 @@ def mostrar_mensaje(mensaje, indice):
                 with columnas[i % len(columnas)]:
                     mostrar_adjunto_privado(ruta, 'imagen')
 
-        audio_usuario = contenido_adjunto(mensaje.get("audio"))
-        if audio_usuario is not None:
+        audio_usuario = contenido_adjunto(mensaje.get("audio")) if ADMIN else None
+        if ADMIN and audio_usuario is not None:
             mostrar_adjunto_privado(audio_usuario, 'audio')
 
         if not es_asistente:
@@ -1062,8 +1089,8 @@ def mostrar_mensaje(mensaje, indice):
         if mensaje.get("resumen_voz"):
             st.caption(mensaje["resumen_voz"])
 
-        audio_salida = contenido_adjunto(mensaje.get("ruta_audio_salida"))
-        if audio_salida is not None:
+        audio_salida = contenido_adjunto(mensaje.get("ruta_audio_salida")) if ADMIN else None
+        if ADMIN and audio_salida is not None:
             mostrar_adjunto_privado(audio_salida, 'audio')
 
 
@@ -1082,7 +1109,7 @@ if entrada_grafo is not None:
         st.markdown('<div class="tcg-message-role tcg-message-assistant">Respuesta</div>', unsafe_allow_html=True)
         with st.container():
             try:
-                procesar_resultado(invocar(entrada_grafo, cfg))
+                procesar_resultado(invocar(entrada_grafo, cfg, autorizacion))
 
             except Exception as error:
                 if isinstance(error, (psycopg.OperationalError, psycopg.InterfaceError,
@@ -1091,7 +1118,7 @@ if entrada_grafo is not None:
                     mensaje_error = ('Se ha interrumpido la conexión con la base de datos. '
                                      'Espera unos segundos e inténtalo de nuevo.')
                 else:
-                    mensaje_error = f"Se ha producido un error: {error}"
+                    mensaje_error = str(error) if isinstance(error, ctl.Limite) else "No se pudo completar la consulta."
                 st.session_state.mensajes.append({
                     "role": "assistant",
                     "content": mensaje_error,

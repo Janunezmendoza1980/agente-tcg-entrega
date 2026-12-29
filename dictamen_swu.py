@@ -6,6 +6,7 @@ import re
 
 from google.genai import types
 import config
+from presupuesto import protegido
 from clientes import llamar_gemini, limite_inicial
 from latencia import progreso
 from caras_swu import ASPECTOS
@@ -127,7 +128,7 @@ def pedir(cliente, tipo, instrucciones, datos, esquema, limite):
     validacion = tipo=='Validación SWU'
     progreso({'Validación SWU':'Verificando la respuesta', 'Corrección SWU':'Revisando la respuesta'}.get(
         tipo, 'Preparando la respuesta'))
-    r = llamar_gemini(tipo, lambda: cliente.models.generate_content(
+    r = llamar_gemini(tipo, lambda: protegido(cliente.models.generate_content,
         model=config.MODELO_GENERATIVO, contents=json.dumps(datos, ensure_ascii=False),
         config=types.GenerateContentConfig(system_instruction=instrucciones,
             http_options=limite_inicial(15 if validacion else 20),

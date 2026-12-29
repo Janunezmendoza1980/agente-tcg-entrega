@@ -8,6 +8,9 @@ log = logging.getLogger(__name__)
 
 
 def habilitada():
+    import control_tcg
+    if control_tcg.web() and not control_tcg.voz_permitida():
+        return False
     return (os.getenv('LANGFUSE_ENABLED', '1') == '1'
             and bool(os.getenv('LANGFUSE_PUBLIC_KEY'))
             and bool(os.getenv('LANGFUSE_SECRET_KEY')))

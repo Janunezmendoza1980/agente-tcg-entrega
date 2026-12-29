@@ -1,4 +1,4 @@
-"""Política de acceso para una demostración de un único propietario."""
+"""Acceso OIDC local y federado."""
 import hmac
 import hashlib
 import os
@@ -57,6 +57,19 @@ def propietario_heredado():
                              os.getenv('APP_OIDC_SUBJECT', '').strip())
 
 
+def google(usuario, emisor):
+    sub = usuario.get('sub')
+    if not autorizar_identidad(usuario, emisor, sub):
+        return False
+    identidades = usuario.get('identities')
+    nombre = usuario.get('cognito:username')
+    return (isinstance(identidades, list) and isinstance(nombre, str)
+            and any(isinstance(i, dict) and i.get('providerName') == 'Google'
+                    and i.get('providerType') == 'Google' and i.get('userId')
+                    and nombre.lower() == 'google_' + str(i['userId']).lower()
+                    for i in identidades))
+
+
 def proteger_interfaz(st):
     modo = os.getenv('APP_AUTH_MODE', 'local').strip().lower()
     if modo == 'local':
@@ -72,12 +85,14 @@ def proteger_interfaz(st):
         st.error('Falta configurar la identidad autorizada de la aplicación.')
         st.stop()
     if not st.user.is_logged_in:
-        st.title('Acceso al asistente')
+        st.title('Asistente TCG')
+        st.write('Consulta reglas, cartas y eventos. Elige tu método de acceso en la siguiente pantalla.')
+        st.caption('Guardamos el historial privado y los datos de uso para aplicar las cuotas. Evita compartir información personal. Soporte en asistentereglastcg@gmail.com.')
         if st.button('Iniciar sesión'):
             st.login()
         st.stop()
     sujetos = [sujeto] + [x.strip() for x in os.getenv('APP_OIDC_SUBJECTS', '').split(',') if x.strip()]
-    if not any(autorizar_identidad(st.user, emisor, permitido) for permitido in sujetos):
+    if not any(autorizar_identidad(st.user, emisor, permitido) for permitido in sujetos) and not google(st.user, emisor):
         st.error('Esta cuenta no tiene acceso a la aplicación.')
         if st.button('Cerrar sesión'):
             st.logout()

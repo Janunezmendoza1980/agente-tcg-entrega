@@ -70,6 +70,7 @@ def test_web_carga_archivos_referenciados_desde_repositorio(tmp_path, monkeypatc
     if modo == 'oidc':
         monkeypatch.setattr(acceso, 'proteger_interfaz', lambda _st: 'usuario-prueba')
         monkeypatch.setattr(acceso, 'propietario_heredado', lambda: 'usuario-prueba')
+        monkeypatch.setattr('control_tcg.registrar', lambda *_: dict(suspendido=False, consentimiento=True))
     monkeypatch.setattr(config, 'MEMORIA_DATABASE_URL', 'sin-red')
     monkeypatch.setattr(config, 'RUTA_CHECKPOINTS', tmp_path / 'estado' / 'cp.sqlite')
     monkeypatch.setattr(historial_web, 'RepositorioWebPostgres', Repo)

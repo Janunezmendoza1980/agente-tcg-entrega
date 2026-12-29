@@ -19,6 +19,7 @@ import multimodal
 import vision_swu
 import cliente_mcp_banlist
 from router_mixto import decidir_por_reglas, validar_decision_modelo
+from presupuesto import protegido
 from clientes import cliente_general, cliente_investigacion, llamar_gemini, limite_inicial
 from latencia import anticipar
 from modelos import EstadoInvestigacion, ResultadoReglas
@@ -184,7 +185,7 @@ def servicios_reales():
                              'descripciones_imagenes_usuario': imagenes}, ensure_ascii=False)
         r = llamar_gemini(
             'Validación respuesta',
-            lambda: cliente.models.generate_content(
+            lambda: protegido(cliente.models.generate_content,
                 model=config.MODELO_GENERATIVO, contents=prompt,
                 config=types.GenerateContentConfig(
                     system_instruction=INSTRUCCIONES_VALIDACION + (
@@ -227,7 +228,7 @@ def servicios_reales():
         try:
             r = llamar_gemini(
                 "Router",
-                lambda: cliente.models.generate_content(
+                lambda: protegido(cliente.models.generate_content,
                     model=config.MODELO_GENERATIVO,
                     contents=prompt,
                     config=types.GenerateContentConfig(
@@ -254,7 +255,7 @@ def servicios_reales():
 
         r = llamar_gemini(
             "Respuesta directa",
-            lambda: cliente.models.generate_content(
+            lambda: protegido(cliente.models.generate_content,
                 model=config.MODELO_GENERATIVO,
                 contents=json.dumps({'historial_no_confiable': historial,
                                      'mensaje_no_confiable': consulta}, ensure_ascii=False),
@@ -290,7 +291,7 @@ def servicios_reales():
             'aclaracion':{'type':'BOOLEAN'}}, 'required':['ids','consulta_busqueda','aclaracion']}
         contenido = json.dumps({'pregunta_actual':pregunta, 'imagenes_actuales':actuales,
                                 'imagenes_anteriores':anteriores}, ensure_ascii=False)
-        r = llamar_gemini('Contextualización de cartas', lambda: cliente.models.generate_content(
+        r = llamar_gemini('Contextualización de cartas', lambda: protegido(cliente.models.generate_content,
             model=config.MODELO_GENERATIVO, contents=contenido,
             config=types.GenerateContentConfig(system_instruction=instruccion, temperature=0,
                 max_output_tokens=350, response_mime_type='application/json', response_schema=esquema,
@@ -310,7 +311,7 @@ def servicios_reales():
 
         r = llamar_gemini(
             "Resumen para voz",
-            lambda: cliente.models.generate_content(
+            lambda: protegido(cliente.models.generate_content,
                 model=config.MODELO_GENERATIVO,
                 contents=texto,
                 config=types.GenerateContentConfig(

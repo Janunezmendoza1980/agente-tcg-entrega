@@ -27,6 +27,7 @@ from pgvector.psycopg2 import register_vector
 
 import config
 import rag_documental as documental
+from presupuesto import protegido
 from clientes import cliente_general, llamar_gemini, opciones_http_general, limite_inicial
 from latencia import CachePublica, progreso
 from modelos import ResultadoReglas
@@ -353,7 +354,7 @@ class ReglasCRAG:
             for lote in lotes:
                 respuesta = llamar_gemini(
                     f"Embedding x{len(lote)}",
-                    lambda lote=lote: cliente_embeddings.models.embed_content(
+                    lambda lote=lote: protegido(cliente_embeddings.models.embed_content,
                         model=config.MODELO_EMBEDDINGS,
                         contents=lote,
                         config=types.EmbedContentConfig(
@@ -425,7 +426,7 @@ class ReglasCRAG:
 
         response = llamar_gemini(
             f"Evaluación ({len(resultados)} fragm.)",
-            lambda: self.cliente.models.generate_content(
+            lambda: protegido(self.cliente.models.generate_content,
                 model=config.MODELO_GENERATIVO,
                 contents=prompt,
                 config=types.GenerateContentConfig(
@@ -481,7 +482,7 @@ class ReglasCRAG:
     def _reformular(self, pregunta, cantidad):
         response = llamar_gemini(
             f"Reformulación x{cantidad}",
-            lambda: self.cliente.models.generate_content(
+            lambda: protegido(self.cliente.models.generate_content,
                 model=config.MODELO_GENERATIVO,
                 contents=(
                     f"Pregunta original:\n{pregunta}\n\n"
@@ -535,7 +536,7 @@ class ReglasCRAG:
 
         response = llamar_gemini(
             "Generación",
-            lambda: self.cliente.models.generate_content(
+            lambda: protegido(self.cliente.models.generate_content,
                 model=config.MODELO_GENERATIVO,
                 contents=prompt,
                 config=types.GenerateContentConfig(
