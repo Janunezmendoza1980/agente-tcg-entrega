@@ -1,0 +1,34 @@
+# Fase 13 · Acceso y presupuesto
+
+## Operación
+
+En Cognito se conserva la entrada local autorizada. El cliente web de Google usa el retorno HTTPS del dominio de Cognito terminado en `/oauth2/idpresponse`. La aplicación recibe la sesión OIDC de Cognito y verifica el emisor, sujeto, proveedor Google y correspondencia con el identificador de la identidad federada. La cuenta se identifica mediante la huella de emisor y sujeto. No hay fusión por correo ni permisos administrativos concedidos por dirección de Gmail.
+
+El administrador original se identifica mediante APP_OIDC_SUBJECT. En la barra lateral, Administración abre tres pestañas. En Límites se guardan importes globales y cuotas de ambos perfiles. En Cuentas se busca por alias o correo y se marca o desmarca Colaborador o Suspender acceso. Las cuentas aparecen al acceder al asistente. En Actividad mensual se muestran agregados por juego. Ninguna asignación de colaborador concede permisos administrativos.
+
+| Perfil | Consultas por día | Imágenes por día | Turnos por minuto | Voz |
+|---|---:|---:|---:|---|
+| Usuario | 10 | 3 | 3 | No |
+| Colaborador | 50 | 15 | 8 | No |
+| Administrador | Sin cuota personal | Sin cuota personal | Sin cuota personal | Sí |
+
+Las cuotas diarias se renuevan a las 00:00 UTC. El minuto es móvil. La comprobación ocurre en el servidor antes de persistir adjuntos. Se cuenta cada envío admitido, incluso si falla después. La selección de opciones continúa el turno y consume frecuencia y presupuesto. Las fichas directas reconocidas por el router, por ejemplo `/carta swu Darth Vader`, no descuentan consulta a usuarios y colaboradores y no permiten inferencia durante ese envío. Hay un máximo por envío de 4.000 caracteres y cinco imágenes de hasta 10 MB cada una. La investigación externa queda deshabilitada en web al carecer de un coste máximo por petición.
+
+## Control económico
+
+El presupuesto inicial es de 2 USD por día y 30 USD por mes natural UTC para todos, incluido el administrador. Cero bloquea nuevas llamadas. Los cambios no anulan llamadas ya admitidas. La fila de cuenta serializa las admisiones concurrentes y la fila de presupuesto serializa las reservas globales en PostgreSQL. Las reservas se asignan por inicio de llamada y se incluyen en el saldo antes de invocar el SDK, también en reintentos. Si falla el proveedor o falta el uso, se conserva la reserva. Si falla el control no se autoriza el gasto.
+
+`presupuesto.py` lleva precios de protección en USD por millón de tokens, independientes de Langfuse y de tarifas.json. Gemini 3.5 Flash usa 1,65 de entrada y 9,90 de salida, incluido razonamiento, frente a 1,50 y 9 en global estándar. Embedding usa 0,20 y Flash Lite TTS 1 y 12. Revisar periódicamente los [precios de Vertex](https://cloud.google.com/model-garden/pricing). Modelos desconocidos se rechazan. Se estima la reserva con bytes de texto, margen, asignación multimedia y máxima salida. Es una protección de aplicación, no una garantía de factura. Las diferencias de tokenización, cambios tarifarios, impuestos, infraestructura, servicios externos y consumos fuera de esta web no están cubiertos.
+
+## Reproducción y privacidad
+
+1. Ejecutar `despliegue/fase13.sql` con el propietario de memoria. Dar al rol web USAGE en control_tcg, SELECT e UPDATE en perfiles y limites, SELECT, INSERT e UPDATE en cuentas, turnos y cargos. El lector del corpus no necesita permisos adicionales.
+2. En la pila existente conservar OIDC, el cliente local, el emisor y los sujetos. Crear un cliente web de Google externo con solo la URL de retorno de Cognito. No guardar su JSON en Git. Ejecutar `python despliegue/google_cognito.py RUTA_JSON --perfil PERFIL --pila PILA --region REGION`. El script valida el retorno y preserva la configuración del cliente. El proveedor es una configuración externa a la plantilla de infraestructura y debe verificarse después de cambiar la pila.
+3. Configurar la página inicial y su política pública en `/?privacidad=1`. Revisar el estado de publicación en Google Auth Platform. Para retirar el acceso de nuevas sesiones federadas quitar Google de los proveedores del cliente conservando COGNITO. Las sesiones vigentes pueden requerir suspensión adicional.
+4. La aplicación pide aceptación previa, permite borrar hilos y facilita un contacto de soporte para bajas. Los registros de uso no incluyen preguntas ni respuestas. Se desactiva Langfuse para los dos perfiles públicos. El modo local es solo para desarrollo privado.
+
+## Validación
+
+El ensayo aislado de PostgreSQL con cuatro admisiones simultáneas y una sola consulta disponible aceptó una. Con cuatro reservas de 600 microdólares y 1000 disponibles se autorizó una. También se probaron el límite mensual, el cambio de perfil, suspensión y el presupuesto compartido por administración. El esquema efímero se retiró al terminar.
+
+La versión 3b8fe0ebacd0924b superó 463 pruebas locales y CI. En producción, el propietario vio los límites 2 y 30, el panel y el selector de voz. Una pregunta sobre la mano inicial de SWU respondió seis cartas con dos fuentes en 7596 ms de grafo, con 4324 tokens y 8128 microdólares de consumo protegido. Son datos de un turno, no una media ni una factura.

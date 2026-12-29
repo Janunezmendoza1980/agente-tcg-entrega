@@ -22,6 +22,7 @@ def entrada(st, uid):
     if not cuenta['consentimiento']:
         st.subheader('Privacidad y uso del asistente')
         st.write(AVISO)
+        st.markdown('[Política de privacidad](/?privacidad=1)')
         if admin:
             st.caption("Las consultas del administrador pueden registrarse en Langfuse.")
         if st.button('Aceptar y continuar',type='primary'):

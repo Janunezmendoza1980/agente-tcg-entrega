@@ -70,6 +70,34 @@ def google(usuario, emisor):
                     for i in identidades))
 
 
+def privacidad(st):
+    st.title('Privacidad · Asistente TCG')
+    st.write('Asistente TCG es un proyecto independiente de Jose Antonio Núñez Mendoza. '
+             'Resuelve dudas sobre reglamentos, cartas y eventos. Contacto y solicitudes de datos '
+             'en asistentereglastcg@gmail.com.')
+    st.subheader('Acceso con Google')
+    st.write('Google comunica datos básicos de identidad, perfil y correo a Amazon Cognito. '
+             'Usamos un identificador de cuenta para aislar tus conversaciones y el correo o alias '
+             'para gestionar acceso, soporte y cuotas. No pedimos acceso a mensajes de Gmail, '
+             'contactos ni archivos. No vendemos tus datos ni los usamos para publicidad.')
+    st.subheader('Qué guardamos y con quién lo compartimos')
+    st.write('AWS aloja la aplicación y gestiona la sesión mediante cookies. En Neon guardamos '
+             'el perfil, mensajes, adjuntos, memoria y datos de consumo. Solo el administrador '
+             'tiene audio. El panel de administración muestra cuentas, permisos y estadísticas '
+             'de uso. Las consultas que requieren IA envían el contenido necesario a Google '
+             'Vertex AI. Las ilustraciones del catálogo pueden solicitarse a un CDN externo. '
+             'Las trazas de Langfuse están deshabilitadas para usuarios y colaboradores.')
+    st.subheader('Conservación y control')
+    st.write('El historial se conserva hasta que lo borres con la papelera o solicites la baja. '
+             'Borrar un hilo elimina mensajes, adjuntos y memoria de ese hilo de la base activa. '
+             'Los registros de actividad y cuotas se guardan por separado hasta su depuración. '
+             'Pueden quedar copias de seguridad durante la retención del proveedor. Para acceder, '
+             'rectificar o solicitar el borrado de tus datos escribe desde el correo registrado. '
+             'Revocar la conexión de Google no borra el historial almacenado.')
+    st.markdown('[Gestionar conexiones de Google](https://myaccount.google.com/connections) · '
+                '[Volver al asistente](/)')
+
+
 def proteger_interfaz(st):
     modo = os.getenv('APP_AUTH_MODE', 'local').strip().lower()
     if modo == 'local':
@@ -84,10 +112,17 @@ def proteger_interfaz(st):
     if not emisor or not sujeto:
         st.error('Falta configurar la identidad autorizada de la aplicación.')
         st.stop()
+    if getattr(st,'query_params',{}).get('privacidad') == '1':
+        privacidad(st)
+        st.stop()
     if not st.user.is_logged_in:
         st.title('Asistente TCG')
         st.write('Consulta reglas, cartas y eventos. Elige tu método de acceso en la siguiente pantalla.')
         st.caption('Guardamos el historial privado y los datos de uso para aplicar las cuotas. Evita compartir información personal. Soporte en asistentereglastcg@gmail.com.')
+        st.write('Asistente independiente de juegos de cartas coleccionables. '
+                 'Usamos la identidad y el correo de tu cuenta de Google para identificarte, '
+                 'proteger tus conversaciones y gestionar los límites de uso.')
+        st.markdown('[Política de privacidad](/?privacidad=1)')
         if st.button('Iniciar sesión'):
             st.login()
         st.stop()

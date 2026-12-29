@@ -2,7 +2,7 @@
 
 Proyecto final basado en la práctica 12. Combina un grafo LangGraph, memoria PostgreSQL, recuperación CRAG, una banlist expuesta por MCP, observabilidad en Langfuse y entrada y salida multimodal. La documentación y las evidencias del trabajo están en [`docs/00-hoja-de-ruta.md`](docs/00-hoja-de-ruta.md).
 
-**Estado:** demostración desplegada en [AWS](https://d3q15r9f33zw25.cloudfront.net/) con acceso mediante Cognito. Se han probado inicio y cierre de sesión, una consulta MCP de banlist y una consulta de reglamento. El aislamiento de conversaciones por identidad se ha comprobado con dos cuentas Cognito reales y datos sintéticos. La audiencia se limita a las identidades autorizadas en Cognito y en la aplicación. El acceso se entrega por separado y no debe publicarse junto al código.
+**Estado:** demostración desplegada en [AWS](https://d3q15r9f33zw25.cloudfront.net/) con acceso mediante Cognito. Se han probado inicio y cierre de sesión, una consulta MCP de banlist y una consulta de reglamento. El aislamiento de conversaciones por identidad se ha comprobado con dos cuentas Cognito reales y datos sintéticos. La [fase 13](docs/fase-13.md) incorpora la federación con Google, las cuotas, la voz exclusiva para administración y el presupuesto global de IA. Las credenciales locales son privadas.
 
 La memoria final está disponible en [Markdown](docs/Memoria_proyecto_final.md) y [PDF](docs/Memoria_proyecto_final.pdf), con arquitectura, evaluación, costes y limitaciones.
 
