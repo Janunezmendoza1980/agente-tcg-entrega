@@ -59,6 +59,11 @@ jobs:
           import json, os
           image = f"{os.environ['REGISTRY']}/{os.environ['ECR_REPOSITORY']}:sha-{os.environ['SOURCE_SHA']}"
           script = f'''set -euo pipefail
+          available=$(df -Pk /var/lib/docker | awk 'NR==2 {{print $4}}')
+          if [ "$available" -lt 3145728 ]; then
+            echo "Espacio insuficiente para desplegar sin interrumpir el servicio" >&2
+            exit 1
+          fi
           unit=/etc/systemd/system/agente-tcg.service
           cp "$unit" /run/agente-tcg-unit.bak
           rollback() {{ cp /run/agente-tcg-unit.bak "$unit"; systemctl daemon-reload; systemctl restart agente-tcg.service || true; }}
@@ -80,4 +85,4 @@ jobs:
             sleep 5
           done
           test "$status" = Success
-          curl --fail --silent --show-error --max-time 20 "$DEMO_URL/_stcore/health"
+          curl --fail --silent --show-error --retry 4 --retry-delay 4 --max-time 20 "$DEMO_URL/_stcore/health"
