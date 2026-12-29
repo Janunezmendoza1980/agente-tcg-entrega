@@ -47,11 +47,24 @@ def entrada(st, uid):
 def panel(st,uid):
     ctl.exigir_admin(uid)
     with ctl.db() as c:
+        c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         limites = c.execute("SELECT diario,mensual FROM limites").fetchone()
         g = ctl.gasto(c)
         perfiles = c.execute("SELECT * FROM perfiles ORDER BY rol DESC").fetchall()
         usuarios = c.execute("""SELECT id,nombre,colaborador,suspendido FROM cuentas
                                 WHERE id<>%s ORDER BY lower(nombre),id""",(uid,)).fetchall()
+        por_cuenta = c.execute("""WITH consumo AS (
+            SELECT t.cuenta, sum(c.micros) FILTER (WHERE c.fecha>=current_date) hoy,
+                   sum(c.micros) mes, sum(c.micros) FILTER (WHERE NOT c.confirmado) pendiente
+            FROM cargos c JOIN turnos t ON t.id=c.turno
+            WHERE c.fecha>=date_trunc('month',now()) GROUP BY t.cuenta)
+            SELECT a.nombre AS "Cuenta", left(a.id,10) AS "ID",
+                   CASE WHEN a.id=%s THEN 'Administrador' WHEN a.colaborador THEN 'Colaborador'
+                        ELSE 'Usuario' END AS "Perfil",
+                   coalesce(hoy,0)::bigint AS hoy, coalesce(mes,0)::bigint AS mes,
+                   coalesce(pendiente,0)::bigint AS pendiente
+            FROM cuentas a LEFT JOIN consumo ON consumo.cuenta=a.id
+            ORDER BY coalesce(mes,0) DESC, lower(a.nombre),a.id""",(uid,)).fetchall()
         resumen = c.execute("""WITH uso AS (SELECT turno,sum(tokens) tokens,sum(micros) coste
                        FROM cargos GROUP BY turno)
             SELECT coalesce(juego,'Otros') juego, count(*) turnos, count(distinct cuenta) cuentas,
@@ -65,7 +78,17 @@ def panel(st,uid):
         col.metric(titulo,f"{g[k]/1000000:.4f} / {limites[l]/1e6:.2f} USD")
     st.caption(f"El total incluye {g['pendiente']/1000000:.4f} USD reservados o sin uso confirmado. "
                "No incluye infraestructura ni servicios externos.")
-    limites_tab,cuentas_tab,actividad = st.tabs(['Límites','Cuentas','Actividad mensual'])
+    costes,limites_tab,cuentas_tab,actividad = st.tabs(['Costes por usuario','Límites','Cuentas','Actividad mensual'])
+    with costes:
+        st.caption('USD por cuenta · Ordenado por gasto mensual. Las reservas están incluidas en el total.')
+        columnas = {'hoy':'Hoy', 'mes':'Este mes', 'pendiente':'Reservado del mes'}
+        filas = [{**{k:f[k] for k in ('Cuenta','ID','Perfil')},
+                  **{nombre:f[k]/1_000_000 for k,nombre in columnas.items()}} for f in por_cuenta]
+        if filas:
+            st.dataframe(filas, hide_index=True, width='stretch',
+                         column_config={nombre:st.column_config.NumberColumn(format='%.6f')
+                                        for nombre in columnas.values()})
+        st.caption(f"Total de hoy · {g['hoy']/1000000:.6f} USD   |   Total mensual · {g['mes']/1000000:.6f} USD")
     with limites_tab:
         with st.form('presupuesto'):
             st.subheader('Presupuesto global de IA')

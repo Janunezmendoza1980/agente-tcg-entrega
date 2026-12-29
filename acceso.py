@@ -116,15 +116,18 @@ def proteger_interfaz(st):
         privacidad(st)
         st.stop()
     if not st.user.is_logged_in:
+        from pathlib import Path
+        st.image(str(Path(__file__).parent / 'assets' / 'universos_tcg.png'), width='stretch')
         st.title('Asistente TCG')
-        st.write('Consulta reglas, cartas y eventos. Elige tu método de acceso en la siguiente pantalla.')
-        st.caption('Guardamos el historial privado y los datos de uso para aplicar las cuotas. Evita compartir información personal. Soporte en asistentereglastcg@gmail.com.')
-        st.write('Asistente independiente de juegos de cartas coleccionables. '
-                 'Usamos la identidad y el correo de tu cuenta de Google para identificarte, '
-                 'proteger tus conversaciones y gestionar los límites de uso.')
-        st.markdown('[Política de privacidad](/?privacidad=1)')
-        if st.button('Iniciar sesión'):
+        st.write('Resuelve dudas sobre cartas, reglas y torneos. Retoma tus conversaciones desde cualquier dispositivo.')
+        if 'google' in st.secrets['auth']:
+            if st.button('Continuar con Google', type='primary', width='stretch'):
+                st.login('google')
+        if st.button('Acceder con usuario y contraseña', width='stretch'):
             st.login()
+        st.caption('Usamos tu identidad y correo para proteger el historial y gestionar las cuotas. '
+                   'Si ya tienes cuenta, usa el mismo método de acceso para recuperar tus conversaciones.')
+        st.markdown('[Política de privacidad](/?privacidad=1) · [Soporte](mailto:asistentereglastcg@gmail.com)')
         st.stop()
     sujetos = [sujeto] + [x.strip() for x in os.getenv('APP_OIDC_SUBJECTS', '').split(',') if x.strip()]
     if not any(autorizar_identidad(st.user, emisor, permitido) for permitido in sujetos) and not google(st.user, emisor):

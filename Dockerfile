@@ -13,4 +13,5 @@ RUN mkdir -p estado salidas resultados && chown -R agente:agente estado salidas 
 USER agente
 EXPOSE 8501
 # El modo local permanece accesible solo dentro del contenedor por defecto.
+ENTRYPOINT ["python", "/app/arranque_tcg.py"]
 CMD ["streamlit", "run", "app.py", "--server.address=127.0.0.1", "--server.port=8501", "--server.headless=true"]

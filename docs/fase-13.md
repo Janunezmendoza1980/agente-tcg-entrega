@@ -4,7 +4,7 @@
 
 En Cognito se conserva la entrada local autorizada. El cliente web de Google usa el retorno HTTPS del dominio de Cognito terminado en `/oauth2/idpresponse`. La aplicación recibe la sesión OIDC de Cognito y verifica el emisor, sujeto, proveedor Google y correspondencia con el identificador de la identidad federada. La cuenta se identifica mediante la huella de emisor y sujeto. No hay fusión por correo ni permisos administrativos concedidos por dirección de Gmail.
 
-El administrador original se identifica mediante APP_OIDC_SUBJECT. En la barra lateral, Administración abre tres pestañas. En Límites se guardan importes globales y cuotas de ambos perfiles. En Cuentas se busca por alias o correo y se marca o desmarca Colaborador o Suspender acceso. Las cuentas aparecen al acceder al asistente. En Actividad mensual se muestran agregados por juego. Ninguna asignación de colaborador concede permisos administrativos.
+El administrador original se identifica mediante APP_OIDC_SUBJECT. En la barra lateral, Administración abre cuatro pestañas. Costes por usuario muestra los importes de hoy y del mes, incluidas las reservas y las cuentas sin cargos. Las cifras se toman de una misma instantánea de PostgreSQL, usando la fecha de cada cargo en UTC. El identificador abreviado distingue cuentas con el mismo alias. En Límites se guardan importes globales y cuotas de ambos perfiles. En Cuentas se busca por alias o correo y se marca o desmarca Colaborador o Suspender acceso. Las cuentas aparecen al acceder al asistente. En Actividad mensual se muestran agregados por juego. Ninguna asignación de colaborador concede permisos administrativos.
 
 | Perfil | Consultas por día | Imágenes por día | Turnos por minuto | Voz |
 |---|---:|---:|---:|---|
@@ -13,6 +13,8 @@ El administrador original se identifica mediante APP_OIDC_SUBJECT. En la barra l
 | Administrador | Sin cuota personal | Sin cuota personal | Sin cuota personal | Sí |
 
 Las cuotas diarias se renuevan a las 00:00 UTC. El minuto es móvil. La comprobación ocurre en el servidor antes de persistir adjuntos. Se cuenta cada envío admitido, incluso si falla después. La selección de opciones continúa el turno y consume frecuencia y presupuesto. Las fichas directas reconocidas por el router, por ejemplo `/carta swu Darth Vader`, no descuentan consulta a usuarios y colaboradores y no permiten inferencia durante ese envío. Hay un máximo por envío de 4.000 caracteres y cinco imágenes de hasta 10 MB cada una. La investigación externa queda deshabilitada en web al carecer de un coste máximo por petición.
+
+El botón Continuar con Google usa el cliente de Cognito existente con el parámetro identity_provider=Google. Streamlit gestiona el estado, el nonce y la devolución del código. La opción de contraseña conserva la pantalla gestionada de Cognito. El arranque del contenedor crea la configuración de los dos métodos en memoria temporal privada sin modificar el montaje de secretos.
 
 ## Control económico
 
