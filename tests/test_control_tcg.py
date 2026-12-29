@@ -13,6 +13,22 @@ def web(monkeypatch):
     return acceso.propietario_heredado()
 
 
+def test_panel_con_decimales_postgres(web,monkeypatch):
+    from contextlib import contextmanager
+    from decimal import Decimal
+    from streamlit.testing.v1 import AppTest
+
+    @contextmanager
+    def lectura():
+        yield SimpleNamespace(execute=lambda *_: SimpleNamespace(
+            fetchone=lambda: dict(diario=2000000,mensual=30000000),fetchall=lambda: []))
+    monkeypatch.setattr(t,'db',lectura)
+    monkeypatch.setattr(t,'gasto',lambda _:dict(hoy=Decimal(500),mes=Decimal(500),pendiente=Decimal(0)))
+    app = AppTest.from_string(f"import panel_tcg,streamlit as st;panel_tcg.panel(st,'{web}')").run()
+    assert not app.exception
+    assert app.metric[0].value == '0.0005 / 2.00 USD'
+
+
 def test_google_aislado(web):
     u = dict(is_logged_in=True,iss='issuer',sub='new',email='admin@example.org',
              identities=[dict(providerName='Google',providerType='Google',userId='123')])

@@ -61,8 +61,8 @@ def panel(st,uid):
     st.title('Administración')
     st.caption('Todos los perfiles · Periodos UTC · Estimación de IA con margen de seguridad')
     for col,titulo,k,l in zip(st.columns(2),['Hoy','Este mes'],['hoy','mes'],['diario','mensual']):
-        col.metric(titulo,f"{g[k]/1e6:.4f} / {limites[l]/1e6:.2f} USD")
-    st.caption(f"El total incluye {g['pendiente']/1e6:.4f} USD reservados o sin uso confirmado. "
+        col.metric(titulo,f"{g[k]/1000000:.4f} / {limites[l]/1e6:.2f} USD")
+    st.caption(f"El total incluye {g['pendiente']/1000000:.4f} USD reservados o sin uso confirmado. "
                "No incluye infraestructura ni servicios externos.")
     limites_tab,cuentas_tab,actividad = st.tabs(['Límites','Cuentas','Actividad mensual'])
     with limites_tab:
