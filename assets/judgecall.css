@@ -1,0 +1,71 @@
+/* JudgeCall V4. El arte se escala completo, incluidas las cartas laterales. */
+:root{--jc-bg:#060a21;--jc-navy:#090e30;--jc-line:#283457;--jc-cream:#fff3df;--jc-orange:#ff681b;--jc-lead:#ff8949;--jc-cyan:#50deef}
+[data-testid="stAppViewContainer"]{background:var(--jc-bg);color:#e6eaf5}
+[data-testid="stHeader"]{background:var(--jc-bg);height:3.75rem}
+[data-testid="stMainBlockContainer"]{max-width:1072px;padding:3.75rem 2.25rem 5rem}
+[data-testid="stBottomBlockContainer"]{max-width:1072px;margin:auto;padding-inline:2.25rem}
+[data-testid="stMainBlockContainer"]>[data-testid="stVerticalBlock"]{gap:.9rem}
+[data-testid="stLayoutWrapper"]:has(> .st-key-cabecera_tcg){position:sticky;top:3.75rem;z-index:20;background:var(--jc-bg);padding-bottom:.3rem}
+.st-key-cabecera_tcg{background:linear-gradient(90deg,transparent 0%,var(--jc-navy) 16% 84%,transparent),radial-gradient(#ff782f44 1px,transparent 1.25px) 0 0/9px 9px,var(--jc-navy);border-radius:14px;overflow:hidden}
+.st-key-cabecera_tcg [data-testid="stImage"] img{width:100%;height:auto;max-height:29vh;object-fit:contain;display:block;margin:auto}
+[data-testid="stMainBlockContainer"]:has(.st-key-acceso_jc){max-width:850px}
+.st-key-acceso_jc{max-width:480px;margin:1rem auto}
+.st-key-acceso_jc h1{text-align:center}
+[data-testid="stMainBlockContainer"]:has(.st-key-panel_jc) [data-testid="stLayoutWrapper"]:has(> .st-key-cabecera_tcg){position:static}
+h1,h2,h3{letter-spacing:-.03em;color:var(--jc-cream)}
+[data-testid="stCaptionContainer"],.tcg-footnote{font-size:.8rem;color:#a8b5d4}
+.tcg-footnote{line-height:1.55;margin-top:.4rem}
+[data-testid="stMarkdownContainer"] a{color:var(--jc-cyan)}
+[data-testid="stButton"] button{border-radius:11px;transition:background .15s,border-color .15s}
+button[kind="primary"],button[kind="primary"] p{background:var(--jc-orange);border-color:var(--jc-orange);color:#100e24;font-weight:750}
+button[kind="primary"] p{background:transparent}
+button[kind="primary"]:hover{background:#ff904c;border-color:#ff904c;color:#100e24}
+[class*="st-key-sugerencia_"] button{border:1px solid #324067;background:#111c40;color:#eef0fb;justify-content:flex-start;min-height:3rem;text-align:left}
+[class*="st-key-sugerencia_"] button:hover{border-color:var(--jc-lead)}
+.tcg-kicker,.grupo-conversaciones{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:#95a6cc;margin:.6rem .45rem .25rem}
+.tcg-kicker{color:var(--jc-cyan);margin-left:0}
+.tcg-subtitle{color:#bac7e5;margin:0 0 .5rem}
+.jc-titulo{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--jc-line);padding:3px 0 13px}
+.jc-titulo strong{font-size:1.12rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jc-titulo span{font-size:.75rem;color:var(--jc-cyan);padding:4px 11px;background:#0e283f;border:1px solid #1e5068;border-radius:20px;white-space:nowrap}
+[data-testid="stChatMessage"]{background:transparent;padding:0 0 .8rem;border-bottom:1px solid var(--jc-line);border-radius:0;gap:10px}
+[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]){border:1px solid #303e69;background:#202b53;border-radius:18px 18px 4px 18px;width:fit-content;max-width:86%;margin-left:auto;padding:.65rem 1rem}
+[data-testid="stChatMessageAvatarUser"]{display:none}
+[data-testid="stChatMessage"] [data-testid="stChatMessageContent"]{min-width:0;gap:.45rem}
+[data-testid="stChatMessage"] img[data-testid="stChatMessageAvatarImage"],[data-testid="stChatMessage"]>img{width:27px;height:27px;border-radius:7px;flex-shrink:0}
+[data-testid="stChatMessage"] p,[data-testid="stChatMessage"] li{color:#e6eaf5;line-height:1.6}
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] strong,.st-key-estado_jc{color:var(--jc-lead);font-weight:750}
+[class*="st-key-respuesta_jc_"] [data-testid="stMarkdownContainer"]>p:first-child{color:var(--jc-lead);font-size:1.08rem;font-weight:700}
+[data-testid="stChatMessage"] [data-testid="stExpander"] details{border:0;background:transparent}
+[data-testid="stChatMessage"] summary p,[data-testid="stChatMessage"] summary{color:var(--jc-cyan);font-size:.86rem}
+[data-testid="stChatInput"]{border:1px solid #37466e;border-radius:17px;background:#111939}
+[data-testid="stChatInput"]:focus-within{border-color:var(--jc-cyan)}
+[data-testid="stChatInputSubmitButton"]:not(:disabled){background:var(--jc-orange);color:var(--jc-bg);border-radius:10px}
+section[data-testid="stSidebar"]{background:var(--jc-navy);border-right:1px solid var(--jc-line)}
+[data-testid="stSidebarUserContent"]{padding:0 1rem 1rem}
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]{gap:.45rem}
+.jc-logo,.jc-perfil{display:flex;align-items:center;gap:10px;color:var(--jc-cream)}
+.jc-logo{margin:0 0 .9rem;font:900 29px/1 "Arial Rounded MT Bold","Segoe UI",sans-serif;letter-spacing:-1.55px}
+.jc-logo b{color:var(--jc-orange)}
+.jc-logo img{width:52px;border-radius:50%}
+.jc-perfil{font-size:.9rem;font-weight:650;margin-top:.7rem;padding-top:1rem;border-top:1px solid var(--jc-line)}
+.jc-perfil div{overflow-wrap:anywhere}
+.jc-perfil span{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:#16334b;color:var(--jc-cyan)}
+.jc-perfil small{display:block;color:var(--jc-cyan);font-weight:500}
+[data-testid="stSidebar"] [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;align-items:center}
+[data-testid="stSidebar"] [data-testid="stColumn"]{min-width:0!important}
+[data-testid="stSidebar"] [class*="st-key-abrir_"] button{justify-content:flex-start;text-align:left;color:#cdd7ef}
+[class*="st-key-abrir_"] button[kind="secondary"]{background:#1b2449;border:1px solid #323d65}
+[class*="st-key-abrir_"] button[kind="secondary"] [data-testid="stIconMaterial"]{color:var(--jc-lead)}
+[class*="st-key-abrir_"] button>div{min-width:0;width:100%}
+[class*="st-key-abrir_"] button p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+[class*="st-key-borrar_"] button{opacity:.55}
+[class*="st-key-borrar_"] button:hover{opacity:1}
+@media(max-width:640px){
+ [data-testid="stMainBlockContainer"],[data-testid="stBottomBlockContainer"]{padding-inline:12px}
+ .jc-titulo strong{font-size:.96rem}
+ .jc-titulo span{font-size:.68rem}
+ [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]){max-width:94%}
+ [data-testid="stChatMessage"] p{font-size:.91rem}
+ .st-key-cabecera_tcg{border-radius:9px}
+}

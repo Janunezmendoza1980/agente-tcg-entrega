@@ -42,6 +42,7 @@ from acceso import proteger_interfaz, propietario_heredado
 import consumo
 import control_tcg as ctl
 import panel_tcg
+import marca_judgecall as marca
 from grafo import construir_grafo
 from memoria import abrir_memoria
 from observabilidad import invocar as invocar_con_traza
@@ -57,11 +58,12 @@ from latencia import avisar
 # ------------------------------------------------------------
 
 st.set_page_config(
-    page_title="Asistente de reglas TCG",
-    page_icon="🎴",
+    page_title="JudgeCall · Reglas de TCG",
+    page_icon=marca.ICONO,
     layout="centered",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
+st.html(f"<style>{marca.ESTILO}</style>")
 
 # Se ejecuta antes de abrir memoria, mostrar conversaciones o inicializar el grafo.
 PROPIETARIO = proteger_interfaz(st)
@@ -72,109 +74,10 @@ if st.session_state.get('_propietario_autenticado') not in (None, PROPIETARIO):
     st.session_state.clear()
 st.session_state['_propietario_autenticado'] = PROPIETARIO
 
-st.markdown(
-    """
-<style>
-/* Torneo profesional: superficies oscuras, contraste alto y acento violeta. */
-[data-testid="stAppViewContainer"] { background: #0e1018; color: #f2f3fb; }
-[data-testid="stHeader"] { background: rgba(14, 16, 24, .96); }
-section[data-testid="stSidebar"] { background: #151722; border-right: 1px solid #303448; }
-section[data-testid="stSidebar"] [data-testid="stSidebarContent"] { padding-top: 1.1rem; }
-[data-testid="stMainBlockContainer"] { max-width: none; padding: 1rem 2.5rem 5rem; }
-h1, h2, h3 { letter-spacing: -.035em; color: #f2f3fb; }
-p, label, [data-testid="stCaptionContainer"] { color: #d3d5e2; }
-section[data-testid="stSidebar"] h2 { font-size: 1.28rem; margin-bottom: .1rem; }
-section[data-testid="stSidebar"] .tcg-sidebar-name { color: #f2f3fb; font-size: 1.24rem; font-weight: 750; letter-spacing: -.03em; margin-top: .2rem; }
-section[data-testid="stSidebar"] .tcg-sidebar-subtitle { color: #9299ae; font-size: .68rem; font-weight: 700; letter-spacing: .12em; margin: .15rem 0 1.1rem; text-transform: uppercase; }
-div[data-testid="stLayoutWrapper"]:has(> .st-key-cabecera_tcg) { position: sticky; top: 2.75rem; z-index: 20; background: #0e1018; padding: .25rem 0 .45rem; }
-.st-key-cabecera_tcg [data-testid="stImage"] img { display: block; width: 100%; height: 110px; object-fit: cover; object-position: center 39%; border-radius: 10px; }
-div[data-testid="stButton"] button { border-radius: 10px; transition: border-color .15s, background .15s; }
-button[kind="primary"] { background: #7868ed; border-color: #7868ed; color: white; font-weight: 700; }
-button[kind="primary"]:hover { background: #8b7cf4; border-color: #a99eff; color: white; }
-[class*="st-key-sugerencia_"] button { border: 1px solid #383d52; background: #1b1e2b; color: #eef0fb; text-align: left; justify-content: flex-start; min-height: 3.2rem; }
-[class*="st-key-sugerencia_"] button:hover { border-color: #9c8fff; color: white; }
-[data-testid="stChatMessage"] { background: #1b1e2b; border: 1px solid #34394d; border-radius: 14px; padding: 1rem 1.2rem; box-shadow: 0 12px 35px #0002; }
-[data-testid="stChatMessage"]:has(.tcg-message-user) { background: #242839; border-left: 3px solid #8e80ff; box-shadow: none; }
-[data-testid="stChatMessage"] [data-testid^="stChatMessageAvatar"] { display: none; }
-[data-testid="stChatMessage"] [data-testid="stChatMessageContent"] { width: 100%; }
-[data-testid="stChatMessage"] .tcg-message-role { color: #aaa0ff; font-size: .68rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .2rem; }
-[data-testid="stChatMessage"] .tcg-message-user { color: #b6adff; }
-[data-testid="stChatMessage"] p, [data-testid="stChatMessage"] li { color: #f2f3fb; line-height: 1.7; }
-[data-testid="stChatMessage"]:has(.tcg-message-assistant) strong { color: #b8aeff; font-weight: 750; }
-[data-testid="stChatMessage"] a { color: #b6adff; }
-[data-testid="stChatInput"] { border: 1px solid #444a62; border-radius: 14px; background: #1b1e2b; }
-[data-testid="stExpander"] { border: 1px solid #34394d; border-radius: 10px; background: #202432; }
-[data-testid="stImage"] img { border-radius: 14px; }
-.tcg-kicker { color: #aaa0ff; font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin: .55rem 0 .35rem; }
-.tcg-subtitle { color: #bdc2d5; font-size: .96rem; line-height: 1.55; margin: -.25rem 0 1.3rem; }
-.tcg-footnote { color: #9da4ba; font-size: .78rem; line-height: 1.5; margin-top: .5rem; }
-.st-key-cabecera_tcg { position: relative; }
-.st-key-cabecera_tcg [data-testid="stElementContainer"]:has(.tcg-hero-title) { position: absolute; inset: 0; width: 100%; height: 110px; pointer-events: none; }
-.tcg-hero-title { width: 100%; height: 110px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: linear-gradient(90deg, #0d101544, #0d101570, #0d101544); color: #fff; font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.025em; text-shadow: 0 2px 12px #000; }
-section[data-testid="stSidebar"] [class*="st-key-abrir_"] button { border-radius: 9px; color: #c4c9dc; }
-section[data-testid="stSidebar"] [class*="st-key-abrir_"] button[kind="secondary"] { background: #242839; border: 1px solid #45415f; color: #f2f3fb; }
-section[data-testid="stSidebar"] [class*="st-key-abrir_"] button [data-testid="stIconMaterial"] { color: #a99eff; }
-section[data-testid="stSidebar"] .tcg-sidebar-section { color: #9299ae; font-size: .68rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin: 1.5rem .25rem .25rem; }
-@media (max-width: 640px) {
-    [data-testid="stMainBlockContainer"] { padding: .4rem 1rem 5rem; }
-    .st-key-cabecera_tcg [data-testid="stImage"] img { height: 72px; }
-    .st-key-cabecera_tcg [data-testid="stElementContainer"]:has(.tcg-hero-title), .tcg-hero-title { height: 72px; }
-    [data-testid="stChatMessage"] { padding: .8rem; }
-}
-/* En pantallas estrechas Streamlit apila las columnas; en la barra lateral
-   el título y la papelera deben seguir en la misma fila. */
-section[data-testid="stSidebar"] [data-testid="stHorizontalBlock"] {
-    flex-wrap: nowrap !important;
-    align-items: center;
-}
-section[data-testid="stSidebar"] [data-testid="stColumn"] {
-    min-width: 0 !important;
-}
-/* Lista de conversaciones: título alineado a la izquierda y en una línea. */
-section[data-testid="stSidebar"] [class*="st-key-abrir_"] button {
-    justify-content: flex-start;
-    text-align: left;
-}
-section[data-testid="stSidebar"] [class*="st-key-abrir_"] button > div {
-    min-width: 0;
-    width: 100%;
-}
-section[data-testid="stSidebar"] [class*="st-key-abrir_"] button p {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-align: left;
-}
-/* Papelera discreta hasta que se pasa el ratón por encima. */
-section[data-testid="stSidebar"] [class*="st-key-borrar_"] button {
-    opacity: 0.45;
-}
-section[data-testid="stSidebar"] [class*="st-key-borrar_"] button:hover {
-    opacity: 1;
-}
-/* Etiquetas de grupo (Hoy, Ayer...) */
-section[data-testid="stSidebar"] .grupo-conversaciones {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    opacity: 0.6;
-    margin: 0.9rem 0 0.1rem 0.25rem;
-}
-</style>
-""",
-    unsafe_allow_html=True,
-)
-
 logging.basicConfig(level=logging.INFO)
-
-imagen_universos = Path(__file__).parent / "assets" / "universos_tcg.png"
-if imagen_universos.is_file():
-    with st.container(key="cabecera_tcg"):
-        st.image(str(imagen_universos), width="stretch", alt="Ilustración de universos de fantasía, ciencia ficción y cyberpunk")
-        st.markdown('<div class="tcg-hero-title" role="heading" aria-level="1">Asistente TCG</div>', unsafe_allow_html=True)
-if os.getenv('APP_DEMO', '0') == '1':
-    st.caption('Historial privado · Soporte en asistentereglastcg@gmail.com')
+marca.cabecera(st)
+marca.lateral(st)
+historial_lateral = st.sidebar.container(key="historial_jc")
 
 
 try:
@@ -631,6 +534,7 @@ def procesar_resultado(resultado):
 
     nuevo_mensaje = {
         "role": "assistant",
+        "juego": resultado.get("juego_actual"),
         "content": resultado.get("respuesta") or "(sin respuesta)",
         "galeria_swu": resultado.get("galeria_swu") or [],
         "aclaraciones_swu": [
@@ -811,16 +715,12 @@ def fila_conversacion(conversacion, activa):
         **ANCHO_COMPLETO,
     )
     col_borrar.button(
-        "🗑️", key=f"borrar_{thread_id}", type="tertiary",
+        "", icon=":material/delete_outline:", key=f"borrar_{thread_id}", type="tertiary",
         help="Eliminar conversación", on_click=pedir_borrado, args=(thread_id,),
     )
 
 
-with st.sidebar:
-    st.markdown('<div class="tcg-sidebar-name">Asistente TCG</div>'
-                '<div class="tcg-sidebar-subtitle">Reglas · Cartas · Banlists</div>',
-                unsafe_allow_html=True)
-
+with historial_lateral:
     st.button(
         "Nueva conversación",
         key="nueva_conversacion",
@@ -830,7 +730,7 @@ with st.sidebar:
         **ANCHO_COMPLETO,
     )
 
-    st.markdown('<div class="tcg-sidebar-section">Conversaciones recientes</div>', unsafe_allow_html=True)
+    # La agrupación temporal identifica el historial.
 
     catalogo = sorted(cargar_catalogo(), key=lambda c: c.get("updated_at", ""), reverse=True)
     activo = st.session_state.thread_id
@@ -853,10 +753,11 @@ with st.sidebar:
 
     st.divider()
 
-    with st.expander("Ajustes"):
+with st.sidebar:
+    with st.expander("Ajustes", icon=":material/tune:"):
         if ADMIN:
             st.toggle(
-                "🔊 Responder también por voz",
+                "Responder también por voz",
                 key="quiere_voz",
                 help="Genera un audio de máximo 3 frases con la respuesta.",
             )
@@ -867,6 +768,7 @@ with st.sidebar:
         st.caption(f"Versión de la aplicación · {version()}")
 
     if os.getenv('APP_AUTH_MODE', 'local').strip().lower() == 'oidc':
+        marca.cuenta(st, ADMIN)
         if st.button("Cerrar sesión", key="cerrar_sesion", type="tertiary", icon=":material/logout:"):
             st.logout()
 
@@ -887,7 +789,7 @@ if ADMIN and "accept_audio" in PARAMETROS_CHAT_INPUT:
     opciones_entrada["accept_audio"] = True
 
 valor_chat = st.chat_input(
-    "Pregunta sobre reglas, cartas o banlists…  (📎 imágenes · 🎤 voz)" if ADMIN else "Pregunta sobre reglas, cartas o banlists…  (📎 imágenes)",
+    "Pregunta sobre reglas, cartas o torneos…",
     **opciones_entrada,
 )
 
@@ -940,13 +842,13 @@ conversacion_vacia = not st.session_state.mensajes
 
 if conversacion_vacia:
     st.markdown('<div class="tcg-kicker">Centro de consultas</div>', unsafe_allow_html=True)
-    st.markdown("# Tu pregunta, con fundamento.")
+    st.markdown("# ¿Qué duda tienes?")
     st.markdown(
         '<p class="tcg-subtitle">Consulta reglas y banlists de tus juegos de cartas, '
         'con las fuentes a mano.</p>', unsafe_allow_html=True,
     )
 else:
-    st.subheader(titulo_actual, anchor=False)
+    marca.titulo(st, titulo_actual, st.session_state.mensajes)
 
 
 # ------------------------------------------------------------
@@ -958,7 +860,7 @@ if conversacion_vacia and not st.session_state.pendiente:
 
     for i, sugerencia in enumerate(SUGERENCIAS):
         st.button(
-            f"💬 {sugerencia}",
+            sugerencia, icon=":material/chat_bubble_outline:",
             key=f"sugerencia_{i}",
             on_click=usar_sugerencia,
             args=(sugerencia,),
@@ -1004,11 +906,7 @@ def mostrar_adjunto_privado(contenido, tipo):
 def mostrar_mensaje(mensaje, indice):
     es_asistente = mensaje["role"] == "assistant"
 
-    with st.chat_message(mensaje["role"]):
-
-        clase = 'tcg-message-assistant' if es_asistente else 'tcg-message-user'
-        etiqueta = 'Respuesta' if es_asistente else 'Tu pregunta'
-        st.markdown(f'<div class="tcg-message-role {clase}">{etiqueta}</div>', unsafe_allow_html=True)
+    with st.chat_message(mensaje["role"], avatar=marca.ICONO if es_asistente else None):
 
         cartas = mensaje.get("galeria_swu") if es_asistente else None
         contenido = mensaje.get("content") or ""
@@ -1025,7 +923,11 @@ def mostrar_mensaje(mensaje, indice):
                 galeria(cartas, clave)
                 st.markdown(contenido)
         elif contenido:
-            st.markdown(contenido)
+            if es_asistente and len(contenido.split('\n\n',1)[0]) <= 175:
+                with st.container(key=f"respuesta_jc_{indice}"):
+                    st.markdown(contenido)
+            else:
+                st.markdown(contenido)
 
         # Adjuntos de la pregunta del usuario
         imagenes = [contenido for r in mensaje.get("imagenes") or []
@@ -1066,7 +968,7 @@ def mostrar_mensaje(mensaje, indice):
         fuentes = mensaje.get("fuentes") or []
 
         if fuentes:
-            with st.expander(f"Fuentes consultadas ({len(fuentes)})"):
+            with st.expander(f"Fuentes consultadas ({len(fuentes)})", icon=":material/menu_book:"):
                 for fuente in fuentes:
                     if "documento" in fuente:
                         st.write(
@@ -1105,8 +1007,7 @@ for indice, mensaje in enumerate(st.session_state.mensajes):
 if entrada_grafo is not None:
     cfg = {"configurable": {"thread_id": st.session_state.thread_id}}
 
-    with st.chat_message("assistant"):
-        st.markdown('<div class="tcg-message-role tcg-message-assistant">Respuesta</div>', unsafe_allow_html=True)
+    with st.chat_message("assistant", avatar=marca.ICONO):
         with st.container():
             try:
                 procesar_resultado(invocar(entrada_grafo, cfg, autorizacion))
@@ -1153,8 +1054,7 @@ def pie_legal():
 if st.session_state.pendiente:
     peticion = st.session_state.pendiente
 
-    with st.chat_message("assistant"):
-        st.markdown('<div class="tcg-message-role tcg-message-assistant">Respuesta</div>', unsafe_allow_html=True)
+    with st.chat_message("assistant", avatar=marca.ICONO):
         if peticion.get('tipo') == 'elegir_swu':
             st.markdown('**' + escapar_markdown(peticion['mensaje']) + '**')
             prefijo = f"swu_{st.session_state.thread_id}_{peticion['pos']}_"

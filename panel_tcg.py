@@ -33,7 +33,8 @@ def entrada(st, uid):
         st.stop()
     if admin:
         if st.sidebar.toggle("Administración",key="panel_admin"):
-            panel(st,uid)
+            with st.container(key="panel_jc"):
+                panel(st,uid)
             st.stop()
     else:
         with ctl.db() as c:

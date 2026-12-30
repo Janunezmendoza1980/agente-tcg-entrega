@@ -3,15 +3,15 @@
   max-width:940px; margin:4px 0 10px; font:14px/1.35 "Segoe UI",sans-serif; color:#f3f2ff; }
 .individual { max-width:245px; }
 .pareja { max-width:540px; }
-.continuando { grid-column:1 / -1; color:#c7bcff; font-weight:600; padding:.75rem 0; }
+.continuando { grid-column:1 / -1; color:#50deef; font-weight:600; padding:.75rem 0; }
 .elegir:disabled { opacity:.55; cursor:wait; }
 .carta { min-width:0; display:flex; flex-direction:column; padding:10px; border:1px solid #393d54;
-  border-radius:14px; background:linear-gradient(155deg,#292c40,#171925); }
-.carta:focus-within { border-color:#a99eff; }
-button { cursor:pointer; font:inherit; font-weight:600; color:#ddd8ff; background:#282842;
+  border-radius:14px; background:linear-gradient(155deg,#1b2449,#111939); }
+.carta:focus-within { border-color:#ff8949; }
+button { cursor:pointer; font:inherit; font-weight:600; color:#fff3df; background:#1b2449;
   border:1px solid #4a4866; border-radius:8px; padding:8px 10px; }
-button:hover:not(:disabled) { background:#40396b; color:white; }
-button:focus-visible { outline:3px solid #b6adff; outline-offset:2px; }
+button:hover:not(:disabled) { background:#253764; color:white; }
+button:focus-visible { outline:3px solid #50deef; outline-offset:2px; }
 .marco { aspect-ratio:5/7; display:grid; place-items:center; position:relative; cursor:zoom-in;
   background:#10121c; padding:0; width:100%; overflow:hidden; border:0; }
 .marco:disabled { cursor:default; }
@@ -22,16 +22,16 @@ button:focus-visible { outline:3px solid #b6adff; outline-offset:2px; }
 .marco:not(:disabled):is(:hover,:focus-visible) .zoom { opacity:1; }
 .pie,.cabecera { display:flex; align-items:center; gap:8px; }
 .pie { justify-content:space-between; margin-top:9px; font-size:11px; letter-spacing:.045em; font-weight:700; }
-.codigo {color:#bcb0ff} .idioma,.datos,.sub {color:#bec2d7}
+.codigo {color:#50deef} .idioma,.datos,.sub {color:#bec2d7}
 .nombre {font-size:15px; font-weight:700; margin:4px 0 1px}
 .datos,.sub {font-size:13px}
 .datos {margin-top:5px;text-transform:capitalize}
 .aviso {font-size:12px; color:#f3d9a1; margin-top:7px}
 .acciones { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
 .acciones button { flex:1; margin-top:10px; font-size:13px; padding:8px 6px; }
-.elegir { background:#7060e4; border-color:#8f84ec; color:#fff; }
-.elegir:hover:not(:disabled) { background:#5948d1; }
-.visor { background:#151624; color:#fff; border:1px solid #514978; border-radius:16px; padding:14px;
+.elegir { background:#ff681b; border-color:#ff8949; color:#060a21; }
+.elegir:hover:not(:disabled) { background:#ff8949; color:#060a21; }
+.visor { background:#151624; color:#fff; border:1px solid #37466e; border-radius:16px; padding:14px;
   max-width:min(96vw,1050px); max-height:96dvh; margin:auto; }
 .visor::backdrop {background:#080910e6;}
 .cabecera {margin-bottom:10px; flex-wrap:wrap; }

@@ -71,8 +71,8 @@ def google(usuario, emisor):
 
 
 def privacidad(st):
-    st.title('Privacidad · Asistente TCG')
-    st.write('Asistente TCG es un proyecto independiente de Jose Antonio Núñez Mendoza. '
+    st.title('Privacidad · JudgeCall')
+    st.write('JudgeCall es un proyecto independiente de Jose Antonio Núñez Mendoza. '
              'Resuelve dudas sobre reglamentos, cartas y eventos. Contacto y solicitudes de datos '
              'en asistentereglastcg@gmail.com.')
     st.subheader('Acceso con Google')
@@ -116,18 +116,10 @@ def proteger_interfaz(st):
         privacidad(st)
         st.stop()
     if not st.user.is_logged_in:
-        from pathlib import Path
-        st.image(str(Path(__file__).parent / 'assets' / 'universos_tcg.png'), width='stretch')
-        st.title('Asistente TCG')
-        st.write('Resuelve dudas sobre cartas, reglas y torneos. Retoma tus conversaciones desde cualquier dispositivo.')
-        if 'google' in st.secrets['auth']:
-            if st.button('Continuar con Google', type='primary', width='stretch'):
-                st.login('google')
-        if st.button('Acceder con usuario y contraseña', width='stretch'):
-            st.login()
-        st.caption('Usamos tu identidad y correo para proteger el historial y gestionar las cuotas. '
-                   'Si ya tienes cuenta, usa el mismo método de acceso para recuperar tus conversaciones.')
-        st.markdown('[Política de privacidad](/?privacidad=1) · [Soporte](mailto:asistentereglastcg@gmail.com)')
+        from marca_judgecall import cabecera
+        cabecera(st)
+        with st.container(key='acceso_jc'):
+            inicio(st)
         st.stop()
     sujetos = [sujeto] + [x.strip() for x in os.getenv('APP_OIDC_SUBJECTS', '').split(',') if x.strip()]
     if not any(autorizar_identidad(st.user, emisor, permitido) for permitido in sujetos) and not google(st.user, emisor):
@@ -136,3 +128,16 @@ def proteger_interfaz(st):
             st.logout()
         st.stop()
     return clave_propietario(st.user.get('iss'), st.user.get('sub'))
+
+
+def inicio(st):
+    st.title('Inicia sesión')
+    st.write('Resuelve dudas sobre cartas, reglas y torneos. Retoma tus conversaciones desde cualquier dispositivo.')
+    if 'google' in st.secrets['auth']:
+        if st.button('Continuar con Google', type='primary', width='stretch'):
+            st.login('google')
+    if st.button('Acceder con usuario y contraseña', width='stretch'):
+        st.login()
+    st.caption('Usamos tu identidad y correo para proteger el historial y gestionar las cuotas. '
+               'Si ya tienes cuenta, usa el mismo método de acceso para recuperar tus conversaciones.')
+    st.markdown('[Política de privacidad](/?privacidad=1) · [Soporte](mailto:asistentereglastcg@gmail.com)')

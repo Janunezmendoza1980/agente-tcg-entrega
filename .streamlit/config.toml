@@ -1,10 +1,10 @@
 # Identidad visual oscura de la interfaz.
 [theme]
 base = "dark"
-primaryColor = "#7868ed"
-backgroundColor = "#0e1018"
-secondaryBackgroundColor = "#1b1e2b"
-textColor = "#f2f3fb"
+primaryColor = "#ff681b"
+backgroundColor = "#060a21"
+secondaryBackgroundColor = "#111939"
+textColor = "#fff3df"
 
 [browser]
 gatherUsageStats = false

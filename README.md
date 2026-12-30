@@ -6,7 +6,7 @@ Proyecto final basado en la práctica 12. Combina un grafo LangGraph, memoria Po
 
 La memoria final está disponible en [Markdown](docs/Memoria_proyecto_final.md) y [PDF](docs/Memoria_proyecto_final.pdf), con arquitectura, evaluación, costes y limitaciones.
 
-La interfaz utiliza un diseño oscuro con acentos violeta y una ilustración original en una cabecera compacta con el nombre centrado, que permanece visible durante la conversación. Las preguntas y respuestas se identifican con etiquetas, sin avatares; las conclusiones en negrita se resaltan en violeta y el historial lateral incorpora iconos discretos. La ilustración evoca la fantasía, la ciencia ficción espacial y el cyberpunk de los TCG; es decorativa y no implica que todos los juegos representados estén indexados. En particular, Riftbound todavía no dispone de reglamento indexado en esta versión.
+JudgeCall utiliza una cabecera fija adaptable, un búho naranja como favicon e identificador de las respuestas y un fondo azul oscuro. Las conclusiones se destacan en naranja. La identidad visual se define en `marca_judgecall.py` y `assets/judgecall.css`. Se mantienen los identificadores técnicos de autenticación y despliegue. Riftbound todavía no dispone de reglamento indexado en esta versión.
 
 ## Star Wars Unlimited
 
