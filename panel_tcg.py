@@ -8,6 +8,10 @@ AVISO = ("Cognito identifica tu cuenta. Guardamos el correo o alias, el historia
          "No envíes datos personales ni imágenes de terceros. Para solicitar la baja escribe a asistentereglastcg@gmail.com.")
 
 
+def cambiar_vista(st):
+    st.session_state.vista_admin = not st.session_state.get("vista_admin", False)
+
+
 def entrada(st, uid):
     if not ctl.web():
         return True
@@ -32,7 +36,12 @@ def entrada(st, uid):
             st.logout()
         st.stop()
     if admin:
-        if st.sidebar.toggle("Administración",key="panel_admin"):
+        abierto = st.session_state.get("vista_admin", False)
+        st.sidebar.button("Volver al chat" if abierto else "Administración",
+                          key="panel_admin", type="tertiary", width="stretch",
+                          icon=":material/arrow_back:" if abierto else ":material/grid_view:",
+                          on_click=cambiar_vista, args=(st,))
+        if abierto:
             with st.container(key="panel_jc"):
                 panel(st,uid)
             st.stop()

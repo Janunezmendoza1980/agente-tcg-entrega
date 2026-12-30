@@ -706,7 +706,7 @@ def fila_conversacion(conversacion, activa):
 
     col_titulo.button(
         escapar_markdown(titulo),
-        icon=":material/chat_bubble_outline:",
+        icon=":material/chat:",
         key=f"abrir_{thread_id}",
         type="secondary" if activa else "tertiary",
         help=titulo,
@@ -730,7 +730,7 @@ with historial_lateral:
         **ANCHO_COMPLETO,
     )
 
-    # La agrupación temporal identifica el historial.
+with historial_lateral.container(key="lista_jc"):
 
     catalogo = sorted(cargar_catalogo(), key=lambda c: c.get("updated_at", ""), reverse=True)
     activo = st.session_state.thread_id
@@ -751,8 +751,6 @@ with historial_lateral:
     if not catalogo:
         st.caption("Todavía no hay conversaciones guardadas.")
 
-    st.divider()
-
 with st.sidebar:
     with st.expander("Ajustes", icon=":material/tune:"):
         if ADMIN:
@@ -768,9 +766,12 @@ with st.sidebar:
         st.caption(f"Versión de la aplicación · {version()}")
 
     if os.getenv('APP_AUTH_MODE', 'local').strip().lower() == 'oidc':
-        marca.cuenta(st, ADMIN)
-        if st.button("Cerrar sesión", key="cerrar_sesion", type="tertiary", icon=":material/logout:"):
-            st.logout()
+        with st.container(key="cuenta_jc"):
+            perfil, salir = st.columns([5, 1], vertical_alignment="center")
+            with perfil:
+                marca.cuenta(st, ADMIN)
+            if salir.button("", help="Cerrar sesión", key="cerrar_sesion", type="tertiary", icon=":material/logout:"):
+                st.logout()
 
 
 # ------------------------------------------------------------
@@ -860,7 +861,7 @@ if conversacion_vacia and not st.session_state.pendiente:
 
     for i, sugerencia in enumerate(SUGERENCIAS):
         st.button(
-            sugerencia, icon=":material/chat_bubble_outline:",
+            sugerencia, icon=":material/chat:",
             key=f"sugerencia_{i}",
             on_click=usar_sugerencia,
             args=(sugerencia,),
