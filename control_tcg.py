@@ -25,9 +25,19 @@ def web():
     return os.getenv('APP_AUTH_MODE', 'local').strip().lower() == 'oidc'
 
 
+def administradores():
+    from acceso import propietario_heredado, clave_propietario
+    if not web():
+        return set()
+    ids = {propietario_heredado()}
+    extra = os.getenv('APP_OIDC_ADMIN_SUBJECT', '').strip()
+    if extra:
+        ids.add(clave_propietario(os.environ['APP_OIDC_ISSUER'].strip(), extra))
+    return ids
+
+
 def administrador(uid):
-    from acceso import propietario_heredado
-    return web() and uid == propietario_heredado()
+    return uid in administradores()
 
 
 def exigir_admin(uid):

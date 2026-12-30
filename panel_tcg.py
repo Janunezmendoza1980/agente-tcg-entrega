@@ -44,6 +44,15 @@ def entrada(st, uid):
     return admin
 
 
+def fila_costes(f, periodo):
+    n = f['consultas_'+periodo]
+    usd = f[periodo] / 1_000_000
+    return {'Cuenta':f['Cuenta'], 'Perfil':f['Perfil'], 'Consultas':n,
+            'Imágenes':f['imagenes_'+periodo], 'Coste USD':usd,
+            'USD/consulta':usd/n if n else None,
+            'Reservado USD':f['pendiente_'+periodo]/1_000_000, 'ID':f['ID']}
+
+
 def panel(st,uid):
     ctl.exigir_admin(uid)
     with ctl.db() as c:
@@ -51,20 +60,31 @@ def panel(st,uid):
         limites = c.execute("SELECT diario,mensual FROM limites").fetchone()
         g = ctl.gasto(c)
         perfiles = c.execute("SELECT * FROM perfiles ORDER BY rol DESC").fetchall()
+        admins = list(ctl.administradores())
         usuarios = c.execute("""SELECT id,nombre,colaborador,suspendido FROM cuentas
-                                WHERE id<>%s ORDER BY lower(nombre),id""",(uid,)).fetchall()
-        por_cuenta = c.execute("""WITH consumo AS (
+                                WHERE NOT (id=ANY(%s)) ORDER BY lower(nombre),id""",(admins,)).fetchall()
+        por_cuenta = c.execute("""WITH actividad AS (
+            SELECT cuenta, count(*) FILTER (WHERE consulta) consultas_mes,
+                   count(*) FILTER (WHERE consulta AND fecha>=current_date) consultas_hoy,
+                   sum(imagenes) imagenes_mes,
+                   sum(imagenes) FILTER (WHERE fecha>=current_date) imagenes_hoy
+            FROM turnos WHERE fecha>=date_trunc('month',now()) GROUP BY cuenta
+            ), consumo AS (
             SELECT t.cuenta, sum(c.micros) FILTER (WHERE c.fecha>=current_date) hoy,
+                   sum(c.micros) FILTER (WHERE NOT c.confirmado AND c.fecha>=current_date) pendiente_hoy,
                    sum(c.micros) mes, sum(c.micros) FILTER (WHERE NOT c.confirmado) pendiente
             FROM cargos c JOIN turnos t ON t.id=c.turno
             WHERE c.fecha>=date_trunc('month',now()) GROUP BY t.cuenta)
             SELECT a.nombre AS "Cuenta", left(a.id,10) AS "ID",
-                   CASE WHEN a.id=%s THEN 'Administrador' WHEN a.colaborador THEN 'Colaborador'
+                   CASE WHEN a.id=ANY(%s) THEN 'Administrador' WHEN a.colaborador THEN 'Colaborador'
                         ELSE 'Usuario' END AS "Perfil",
                    coalesce(hoy,0)::bigint AS hoy, coalesce(mes,0)::bigint AS mes,
-                   coalesce(pendiente,0)::bigint AS pendiente
+                   coalesce(pendiente,0)::bigint AS pendiente_mes, coalesce(pendiente_hoy,0)::bigint AS pendiente_hoy,
+                   coalesce(consultas_mes,0) consultas_mes, coalesce(consultas_hoy,0) consultas_hoy,
+                   coalesce(imagenes_mes,0) imagenes_mes, coalesce(imagenes_hoy,0) imagenes_hoy
             FROM cuentas a LEFT JOIN consumo ON consumo.cuenta=a.id
-            ORDER BY coalesce(mes,0) DESC, lower(a.nombre),a.id""",(uid,)).fetchall()
+            LEFT JOIN actividad ON actividad.cuenta=a.id
+            ORDER BY coalesce(mes,0) DESC, lower(a.nombre),a.id""",(admins,)).fetchall()
         resumen = c.execute("""WITH uso AS (SELECT turno,sum(tokens) tokens,sum(micros) coste
                        FROM cargos GROUP BY turno)
             SELECT coalesce(juego,'Otros') juego, count(*) turnos, count(distinct cuenta) cuentas,
@@ -80,14 +100,15 @@ def panel(st,uid):
                "No incluye infraestructura ni servicios externos.")
     costes,limites_tab,cuentas_tab,actividad = st.tabs(['Costes por usuario','Límites','Cuentas','Actividad mensual'])
     with costes:
-        st.caption('USD por cuenta · Ordenado por gasto mensual. Las reservas están incluidas en el total.')
-        columnas = {'hoy':'Hoy', 'mes':'Este mes', 'pendiente':'Reservado del mes'}
-        filas = [{**{k:f[k] for k in ('Cuenta','ID','Perfil')},
-                  **{nombre:f[k]/1_000_000 for k,nombre in columnas.items()}} for f in por_cuenta]
+        periodo = 'mes' if st.radio('Periodo', ['Este mes','Hoy'], horizontal=True)=='Este mes' else 'hoy'
+        filas = sorted([fila_costes(f,periodo) for f in por_cuenta],
+                       key=lambda f:f['Coste USD'], reverse=True)
+        st.caption('Media por consulta admitida, incluidas las reservas en el coste. '
+                   'Las reanudaciones y fichas exentas no suman consultas. Sin consultas se muestra un guion.')
         if filas:
             st.dataframe(filas, hide_index=True, width='stretch',
                          column_config={nombre:st.column_config.NumberColumn(format='%.6f')
-                                        for nombre in columnas.values()})
+                                        for nombre in ('Coste USD','USD/consulta','Reservado USD')})
         st.caption(f"Total de hoy · {g['hoy']/1000000:.6f} USD   |   Total mensual · {g['mes']/1000000:.6f} USD")
     with limites_tab:
         with st.form('presupuesto'):

@@ -29,6 +29,27 @@ def test_panel_con_decimales_postgres(web,monkeypatch):
     assert app.metric[0].value == '0.0005 / 2.00 USD'
 
 
+def test_admin_adicional_por_sujeto(web,monkeypatch):
+    monkeypatch.setenv('APP_OIDC_ADMIN_SUBJECT','extra')
+    segundo = acceso.clave_propietario('issuer','extra')
+    assert t.administradores()=={web,segundo}
+    assert acceso.propietario_heredado()==web
+    assert not t.administrador(acceso.clave_propietario('otro','extra'))
+    with pytest.raises(t.Limite):
+        t.cambiar(web,segundo,False,True)
+    with pytest.raises(t.Limite):
+        t.cambiar(segundo,web,True,False)
+
+
+def test_media_por_periodo():
+    from panel_tcg import fila_costes
+    f = dict(Cuenta='a',Perfil='Usuario',ID='1',consultas_hoy=0,imagenes_hoy=0,hoy=0,
+             consultas_mes=2,imagenes_mes=3,mes=20000,pendiente_mes=2000,pendiente_hoy=0)
+    assert fila_costes(f,'hoy')['USD/consulta'] is None
+    mes = fila_costes(f,'mes')
+    assert mes['USD/consulta']==0.01 and mes['Imágenes']==3 and mes['Consultas']==2
+
+
 def test_google_aislado(web):
     u = dict(is_logged_in=True,iss='issuer',sub='new',email='admin@example.org',
              identities=[dict(providerName='Google',providerType='Google',userId='123')])
