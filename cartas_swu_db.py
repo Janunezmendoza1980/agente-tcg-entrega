@@ -196,6 +196,18 @@ def _ficha(fila, idioma, detalle):
     return proyectar(ficha)
 
 
+def fichas_con_errata():
+    """Una lectura para la galería, incluidas notas sin cambio de texto impreso."""
+    with _conexion() as conn:
+        ids = [r['id'] for r in conn.execute("""
+            SELECT carta_id AS id FROM public.swu_nota WHERE categoria='errata'
+              AND (vigente_desde IS NULL OR vigente_desde<=current_date)
+              AND (vigente_hasta IS NULL OR vigente_hasta>=current_date)
+            UNION SELECT carta_id FROM public.swu_texto WHERE correcciones <> '{}'::jsonb
+        """)]
+        return [_ficha(f, 'es', 'ficha') for f in conn.execute(_FICHAS, (False, ids))] if ids else []
+
+
 def buscar(consulta, idioma='es', tipo=None, limite=8):
     if idioma not in ('es', 'en') or type(limite) is not int or not 1 <= limite <= 12:
         raise ValueError('Usa es o en y un límite de 1 a 12.')

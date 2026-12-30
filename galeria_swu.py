@@ -41,8 +41,45 @@ _galeria = st.components.v2.component(
 )
 
 
+def correcciones(ficha):
+    zonas = {'accion_epica': 'Acción épica', 'rasgos': 'Rasgos', 'nombre': 'Nombre',
+             'anverso': 'Anverso', 'reverso': 'Reverso', 'terminologia': 'Terminología',
+             'despliegue': 'Despliegue'}
+    filas = []
+
+    def agregar(zona, texto, idioma, prefijo=''):
+        texto = re.sub(r'^\s*\(errata\)\s*', '', texto or '', flags=re.I).strip()
+        rotulo = prefijo + zonas.get(zona, 'Carta') + (' · EN' if idioma == 'en' else '')
+        if texto and (rotulo, texto) not in filas:
+            filas.append((rotulo, texto))
+
+    for nota in ficha.get('notas', []):
+        if nota.get('categoria') == 'errata':
+            agregar(nota.get('zona'), nota.get('texto'), nota.get('idioma'))
+    for zona, dato in ficha.get('textos', {}).items():
+        if dato.get('corregido'):
+            agregar(zona, dato.get('texto'), dato.get('idioma'), 'Texto vigente · ')
+    for idioma in ('es', 'en'):
+        nombre = ficha.get('titulos', {}).get(idioma + '_corregido')
+        if nombre:
+            agregar('nombre', nombre[0], idioma, 'Texto vigente · ')
+    return filas
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def indice_erratas():
+    # Solo datos públicos del catálogo. Nunca se almacenan mensajes en esta caché.
+    from cartas_swu_db import fichas_con_errata
+    return {f['codigo_ref']: correcciones(f) for f in fichas_con_errata()}
+
+
 def galeria(cartas, clave, elegir=False):
     eventos = {'on_eleccion_change': lambda: None} if elegir else {}
+    try:
+        indice = indice_erratas()
+        cartas = [dict(c, erratas=indice.get(c['codigo'], [])) for c in cartas]
+    except RuntimeError:
+        st.caption("No se pudieron comprobar las erratas del catálogo.")
     resultado = _galeria(data={'cartas': cartas, 'elegir': elegir}, key=clave, **eventos)
     if elegir and resultado.eleccion in {c['codigo'] for c in cartas}:
         return resultado.eleccion

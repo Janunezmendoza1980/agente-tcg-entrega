@@ -45,7 +45,16 @@ export default function ({parentElement, data, setTriggerValue}) {
             if (carta.subtitulo) crear(item, 'div', 'sub', carta.subtitulo);
             crear(item, 'div', 'datos', [carta.tipo, carta.coste != null ? 'Coste ' + carta.coste : ''].filter(Boolean).join(' · '));
         }
-        if (carta.corregida) crear(item, 'div', 'aviso', 'Hay erratas. Consulta el texto corregido.');
+        if (carta.erratas?.length) {
+            const detalle = crear(item, 'details', 'aviso');
+            crear(detalle, 'summary', '', 'Ver erratas');
+            for (const [zona, texto] of carta.erratas) {
+                crear(detalle, 'strong', '', zona);
+                crear(detalle, 'div', 'correccion', texto);
+            }
+        } else if (carta.corregida && !carta.erratas) {
+            crear(item, 'div', 'aviso', 'Hay erratas. Texto temporalmente no disponible.');
+        }
         const acciones = crear(item, 'div', 'acciones');
         const dialogo = crear(item, 'dialog', 'visor');
         dialogo.setAttribute('aria-label', carta.etiqueta);

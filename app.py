@@ -915,14 +915,14 @@ def mostrar_mensaje(mensaje, indice):
             contenido = formato_respuesta_swu(contenido)
         if cartas:
             clave = f"figuras_{st.session_state.thread_id}_{indice}"
-            if len(cartas) == 1:
-                visual, texto = st.columns([1, 2])
+            if len(cartas) <= 2:
+                visual, texto = st.columns([1, 3] if len(cartas) == 1 else [2, 3])
                 with visual:
                     galeria(cartas, clave)
                 texto.markdown(contenido)
             else:
-                galeria(cartas, clave)
                 st.markdown(contenido)
+                galeria(cartas, clave)
         elif contenido:
             if es_asistente and len(contenido.split('\n\n',1)[0]) <= 175:
                 with st.container(key=f"respuesta_jc_{indice}"):
@@ -1042,8 +1042,8 @@ if entrada_grafo is not None:
 
 def pie_legal():
     st.markdown(
-        '<footer class="tcg-footnote" style="border-top:1px solid #34394d;padding:1rem 0 .4rem;'
-        'margin-top:2rem;text-align:center;line-height:1.55">'
+        '<footer class="tcg-footnote" style="border-top:1px solid #34394d;padding:.4rem 0;'
+        'margin-top:.25rem;text-align:center;line-height:1.35">'
         'Star Wars © &amp; ™ Lucasfilm Ltd. (Disney). Star Wars™: Unlimited es un juego de '
         'Fantasy Flight Games (FFG). Las imágenes, ilustraciones y marcas pertenecen a '
         'sus respectivos titulares. Este asistente es independiente y no está afiliado, '
