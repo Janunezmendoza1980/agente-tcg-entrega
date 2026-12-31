@@ -47,3 +47,11 @@ Google Auth Platform quedó en producción para público externo, en un proyecto
 | Mano inicial de SWU, seis cartas y dos fuentes | 6,353 s | 4 | 5.829 | 0,011296 | 1/10 |
 
 El ensayo de Streamlit AppTest con PostgreSQL aislado guardó un presupuesto diario de 0,85 y límites de 7 y 40 consultas. Al marcar y desmarcar Colaborador la primera cuenta pasó de 7 a 40 y volvió a 7. La segunda conservó 7. Se retiró el esquema de ensayo. Producción mantiene los valores iniciales.
+
+## Dominio de acceso de JudgeCall
+
+La aplicación usa https://judgecall.app/ y el cliente de Cognito acepta /oauth2callback y la salida a la raíz. El dominio personalizado auth.judgecall.app usa un certificado ACM en us-east-1 y un CNAME a la distribución gestionada por Cognito. No sustituir el ALIAS de la web. Conservar los CNAME de validación y el TXT de Search Console.
+
+Google redirige a https://auth.judgecall.app/oauth2/idpresponse. Durante la transición se admite también el retorno del prefijo original de Cognito. El emisor OIDC sigue siendo el del grupo original para preservar las identidades. El descubrimiento publica los nuevos endpoints. Tras modificar el dominio, reiniciar la aplicación para renovar la caché. El cierre usa logout_uri y devuelve al usuario a https://judgecall.app/.
+
+Estos ajustes de dominio se aplicaron sobre la pila existente. Antes de recrearla o actualizar sus clientes, cotejar la plantilla con la configuración activa para conservar los alias, los retornos y Google. La verificación de propiedad en Search Console y la revisión de marca OAuth son independientes.

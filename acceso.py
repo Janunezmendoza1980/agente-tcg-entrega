@@ -24,7 +24,10 @@ def adaptar_cierre_cognito():
 
     def construir(end_session_endpoint, client_id, post_logout_redirect_uri, id_token=None):
         endpoint = urlparse(end_session_endpoint)
-        if endpoint.scheme == 'https' and (endpoint.hostname or '').endswith('.amazoncognito.com'):
+        if endpoint.scheme == 'https' and (
+            (endpoint.hostname or '').endswith('.amazoncognito.com')
+            or endpoint.netloc == 'auth.judgecall.app'
+        ):
             return url_salida_cognito(end_session_endpoint, client_id, post_logout_redirect_uri)
         return original(end_session_endpoint, client_id, post_logout_redirect_uri, id_token)
 

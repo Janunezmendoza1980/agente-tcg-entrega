@@ -34,9 +34,11 @@ def main():
 
     pool,client = recurso("UserPool"),recurso("UserPoolClient")
     base=["--user-pool-id",pool]
-    dominio=aws("cognito-idp","describe-user-pool",*base)["UserPool"]["Domain"]
-    uri=f"https://{dominio}.auth.{args.region}.amazoncognito.com/oauth2/idpresponse"
-    if cred.get("redirect_uris") != [uri] or not cred.get("client_secret"):
+    grupo=aws("cognito-idp","describe-user-pool",*base)["UserPool"]
+    anterior=f"https://{grupo['Domain']}.auth.{args.region}.amazoncognito.com/oauth2/idpresponse"
+    uri = f"https://{grupo['CustomDomain']}/oauth2/idpresponse" if grupo.get('CustomDomain') else anterior
+    destinos = set(cred.get("redirect_uris") or [])
+    if uri not in destinos or destinos - {uri, anterior} or not cred.get("client_secret"):
         raise SystemExit("Se necesita un cliente web exclusivo con retorno a "+uri)
     def leer():
         return aws("cognito-idp","describe-user-pool-client",*base,"--client-id",client)["UserPoolClient"]
