@@ -55,3 +55,7 @@ La aplicación usa https://judgecall.app/ y el cliente de Cognito acepta /oauth2
 Google redirige a https://auth.judgecall.app/oauth2/idpresponse. Durante la transición se admite también el retorno del prefijo original de Cognito. El emisor OIDC sigue siendo el del grupo original para preservar las identidades. El descubrimiento publica los nuevos endpoints. Tras modificar el dominio, reiniciar la aplicación para renovar la caché. El cierre usa logout_uri y devuelve al usuario a https://judgecall.app/.
 
 Estos ajustes de dominio se aplicaron sobre la pila existente. Antes de recrearla o actualizar sus clientes, cotejar la plantilla con la configuración activa para conservar los alias, los retornos y Google. La verificación de propiedad en Search Console y la revisión de marca OAuth son independientes.
+
+### Portada y privacidad públicas
+
+El contenedor OIDC ejecuta web_jc.py con st.App. El middleware de publico_jc.py devuelve HTML sin JavaScript en / para visitantes y en /?privacidad=1 para cualquier sesión. El parámetro lang=en cambia el idioma. Las rutas /entrar/google y /entrar/local generan el enlace firmado de Streamlit para el proveedor elegido. La cookie solo determina la vista inicial. Streamlit y Cognito verifican la identidad y el chat sigue requiriendo autorización. Los enlaces a hilos y /?acceso=1 abren el flujo original. Probar los dos proveedores, la carga de sesión y el cierre al actualizar Streamlit.

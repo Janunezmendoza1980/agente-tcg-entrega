@@ -18,6 +18,8 @@ def configurar(texto):
 if __name__ == '__main__':
     args = sys.argv[1:]
     if args[:2] == ['streamlit', 'run'] and os.getenv('APP_AUTH_MODE') == 'oidc':
+        if args[2:3] == ['app.py']:
+            args[2] = 'web_jc.py'
         datos = configurar(Path('.streamlit/secrets.toml').read_text(encoding='utf8'))
         # tmpfs privado del contenedor, creado con permisos 0600.
         with tempfile.NamedTemporaryFile(mode='w', dir='/dev/shm', suffix='.toml',
