@@ -97,6 +97,11 @@ def _swu(consulta):
     if re.search(r'\b(?:web|busca|investiga|internet|recomienda|mejor|estrategia|combo)\b',
                  normalizar(limpia)) or pide_estrategia(limpia):
         return None
+    if prefijo:
+        legal = re.fullmatch(r'(?:es|est[áa]) (.{2,80}?) (?:legal|suspendid[ao]) en (Premier|Eternal)', limpia, re.I)
+        legal = legal or re.fullmatch(r'is (.{2,80}?) (?:legal|suspended|banned) in (Premier|Eternal)', limpia, re.I)
+        if legal:
+            return dict(ruta='banlist', juego=_SWU, carta=legal[1], formato=legal[2], origen='reglas')
     ban = re.fullmatch(r'est[áa] (?:banead[ao]|prohibid[ao]) (.{2,80}?) en (Premier|Twin Suns|Eternal)', limpia, re.I)
     if prefijo and ban and not re.search(r'\b(?:y|o)\b|[?¿]',ban[1],re.I):
         return dict(ruta='banlist',juego=_SWU,carta=ban[1],formato=ban[2],origen='reglas')
@@ -122,7 +127,7 @@ def decidir_por_reglas(consulta, juegos):
         return {'ruta': 'directo', 'origen': 'reglas'}
 
     # Acceso explícito al inventario sin depender del modelo para desambiguar.
-    ficha = re.fullmatch(r'\s*(?:/carta\s+swu|ficha\s+swu)\s*:?\s+(.{2,120})', consulta, re.I)
+    ficha = re.fullmatch(r'\s*(?:/carta\s+swu|ficha\s+swu|/card\s+swu|swu\s+card)\s*:?\s+(.{2,120})', consulta, re.I)
     if ficha and 'star_wars_unlimited' in juegos:
         return {'ruta': 'reglas', 'origen': 'reglas', 'juego': 'star_wars_unlimited',
                 'cartas_swu': [ficha[1].strip()], 'solo_ficha': True}

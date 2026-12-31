@@ -17,6 +17,9 @@ activo = ContextVar("turno_web", default=None)
 candado = Lock()
 
 
+from idioma_jc import tr
+
+
 class Limite(PermissionError):
     pass
 
@@ -42,7 +45,7 @@ def administrador(uid):
 
 def exigir_admin(uid):
     if not administrador(uid):
-        raise Limite("Solo el administrador puede gestionar el acceso.")
+        raise Limite(tr('Solo el administrador puede gestionar el acceso.', 'Only administrators can manage access.'))
 
 
 def voz_permitida():
@@ -78,11 +81,11 @@ def registrar(uid, nombre, acepta=False):
 def cambiar(uid, destino, colaborador, suspendido):
     exigir_admin(uid)
     if administrador(destino):
-        raise Limite("El administrador está protegido.")
+        raise Limite(tr('El administrador está protegido.', 'Administrator accounts are protected.'))
     with db() as c:
         if not c.execute("""UPDATE cuentas SET colaborador=%s,suspendido=%s
                             WHERE id=%s""", (colaborador,suspendido,destino)).rowcount:
-            raise Limite("Cuenta desconocida.")
+            raise Limite(tr('Cuenta desconocida.', 'Unknown account.'))
 
 
 def guardar(uid, perfiles, diario, mensual):
@@ -105,7 +108,7 @@ def saldo(c,uid):
       LEFT JOIN turnos t ON t.cuenta=u.id AND t.fecha>=least(current_date,now()-interval '60 seconds')
       WHERE u.id=%s GROUP BY p.rol,u.id""",(uid,)).fetchone()
     if not fila or fila['suspendido']:
-        raise Limite("Cuenta suspendida.")
+        raise Limite(tr('Cuenta suspendida.', 'Account suspended.'))
     return fila
 
 
@@ -117,11 +120,11 @@ def gasto(c):
 
 def verificar(s,imagenes,consulta):
     if s['recientes'] >= s['minuto']:
-        raise Limite("Has alcanzado el límite por minuto. Espera un momento.")
+        raise Limite(tr('Has alcanzado el límite por minuto. Espera un momento.', 'You reached the per-minute limit. Please wait a moment.'))
     if imagenes and s['fotos']+imagenes > s['imagenes']:
-        raise Limite("No quedan suficientes imágenes para hoy (UTC).")
+        raise Limite(tr('No quedan suficientes imágenes para hoy (UTC).', 'Not enough images left today (UTC).'))
     if consulta and s['usadas'] >= s['consultas']:
-        raise Limite("Has agotado las consultas de hoy (UTC).")
+        raise Limite(tr('Has agotado las consultas de hoy (UTC).', 'You have used all of today’s questions (UTC).'))
 
 
 def iniciar(uid,imagenes=0,audio=False,consulta=True,estatica=False):
@@ -133,14 +136,14 @@ def iniciar(uid,imagenes=0,audio=False,consulta=True,estatica=False):
     with db() as c:
         cuenta = c.execute("SELECT * FROM cuentas WHERE id=%s FOR UPDATE",(uid,)).fetchone()
         if not cuenta or cuenta['suspendido'] or not cuenta['consentimiento']:
-            raise Limite("Acceso no disponible.")
+            raise Limite(tr('Acceso no disponible.', 'Access unavailable.'))
         if not administrador(uid):
             verificar(saldo(c,uid),imagenes,consulta)
         if consulta:
             limites = c.execute("SELECT * FROM limites").fetchone()
             g = gasto(c)
             if g['hoy'] >= limites['diario'] or g['mes'] >= limites['mensual']:
-                raise Limite("El presupuesto global de IA se ha agotado.")
+                raise Limite(tr('El presupuesto global de IA se ha agotado.', 'The global AI budget is exhausted.'))
         c.execute("INSERT INTO turnos(id,cuenta,imagenes,consulta) VALUES(%s,%s,%s,%s)",
                   (tid,uid,imagenes,consulta))
     return uid,tid,estatica
@@ -163,20 +166,20 @@ def ejecutar(turno):
 
 def reservar(modelo,micros):
     if not activo.get():
-        raise Limite("Falta autorización de consumo.")
+        raise Limite(tr('Falta autorización de consumo.', 'Missing usage authorization.'))
     uid,tid,estatica = activo.get()
     if estatica:
-        raise Limite("Esta ficha requiere una consulta de IA. Reformula la pregunta.")
+        raise Limite(tr('Esta ficha requiere una consulta de IA. Reformula la pregunta.', 'This card requires an AI request. Rephrase your question.'))
     cargo = uuid.uuid4()
     with db() as c:
         limites = c.execute("SELECT * FROM limites FOR UPDATE").fetchone()
         if not c.execute("""SELECT 1 FROM cuentas u JOIN turnos t ON t.cuenta=u.id
               WHERE t.id=%s AND u.id=%s AND NOT suspendido AND consentimiento IS NOT NULL""",
                          (tid,uid)).fetchone():
-            raise Limite("Acceso no disponible.")
+            raise Limite(tr('Acceso no disponible.', 'Access unavailable.'))
         g = gasto(c)
         if g['hoy']+micros > limites['diario'] or g['mes']+micros > limites['mensual']:
-            raise Limite("Presupuesto global insuficiente para otra llamada de IA.")
+            raise Limite(tr('Presupuesto global insuficiente para otra llamada de IA.', 'Insufficient global budget for another AI call.'))
         c.execute("INSERT INTO cargos(id,turno,modelo,micros) VALUES(%s,%s,%s,%s)",
                   (cargo,tid,modelo,micros))
     return cargo

@@ -21,6 +21,8 @@ def formato_respuesta_swu(contenido):
         if m:
             paginas = m[2].split(f' · {m[1]}, pág. ')
             etiqueta = 'págs.' if len(paginas) > 1 or '-' in m[2] else 'pág.'
+            from idioma_jc import tr
+            etiqueta = tr(etiqueta, 'p.' if etiqueta=='pág.' else 'pp.')
             texto += f" ({m[1]}, {etiqueta} {', '.join(paginas)})"
         parrafos[i] = texto
     return '\n\n'.join(parrafos)
@@ -45,6 +47,8 @@ def correcciones(ficha):
     zonas = {'accion_epica': 'Acción épica', 'rasgos': 'Rasgos', 'nombre': 'Nombre',
              'anverso': 'Anverso', 'reverso': 'Reverso', 'terminologia': 'Terminología',
              'despliegue': 'Despliegue'}
+    from idioma_jc import tr
+    zonas = tr(zonas, dict(zip(zonas, ['Epic action','Traits','Name','Front','Back','Terminology','Deploy'])))
     filas = []
 
     def agregar(zona, texto, idioma, prefijo=''):
@@ -58,29 +62,31 @@ def correcciones(ficha):
             agregar(nota.get('zona'), nota.get('texto'), nota.get('idioma'))
     for zona, dato in ficha.get('textos', {}).items():
         if dato.get('corregido'):
-            agregar(zona, dato.get('texto'), dato.get('idioma'), 'Texto vigente · ')
+            agregar(zona, dato.get('texto'), dato.get('idioma'), tr('Texto vigente · ', 'Current text · '))
     for idioma in ('es', 'en'):
         nombre = ficha.get('titulos', {}).get(idioma + '_corregido')
         if nombre:
-            agregar('nombre', nombre[0], idioma, 'Texto vigente · ')
+            agregar('nombre', nombre[0], idioma, tr('Texto vigente · ', 'Current text · '))
     return filas
 
 
 @st.cache_data(ttl=900, show_spinner=False)
-def indice_erratas():
+def indice_erratas(idioma='es'):
     # Solo datos públicos del catálogo. Nunca se almacenan mensajes en esta caché.
     from cartas_swu_db import fichas_con_errata
-    return {f['codigo_ref']: correcciones(f) for f in fichas_con_errata()}
+    return {f['codigo_ref']: correcciones(f) for f in fichas_con_errata(idioma)}
 
 
 def galeria(cartas, clave, elegir=False):
     eventos = {'on_eleccion_change': lambda: None} if elegir else {}
     try:
-        indice = indice_erratas()
+        from idioma_jc import idioma
+        indice = indice_erratas(idioma.get())
         cartas = [dict(c, erratas=indice.get(c['codigo'], [])) for c in cartas]
     except RuntimeError:
-        st.caption("No se pudieron comprobar las erratas del catálogo.")
-    resultado = _galeria(data={'cartas': cartas, 'elegir': elegir}, key=clave, **eventos)
+        from idioma_jc import tr
+        st.caption(tr('No se pudieron comprobar las erratas del catálogo.', 'Could not check catalog errata.'))
+    resultado = _galeria(data={'cartas': cartas, 'elegir': elegir, 'idioma': idioma.get()}, key=clave, **eventos)
     if elegir and resultado.eleccion in {c['codigo'] for c in cartas}:
         return resultado.eleccion
     return None

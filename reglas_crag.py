@@ -26,6 +26,7 @@ from google.genai import types
 from pgvector.psycopg2 import register_vector
 
 import config
+from idioma_jc import instrucciones
 import rag_documental as documental
 from presupuesto import protegido
 from clientes import cliente_general, llamar_gemini, opciones_http_general, limite_inicial
@@ -540,7 +541,7 @@ class ReglasCRAG:
                 model=config.MODELO_GENERATIVO,
                 contents=prompt,
                 config=types.GenerateContentConfig(
-                    system_instruction=INSTRUCCIONES_RESPUESTA + (INSTRUCCIONES_SWU if es_swu else ''),
+                    system_instruction=instrucciones(INSTRUCCIONES_RESPUESTA + (INSTRUCCIONES_SWU if es_swu else '')),
                     temperature=0.1,
                     max_output_tokens=800,
                     thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO),

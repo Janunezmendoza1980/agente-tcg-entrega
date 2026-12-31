@@ -17,6 +17,7 @@ Cómo está organizada la navegación (y por qué):
 """
 
 import inspect
+from time import monotonic
 import base64
 from io import BytesIO
 import json
@@ -57,8 +58,11 @@ from latencia import avisar
 # CONFIGURACIÓN DE LA PÁGINA
 # ------------------------------------------------------------
 
+from idioma_jc import tr, idioma, selector
+idioma.set(st.session_state.get('lengua_jc', 'en' if st.query_params.get('lang') == 'en' else 'es'))
+st.session_state.setdefault('lengua_jc', idioma.get())
 st.set_page_config(
-    page_title="JudgeCall · Reglas de TCG",
+    page_title=tr('JudgeCall · Reglas de TCG', 'JudgeCall · TCG Rules'),
     page_icon=marca.ICONO,
     layout="centered",
     initial_sidebar_state="auto",
@@ -68,7 +72,7 @@ st.html(f"<style>{marca.ESTILO}</style>")
 # Se ejecuta antes de abrir memoria, mostrar conversaciones o inicializar el grafo.
 PROPIETARIO = proteger_interfaz(st)
 if os.getenv('APP_AUTH_MODE', 'local').strip().lower() == 'oidc' and config.MEMORIA_BACKEND != 'postgres':
-    st.error('El acceso autenticado requiere memoria PostgreSQL aislada por usuario.')
+    st.error(tr('El acceso autenticado requiere memoria PostgreSQL aislada por usuario.', 'Authenticated access requires isolated PostgreSQL memory.'))
     st.stop()
 if st.session_state.get('_propietario_autenticado') not in (None, PROPIETARIO):
     st.session_state.clear()
@@ -83,7 +87,7 @@ historial_lateral = st.sidebar.container(key="historial_jc")
 try:
     ADMIN = panel_tcg.entrada(st, PROPIETARIO)
 except (psycopg.Error, PoolTimeout):
-    st.error("No se pudo verificar el acceso y los límites. Inténtalo más tarde.")
+    st.error(tr('No se pudo verificar el acceso y los límites. Inténtalo más tarde.', 'Could not check access and quotas. Try again later.'))
     st.stop()
 
 # Compatibilidad entre versiones de Streamlit: `width="stretch"` sustituye a
@@ -95,15 +99,15 @@ else:  # pragma: no cover - versiones antiguas
 
 PARAMETROS_CHAT_INPUT = inspect.signature(st.chat_input).parameters
 
-TITULO_BORRADOR = "Nueva conversación"
+TITULO_BORRADOR = tr('Nueva conversación', 'New conversation')
 EXTENSIONES_IMAGEN = {".png", ".jpg", ".jpeg", ".webp"}
 # El grafo solo admite WAV (ver multimodal.validar_audio).
 EXTENSIONES_AUDIO = {".wav"} if ADMIN else set()
 
 SUGERENCIAS = [
-    "En Star Wars: Unlimited, ¿una unidad rescatada puede activar Emboscada?",
-    "En Magic, ¿está prohibida Ancient Den en Modern?",
-    "En Cyberpunk TCG, ¿cuántas veces puedo hacer mulligan?",
+    tr('En Star Wars: Unlimited, ¿una unidad rescatada puede activar Emboscada?', 'In Star Wars: Unlimited, can a rescued unit trigger Ambush?'),
+    tr('En Magic, ¿está prohibida Ancient Den en Modern?', 'In Magic, is Ancient Den banned in Modern?'),
+    tr('En Cyberpunk TCG, ¿cuántas veces puedo hacer mulligan?', 'In Cyberpunk TCG, how many times can I mulligan?'),
 ]
 
 
@@ -292,7 +296,7 @@ def eliminar_conversacion(thread_id):
     """Elimina una conversación y sus datos asociados."""
     directorio = directorio_conversacion(thread_id)  # valida el id
     if config.MEMORIA_BACKEND == 'postgres' and not repositorio_web().pertenece(thread_id):
-        raise PermissionError('La conversación no está disponible.')
+        raise PermissionError(tr('La conversación no está disponible.', 'Conversation unavailable.'))
 
     # 1. Checkpoints y escrituras de LangGraph (la memoria del hilo).
     if config.MEMORIA_BACKEND == 'postgres':
@@ -415,7 +419,7 @@ def eliminar_y_navegar(thread_id):
         st.session_state.aviso = ("error", f"No se pudo eliminar la conversación: {error}")
         return
 
-    st.session_state.aviso = ("ok", "Conversación eliminada.")
+    st.session_state.aviso = ('ok', tr('Conversación eliminada.', 'Conversation deleted.'))
 
     if thread_id != st.session_state.thread_id:
         return  # borrar otra no mueve la que estás viendo
@@ -484,8 +488,9 @@ if st.query_params.get("hilo") != st.session_state.thread_id:
 def invocar(entrada, cfg, autorizacion):
     """Invoca el grafo y devuelve el resultado o la interrupción."""
     if config.MEMORIA_BACKEND == 'postgres' and not repositorio_web().pertenece(cfg['configurable']['thread_id']):
-        raise PermissionError('La conversación no está disponible.')
+        raise PermissionError(tr('La conversación no está disponible.', 'Conversation unavailable.'))
     # La interfaz solo recibe nombres de etapas. El trabajo no accede a Streamlit.
+    primera = isinstance(entrada, dict) and len(st.session_state.mensajes) == 1
     cola = SimpleQueue()
     def ejecutar():
         token = avisar.set(cola.put)
@@ -493,13 +498,18 @@ def invocar(entrada, cfg, autorizacion):
             with ctl.ejecutar(autorizacion) as resumen:
                 resultado = invocar_con_traza(grafo, entrada, cfg)
                 resumen['juego'] = resultado.get('juego_actual')
+                if primera and not entrada.get('pregunta') and autorizacion and not autorizacion[2] and '__interrupt__' not in resultado:
+                    from titulos_jc import resumir
+                    resultado['titulo_jc'] = resumir(resultado.get('texto_audio') or resultado.get('consulta'), idioma.get())
                 return resultado
         finally:
             avisar.reset(token)
 
     etiqueta = 'Retomando la consulta…' if isinstance(entrada, Command) else 'Procesando la consulta…'
     panel = st.empty()
-    estado = panel.status(etiqueta, expanded=False)
+    marca.progreso(panel, etiqueta)
+    ultimo = monotonic()
+    paso = etiqueta
     try:
         with ThreadPoolExecutor(max_workers=1, thread_name_prefix='turno-tcg') as pool:
             tarea = pool.submit(copy_context().run, ejecutar)
@@ -507,10 +517,11 @@ def invocar(entrada, cfg, autorizacion):
                 try:
                     paso = cola.get(timeout=0.08)
                 except Empty:
-                    continue
-                if paso != etiqueta:
+                    pass
+                if paso != etiqueta and monotonic() - ultimo >= 0.45:
                     etiqueta = paso
-                    estado.update(label=paso+'…')
+                    marca.progreso(panel, paso + '…')
+                    ultimo = monotonic()
             return tarea.result()
     finally:
         panel.empty()
@@ -535,7 +546,7 @@ def procesar_resultado(resultado):
     nuevo_mensaje = {
         "role": "assistant",
         "juego": resultado.get("juego_actual"),
-        "content": resultado.get("respuesta") or "(sin respuesta)",
+        'content': resultado.get('respuesta') or tr('(sin respuesta)', '(no answer)'),
         "galeria_swu": resultado.get("galeria_swu") or [],
         "aclaraciones_swu": [
             {"codigo": c["codigo_ref"], "idioma": n["idioma"], "texto": n["texto"]}
@@ -550,8 +561,9 @@ def procesar_resultado(resultado):
         "texto_audio": resultado.get("texto_audio"),
     }
     mensajes = [*st.session_state.mensajes, nuevo_mensaje]
-    guardar_historial(st.session_state.thread_id, mensajes, adjuntos=adjuntos)
+    guardar_historial(st.session_state.thread_id, mensajes, titulo=resultado.get('titulo_jc'), adjuntos=adjuntos)
     st.session_state.mensajes = mensajes
+    st.session_state.jc_nuevo = (st.session_state.thread_id, len(mensajes) - 1)
 
 
 def reanudar(decision):
@@ -571,12 +583,12 @@ def titulo_desde(texto, hay_imagenes, hay_audio):
     titulo = (texto or "").replace("\n", " ").strip()
 
     if not titulo:
-        titulo = "Consulta con imagen" if hay_imagenes else "Nota de voz"
+        titulo = tr('Consulta con imagen', 'Image question') if hay_imagenes else tr('Nota de voz', 'Voice message')
 
     return titulo[:55] + "..." if len(titulo) > 55 else titulo
 
 
-def preparar_turno(texto, imagenes, audio):
+def preparar_turno(texto, imagenes, audio, permiso=None):
     """
     Guarda la pregunta del usuario (y sus adjuntos) y devuelve la entrada del
     grafo. La conversación entra en el catálogo con este primer mensaje.
@@ -611,10 +623,20 @@ def preparar_turno(texto, imagenes, audio):
     }
     mensajes = [*st.session_state.mensajes, nuevo_mensaje]
 
+    titulo = None
+    if era_borrador:
+        if texto and permiso and not permiso[2]:
+            from titulos_jc import resumir
+            token = ctl.activo.set(permiso)
+            try:
+                titulo = resumir(texto, idioma.get())
+            finally:
+                ctl.activo.reset(token)
+        titulo = titulo or titulo_desde(texto, bool(rutas_imagenes), bool(ruta_audio))
     guardar_historial(
         thread_id,
         mensajes,
-        titulo=titulo_desde(texto, bool(rutas_imagenes), bool(ruta_audio)) if era_borrador else None,
+        titulo=titulo,
         adjuntos=adjuntos,
     )
     st.session_state.mensajes = mensajes
@@ -668,15 +690,15 @@ def etiqueta_grupo(iso):
     try:
         dias = (date.today() - datetime.fromisoformat(iso).date()).days
     except (TypeError, ValueError):
-        return "Anteriores"
+        return tr('Anteriores', 'Earlier')
 
     if dias <= 0:
-        return "Hoy"
+        return tr('Hoy', 'Today')
     if dias == 1:
-        return "Ayer"
+        return tr('Ayer', 'Yesterday')
     if dias <= 7:
-        return "Últimos 7 días"
-    return "Anteriores"
+        return tr('Últimos 7 días', 'Last 7 days')
+    return tr('Anteriores', 'Earlier')
 
 
 def fila_conversacion(conversacion, activa):
@@ -685,19 +707,18 @@ def fila_conversacion(conversacion, activa):
 
     if st.session_state.confirmar_borrado_id == thread_id:
         with st.container(border=True):
-            st.markdown("**¿Eliminar esta conversación?**")
+            st.markdown(tr('**¿Eliminar esta conversación?**', '**Delete this conversation?**'))
             st.caption(
-                f"«{escapar_markdown(titulo)}». Se borrarán sus mensajes, "
-                "imágenes, audios y memoria."
+                f'«{escapar_markdown(titulo)}». ' + tr('Se borrarán sus mensajes, imágenes, audios y memoria.', 'Messages, images, audio and memory will be deleted.')
             )
 
             col_si, col_no = st.columns(2)
             col_si.button(
-                "Eliminar", key=f"si_borrar_{thread_id}", type="primary",
+                tr('Eliminar', 'Delete'), key=f"si_borrar_{thread_id}", type="primary",
                 on_click=eliminar_y_navegar, args=(thread_id,), **ANCHO_COMPLETO,
             )
             col_no.button(
-                "Cancelar", key=f"no_borrar_{thread_id}",
+                tr('Cancelar', 'Cancel'), key=f"no_borrar_{thread_id}",
                 on_click=cancelar_borrado, **ANCHO_COMPLETO,
             )
         return
@@ -716,13 +737,13 @@ def fila_conversacion(conversacion, activa):
     )
     col_borrar.button(
         "", icon=":material/delete_outline:", key=f"borrar_{thread_id}", type="tertiary",
-        help="Eliminar conversación", on_click=pedir_borrado, args=(thread_id,),
+        help=tr('Eliminar conversación', 'Delete conversation'), on_click=pedir_borrado, args=(thread_id,),
     )
 
 
 with historial_lateral:
     st.button(
-        "Nueva conversación",
+        tr('Nueva conversación', 'New conversation'),
         key="nueva_conversacion",
         type="primary",
         icon=":material/add:",
@@ -749,28 +770,31 @@ with historial_lateral.container(key="lista_jc"):
         fila_conversacion(conversacion, activa=conversacion["thread_id"] == activo)
 
     if not catalogo:
-        st.caption("Todavía no hay conversaciones guardadas.")
+        st.caption(tr('Todavía no hay conversaciones guardadas.', 'No saved conversations yet.'))
 
 with st.sidebar:
-    with st.expander("Ajustes", icon=":material/tune:"):
+    ajustes, idioma_col = st.columns([3, 1])
+    with idioma_col:
+        selector(st)
+    with ajustes.expander(tr('Ajustes', 'Settings'), icon=":material/tune:"):
         if ADMIN:
             st.toggle(
-                "Responder también por voz",
+                tr('Responder también por voz', 'Also reply by voice'),
                 key="quiere_voz",
-                help="Genera un audio de máximo 3 frases con la respuesta.",
+                help=tr('Genera un audio de máximo 3 frases con la respuesta.', 'Generate an audio reply of up to three sentences.'),
             )
-        st.caption(panel_tcg.AVISO)
-        st.caption("Identificador del hilo")
+        st.caption(panel_tcg.aviso())
+        st.caption(tr('Identificador del hilo', 'Thread ID'))
         st.code(st.session_state.thread_id, language=None)
-        st.caption("Cada conversación tiene su propia memoria.")
-        st.caption(f"Versión de la aplicación · {version()}")
+        st.caption(tr('Cada conversación tiene su propia memoria.', 'Each conversation has its own memory.'))
+        st.caption(tr('Versión de la aplicación', 'App version') + f' · {version()}')
 
     if os.getenv('APP_AUTH_MODE', 'local').strip().lower() == 'oidc':
         with st.container(key="cuenta_jc"):
             perfil, salir = st.columns([5, 1], vertical_alignment="center")
             with perfil:
                 marca.cuenta(st, ADMIN)
-            if salir.button("", help="Cerrar sesión", key="cerrar_sesion", type="tertiary", icon=":material/logout:"):
+            if salir.button("", help=tr('Cerrar sesión', 'Sign out'), key="cerrar_sesion", type="tertiary", icon=":material/logout:"):
                 st.logout()
 
 
@@ -790,7 +814,7 @@ if ADMIN and "accept_audio" in PARAMETROS_CHAT_INPUT:
     opciones_entrada["accept_audio"] = True
 
 valor_chat = st.chat_input(
-    "Pregunta sobre reglas, cartas o torneos…",
+    tr('Pregunta sobre reglas, cartas o torneos…', 'Ask about rules, cards or tournaments…'),
     **opciones_entrada,
 )
 
@@ -807,7 +831,7 @@ if entrada_usuario is not None:
     texto, imagenes, audio = entrada_usuario
 
     if st.session_state.pendiente:
-        st.toast("Resuelve primero la confirmación pendiente.", icon="⚠️")
+        st.toast(tr('Resuelve primero la confirmación pendiente.', 'Please respond to the pending confirmation first.'), icon='⚠️')
     elif texto.strip() or imagenes or audio:
         from router_mixto import decidir_por_reglas
         try:
@@ -816,7 +840,7 @@ if entrada_usuario is not None:
             estatica = not (audio or imagenes or ADMIN) and bool(
                 (decidir_por_reglas(texto,['star_wars_unlimited']) or {}).get('solo_ficha'))
             autorizacion = ctl.iniciar(PROPIETARIO,len(imagenes),bool(audio),not estatica,estatica)
-            entrada_grafo = preparar_turno(texto, imagenes, audio)
+            entrada_grafo = preparar_turno(texto, imagenes, audio, autorizacion)
         except ctl.Limite as error:
             st.warning(str(error))
 
@@ -841,35 +865,33 @@ titulo_actual = next(
 
 conversacion_vacia = not st.session_state.mensajes
 
-if conversacion_vacia:
-    st.markdown('<div class="tcg-kicker">Centro de consultas</div>', unsafe_allow_html=True)
-    st.markdown("# ¿Qué duda tienes?")
-    st.markdown(
-        '<p class="tcg-subtitle">Consulta reglas y banlists de tus juegos de cartas, '
-        'con las fuentes a mano.</p>', unsafe_allow_html=True,
-    )
+# El mismo hueco se vacía antes de invocar el grafo, también al pulsar un ejemplo.
+inicio_jc = st.components.v2.component(
+    'inicio_jc', html='<span hidden></span>', js=(marca.ASSETS / 'inicio_jc.js').read_text('utf8'))
+bienvenida = st.empty()
+if conversacion_vacia and not st.session_state.pendiente and entrada_grafo is None:
+    with bienvenida.container(key='bienvenida_jc'):
+        st.html('<div class="jc-saludo">' + marca.mascota('saludo') +
+                tr('<h2>¡Hola! Soy JC, tu árbitro de TCGs.</h2>'
+                '<p>Consulta reglas de juego, interacciones entre cartas y su legalidad. '
+                'Las normas de torneo solo están disponibles para Star Wars: Unlimited.</p>'
+                '<small>Elige un ejemplo o escribe tu propia pregunta en el cuadro inferior.</small></div>',
+                   '<h2>Hi! I’m JC, your TCG judge.</h2><p>Ask about gameplay rules, card interactions and legality. Tournament rules are available only for Star Wars: Unlimited.</p><small>Pick an example or type your question in the box below.</small></div>'))
+        for i, sugerencia in enumerate(SUGERENCIAS):
+            st.button(
+                sugerencia, icon=":material/chat:",
+                key=f"sugerencia_{i}",
+                on_click=usar_sugerencia,
+                args=(sugerencia,),
+                **ANCHO_COMPLETO,
+            )
+
+        st.html(tr('<p class="jc-ayuda">En Star Wars: Unlimited, prueba a escribir parte del nombre '
+                'de la carta, su colección o su código. Adjuntar una imagen es opcional.</p>', '<p class="jc-ayuda">For Star Wars: Unlimited, try part of a card name, its set or its code. Images are optional.</p>'))
+        inicio_jc(data={'hilo': st.session_state.thread_id}, key='subir_jc')
 else:
+    bienvenida.empty()
     marca.titulo(st, titulo_actual, st.session_state.mensajes)
-
-
-# ------------------------------------------------------------
-# PANTALLA DE BIENVENIDA
-# ------------------------------------------------------------
-
-if conversacion_vacia and not st.session_state.pendiente:
-    st.markdown("##### Empieza con una pregunta")
-
-    for i, sugerencia in enumerate(SUGERENCIAS):
-        st.button(
-            sugerencia, icon=":material/chat:",
-            key=f"sugerencia_{i}",
-            on_click=usar_sugerencia,
-            args=(sugerencia,),
-            **ANCHO_COMPLETO,
-        )
-
-    st.markdown('<p class="tcg-footnote">Adjunta imágenes de cartas. '
-                'La cobertura depende de los reglamentos disponibles.</p>', unsafe_allow_html=True)
 
 
 # ------------------------------------------------------------
@@ -907,7 +929,9 @@ def mostrar_adjunto_privado(contenido, tipo):
 def mostrar_mensaje(mensaje, indice):
     es_asistente = mensaje["role"] == "assistant"
 
-    with st.chat_message(mensaje["role"], avatar=marca.ICONO if es_asistente else None):
+    reciente = es_asistente and st.session_state.get('jc_nuevo') == (st.session_state.thread_id, indice)
+    avatar = marca.avatar(mensaje.get("content"), reciente) if es_asistente else None
+    with st.chat_message(mensaje["role"], avatar=avatar):
 
         cartas = mensaje.get("galeria_swu") if es_asistente else None
         contenido = mensaje.get("content") or ""
@@ -951,34 +975,34 @@ def mostrar_mensaje(mensaje, indice):
         # Información adicional de las respuestas del asistente
         notas = mensaje.get("aclaraciones_swu") or []
         if notas:
-            with st.expander(f"Aclaraciones de cartas ({len(notas)})"):
+            with st.expander(tr("Aclaraciones de cartas", "Card clarifications") + f" ({len(notas)})"):
                 for n in notas:
                     st.caption(f"{n['codigo']} · {n['idioma'].upper()}")
                     st.write(escapar_markdown(n['texto']))
 
         if mensaje.get("textos_imagenes"):
-            with st.expander("Descripción de las imágenes"):
+            with st.expander(tr('Descripción de las imágenes', 'Image descriptions')):
                 for i, texto in enumerate(mensaje["textos_imagenes"], start=1):
-                    st.markdown(f"**Imagen {i}**")
+                    st.markdown(f"**{tr('Imagen','Image')} {i}**")
                     st.write(texto)
 
         if mensaje.get("texto_audio"):
-            with st.expander("Transcripción del audio"):
+            with st.expander(tr('Transcripción del audio', 'Audio transcript')):
                 st.write(mensaje["texto_audio"])
 
         fuentes = mensaje.get("fuentes") or []
 
         if fuentes:
-            with st.expander(f"Fuentes consultadas ({len(fuentes)})", icon=":material/menu_book:"):
+            with st.expander(tr("Fuentes consultadas", "Sources") + f" ({len(fuentes)})", icon=":material/menu_book:"):
                 for fuente in fuentes:
                     if "documento" in fuente:
                         st.write(
                             f"📄 {fuente['documento']} "
-                            + (f"· § {fuente['referencia']} · pág. {fuente['paginas']}"
-                               if fuente.get('referencia') else f"(pág. {fuente['paginas']}, chunk {fuente['chunk']})")
+                            + (f"· § {fuente['referencia']} · {tr('pág.', 'p.')} {fuente['paginas']}"
+                               if fuente.get('referencia') else f"({tr('pág.','p.')} {fuente['paginas']}, chunk {fuente['chunk']})")
                         )
                     else:
-                        titulo = fuente.get("titulo") or "Fuente"
+                        titulo = fuente.get("titulo") or tr("Fuente", "Source")
                         url = fuente.get("url")
 
                         if url:
@@ -987,7 +1011,7 @@ def mostrar_mensaje(mensaje, indice):
                             st.write(titulo)
 
         if mensaje.get("ruta_resultado"):
-            st.info(f"Informe guardado en: {mensaje['ruta_resultado']}")
+            st.info(tr('Informe guardado en ', 'Report saved to ') + str(mensaje['ruta_resultado']))
 
         if mensaje.get("resumen_voz"):
             st.caption(mensaje["resumen_voz"])
@@ -999,6 +1023,7 @@ def mostrar_mensaje(mensaje, indice):
 
 for indice, mensaje in enumerate(st.session_state.mensajes):
     mostrar_mensaje(mensaje, indice)
+st.session_state.pop('jc_nuevo', None)
 
 
 # ------------------------------------------------------------
@@ -1008,7 +1033,7 @@ for indice, mensaje in enumerate(st.session_state.mensajes):
 if entrada_grafo is not None:
     cfg = {"configurable": {"thread_id": st.session_state.thread_id}}
 
-    with st.chat_message("assistant", avatar=marca.ICONO):
+    with st.container(key="turno_jc"):
         with st.container():
             try:
                 procesar_resultado(invocar(entrada_grafo, cfg, autorizacion))
@@ -1017,10 +1042,10 @@ if entrada_grafo is not None:
                 if isinstance(error, (psycopg.OperationalError, psycopg.InterfaceError,
                                       psycopg2.OperationalError, psycopg2.InterfaceError,
                                       PoolTimeout)):
-                    mensaje_error = ('Se ha interrumpido la conexión con la base de datos. '
-                                     'Espera unos segundos e inténtalo de nuevo.')
+                    mensaje_error = tr('Se ha interrumpido la conexión con la base de datos. '
+                                     'Espera unos segundos e inténtalo de nuevo.', 'Database connection interrupted. Try again in a few seconds.')
                 else:
-                    mensaje_error = str(error) if isinstance(error, ctl.Limite) else "No se pudo completar la consulta."
+                    mensaje_error = str(error) if isinstance(error, ctl.Limite) else tr('No se pudo completar la consulta.', 'Unable to complete your request.')
                 st.session_state.mensajes.append({
                     "role": "assistant",
                     "content": mensaje_error,
@@ -1044,10 +1069,10 @@ def pie_legal():
     st.markdown(
         '<footer class="tcg-footnote" style="border-top:1px solid #34394d;padding:.4rem 0;'
         'margin-top:.25rem;text-align:center;line-height:1.35">'
-        'Star Wars © &amp; ™ Lucasfilm Ltd. (Disney). Star Wars™: Unlimited es un juego de '
+         + tr('Star Wars © &amp; ™ Lucasfilm Ltd. (Disney). Star Wars™: Unlimited es un juego de '
         'Fantasy Flight Games (FFG). Las imágenes, ilustraciones y marcas pertenecen a '
         'sus respectivos titulares. Este asistente es independiente y no está afiliado, '
-        'patrocinado ni avalado por Disney, Lucasfilm o FFG.</footer>',
+        'patrocinado ni avalado por Disney, Lucasfilm o FFG.</footer>', 'Star Wars © &amp; ™ Lucasfilm Ltd. (Disney). Star Wars™: Unlimited is a Fantasy Flight Games (FFG) game. All artwork and trademarks belong to their owners. This independent assistant is not affiliated with, sponsored or endorsed by Disney, Lucasfilm or FFG.</footer>'),
         unsafe_allow_html=True,
     )
 
@@ -1055,7 +1080,7 @@ def pie_legal():
 if st.session_state.pendiente:
     peticion = st.session_state.pendiente
 
-    with st.chat_message("assistant", avatar=marca.ICONO):
+    with st.chat_message("assistant", avatar=marca.GESTOS["duda"]):
         if peticion.get('tipo') == 'elegir_swu':
             st.markdown('**' + escapar_markdown(peticion['mensaje']) + '**')
             prefijo = f"swu_{st.session_state.thread_id}_{peticion['pos']}_"
@@ -1068,7 +1093,7 @@ if st.session_state.pendiente:
                     for opcion in peticion['opciones']:
                         if st.button(opcion['etiqueta'], key=prefijo + opcion['codigo'], **ANCHO_COMPLETO):
                             eleccion = opcion['codigo']
-                if st.button('Ninguna de estas · Cancelar', key=prefijo + 'cancelar'):
+                if st.button(tr('Ninguna de estas · Cancelar', 'None of these · Cancel'), key=prefijo + 'cancelar'):
                     eleccion = 'cancelar'
             if eleccion:
                 try:
@@ -1076,42 +1101,41 @@ if st.session_state.pendiente:
                     if eleccion != 'cancelar':
                         # Sustituir todo el bloque de opciones por una única línea.
                         # Otro contenedor conservaría botones obsoletos hasta el rerun.
-                        selector.caption(f'Carta seleccionada · {eleccion}')
+                        marca.progreso(selector, tr('Carta seleccionada','Selected card') + f' · {eleccion}', 'celebracion')
                         seguir_seleccion(data={'turno':turno}, key='progreso_swu')
                     reanudar(eleccion)
                     if eleccion != 'cancelar':
                         st.session_state.seguir_swu = (st.session_state.thread_id, turno)
                     st.rerun()
                 except Exception:
-                    st.error('No he podido retomar la consulta. Vuelve a abrir la conversación.')
+                    st.error(tr('No he podido retomar la consulta. Vuelve a abrir la conversación.', 'Could not resume. Reopen this conversation.'))
         elif peticion.get('tipo') == 'aclarar_mesa':
             st.write(peticion['mensaje'])
             with st.form('aclarar_' + st.session_state.thread_id):
-                dato = st.text_input('Dato de la mesa', max_chars=350)
-                continuar = st.form_submit_button('Continuar', type='primary')
-                cancelar = st.form_submit_button('Cancelar')
+                dato = st.text_input(tr('Dato de la mesa','Board detail'), max_chars=350)
+                continuar = st.form_submit_button(tr('Continuar','Continue'), type='primary')
+                cancelar = st.form_submit_button(tr('Cancelar', 'Cancel'))
             if cancelar or (continuar and dato.strip()):
                 reanudar('cancelar' if cancelar else dato.strip())
                 st.rerun()
         else:
-            st.warning(peticion.get("mensaje", "Se necesita una confirmación."))
+            st.warning(peticion.get("mensaje", tr('Se necesita una confirmación.', 'Confirmation required.')))
 
             col_si, col_no = st.columns(2)
 
-            if col_si.button("Sí, continuar", type="primary", **ANCHO_COMPLETO):
+            if col_si.button(tr('Sí, continuar', 'Yes, continue'), type="primary", **ANCHO_COMPLETO):
                 try:
-                    with st.spinner("Procesando la investigación…"):
-                        reanudar("s")
+                    reanudar("s")
                     st.rerun()
                 except Exception as error:
-                    st.error(f"Error al reanudar el grafo: {error}")
+                    st.error(tr('No se pudo reanudar la conversación.', 'Unable to resume the conversation.'))
 
-            if col_no.button("No, cancelar", **ANCHO_COMPLETO):
+            if col_no.button(tr('No, cancelar', 'No, cancel'), **ANCHO_COMPLETO):
                 try:
                     reanudar("n")
                     st.rerun()
                 except Exception as error:
-                    st.error(f"Error al reanudar el grafo: {error}")
+                    st.error(tr('No se pudo reanudar la conversación.', 'Unable to resume the conversation.'))
 
 pie_legal()
 

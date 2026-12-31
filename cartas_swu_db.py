@@ -11,6 +11,7 @@ from psycopg.rows import dict_row
 import config
 from caras_swu import proyectar
 from codigos_swu import separar_referencia
+from colecciones_swu import filtros, coleccion as resolver_coleccion
 from imagenes_swu import imagenes
 
 MAX_CARTAS = 12
@@ -34,8 +35,15 @@ def _referencia(valor, pos):
     else:
         identificador, nombre = separar_referencia(texto, admitir_nuevos=True)
         ref['codigo'] = identificador or None
+        if not identificador:
+            nombre, serie, tipo = filtros(nombre)
+            if serie:
+                ref.update(serie=serie, clase=_tipo(tipo))
         if nombre or not identificador:
             ref['clave'] = _clave(nombre)
+            # «Vader» como nombre aislado no incluye posesivos como Vader's First Legion.
+            if ref.get('serie') and ref['clave'] == 'vader':
+                ref['clave'] = 'darthvader'
             if not ref['clave'] or (not identificador and len(ref['clave']) < 2):
                 raise ValueError('Indica al menos dos letras o números.')
     return ref
@@ -67,8 +75,8 @@ def _conexion():
 # Los títulos se buscan en ambos idiomas. Los códigos nunca se buscan por subcadena.
 _BUSCAR = """
 WITH refs AS (
-    SELECT r.pos,r.codigo,coalesce(r.uid,x.carta_id) AS uid,r.clave
-    FROM jsonb_to_recordset(%s::jsonb) AS r(pos int, codigo text, uid uuid, clave text)
+    SELECT r.pos,r.codigo,coalesce(r.uid,x.carta_id) AS uid,r.clave,r.serie,r.clase
+    FROM jsonb_to_recordset(%s::jsonb) AS r(pos int, codigo text, uid uuid, clave text, serie text, clase text)
     LEFT JOIN public.swu_referencia x ON x.codigo=r.codigo
 ), nombres AS MATERIALIZED (
     SELECT carta_id,
@@ -95,6 +103,13 @@ WITH refs AS (
     SELECT r.pos, n.carta_id, bool_or(r.clave IN (n.titulo, n.titulo || n.sub))
     FROM refs r JOIN nombres n ON r.codigo IS NULL AND strpos(n.titulo || n.sub, r.clave) > 0
     GROUP BY r.pos, n.carta_id
+), filtrados AS (
+    SELECT a.* FROM aciertos a JOIN refs r USING(pos)
+    JOIN public.swu_carta c ON c.carta_id=a.carta_id
+    WHERE c.tipo=coalesce(%s::text,c.tipo) AND (r.clase IS NULL OR c.tipo=r.clase)
+      AND (r.serie IS NULL OR split_part(c.codigo_ref,'-',1)=r.serie OR EXISTS (
+        SELECT 1 FROM public.swu_referencia z WHERE z.carta_id=a.carta_id
+          AND split_part(z.codigo,'-',1)=r.serie))
 ), ordenados AS (
     SELECT a.pos,a.exacta,c.carta_id::text,c.codigo_ref,c.tipo,c.coste,
            en.imagen_anverso_url AS frente_en, en.imagen_reverso_url AS dorso_en,
@@ -103,13 +118,12 @@ WITH refs AS (
            CASE WHEN t.nombre IS NULL THEN en.subtitulo ELSE t.subtitulo END AS subtitulo,
            count(*) OVER (PARTITION BY a.pos) AS total,
            row_number() OVER (PARTITION BY a.pos ORDER BY a.exacta DESC,c.codigo_ref) AS fila
-    FROM aciertos a JOIN public.swu_carta c USING(carta_id)
+    FROM filtrados a JOIN public.swu_carta c USING(carta_id)
     JOIN public.swu_texto en ON en.carta_id=c.carta_id AND en.idioma='en'
     LEFT JOIN public.swu_texto es ON es.carta_id=c.carta_id AND es.idioma='es'
     LEFT JOIN public.swu_texto t ON t.carta_id=c.carta_id AND t.idioma=%s
-    WHERE c.tipo=coalesce(%s::text,c.tipo)
-      AND (NOT %s OR a.exacta OR NOT EXISTS (
-          SELECT 1 FROM aciertos x WHERE x.pos=a.pos AND x.exacta))
+    WHERE (NOT %s OR a.exacta OR NOT EXISTS (
+          SELECT 1 FROM filtrados x WHERE x.pos=a.pos AND x.exacta))
 )
 SELECT * FROM ordenados WHERE fila<=%s ORDER BY pos,fila
 """
@@ -133,7 +147,7 @@ FROM public.swu_carta c WHERE c.carta_id=ANY(%s::uuid[])
 
 def _resolver(conn, refs, idioma, tipo=None, limite=8, preferir_exactas=False):
     grupos = [[] for _ in refs]
-    for fila in conn.execute(_BUSCAR, (json.dumps(refs), idioma, tipo, preferir_exactas, limite)):
+    for fila in conn.execute(_BUSCAR, (json.dumps(refs), tipo, idioma, preferir_exactas, limite)):
         grupos[fila['pos']].append(fila)
     resultados = []
     for ref, grupo in zip(refs, grupos, strict=True):
@@ -196,7 +210,7 @@ def _ficha(fila, idioma, detalle):
     return proyectar(ficha)
 
 
-def fichas_con_errata():
+def fichas_con_errata(idioma='es'):
     """Una lectura para la galería, incluidas notas sin cambio de texto impreso."""
     with _conexion() as conn:
         ids = [r['id'] for r in conn.execute("""
@@ -205,13 +219,20 @@ def fichas_con_errata():
               AND (vigente_hasta IS NULL OR vigente_hasta>=current_date)
             UNION SELECT carta_id FROM public.swu_texto WHERE correcciones <> '{}'::jsonb
         """)]
-        return [_ficha(f, 'es', 'ficha') for f in conn.execute(_FICHAS, (False, ids))] if ids else []
+        return [_ficha(f, idioma, 'ficha') for f in conn.execute(_FICHAS, (False, ids))] if ids else []
 
 
-def buscar(consulta, idioma='es', tipo=None, limite=8):
+def buscar(consulta, idioma='es', tipo=None, limite=8, coleccion=None):
     if idioma not in ('es', 'en') or type(limite) is not int or not 1 <= limite <= 12:
         raise ValueError('Usa es o en y un límite de 1 a 12.')
     ref, filtro = _referencia(consulta, 0), _tipo(tipo)
+    if coleccion:
+        serie = resolver_coleccion(coleccion)
+        if ref.get('serie', serie) != serie:
+            raise ValueError('Colecciones contradictorias.')
+        ref['serie'] = serie
+        if ref.get('clave') == 'vader':
+            ref['clave'] = 'darthvader'
     with _conexion() as conn:
         return _resolver(conn, [ref], idioma, filtro, limite)[0]
 

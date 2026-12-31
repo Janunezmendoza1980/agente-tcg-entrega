@@ -4,6 +4,7 @@ export default function ({parentElement, data, setTriggerValue}) {
     if (grid.firma === firma) return;
     grid.firma = firma;
     grid.replaceChildren();
+    const en = data.idioma === 'en';
     grid.classList.toggle('individual', data.cartas.length === 1);
     grid.classList.toggle('pareja', data.cartas.length === 2);
     const crear = (padre, tag, clase, texto) => {
@@ -33,41 +34,41 @@ export default function ({parentElement, data, setTriggerValue}) {
             ampliada.alt = mini.alt;
             dialogo.showModal();
         });
-        marco.setAttribute('aria-label', 'Ampliar ' + carta.etiqueta);
+        marco.setAttribute('aria-label', (en ? 'Zoom ' : 'Ampliar ') + carta.etiqueta);
         marco.disabled = true;
-        const estado = crear(marco, 'span', 'estado', 'Cargando…');
-        crear(marco, 'span', 'zoom', 'Ampliar');
+        const estado = crear(marco, 'span', 'estado', (en ? 'Loading…' : 'Cargando…'));
+        crear(marco, 'span', 'zoom', (en ? 'Zoom' : 'Ampliar'));
         const pie = crear(item, 'div', 'pie');
         crear(pie, 'span', 'codigo', carta.codigo);
         const idioma = crear(pie, 'span', 'idioma');
         if (data.cartas.length > 1 || data.elegir) {
             crear(item, 'div', 'nombre', carta.nombre);
             if (carta.subtitulo) crear(item, 'div', 'sub', carta.subtitulo);
-            crear(item, 'div', 'datos', [carta.tipo, carta.coste != null ? 'Coste ' + carta.coste : ''].filter(Boolean).join(' · '));
+            crear(item, 'div', 'datos', [carta.tipo, carta.coste != null ? (en ? 'Cost ' : 'Coste ') + carta.coste : ''].filter(Boolean).join(' · '));
         }
         if (carta.erratas?.length) {
             const detalle = crear(item, 'details', 'aviso');
-            crear(detalle, 'summary', '', 'Ver erratas');
+            crear(detalle, 'summary', '', (en ? 'Show errata' : 'Ver erratas'));
             for (const [zona, texto] of carta.erratas) {
                 crear(detalle, 'strong', '', zona);
                 crear(detalle, 'div', 'correccion', texto);
             }
         } else if (carta.corregida && !carta.erratas) {
-            crear(item, 'div', 'aviso', 'Hay erratas. Texto temporalmente no disponible.');
+            crear(item, 'div', 'aviso', (en ? 'Errata temporarily unavailable.' : 'Hay erratas. Texto temporalmente no disponible.'));
         }
         const acciones = crear(item, 'div', 'acciones');
         const dialogo = crear(item, 'dialog', 'visor');
         dialogo.setAttribute('aria-label', carta.etiqueta);
         const cabecera = crear(dialogo, 'div', 'cabecera');
         crear(cabecera, 'strong', 'titulo', carta.etiqueta);
-        boton(cabecera, 'cerrar', 'Cerrar', () => dialogo.close());
+        boton(cabecera, 'cerrar', (en ? 'Close' : 'Cerrar'), () => dialogo.close());
         const ampliada = crear(dialogo, 'img', 'grande');
         ampliada.referrerPolicy = 'no-referrer';
         dialogo.onclick = e => { if (e.target === dialogo) dialogo.close(); };
         let mini;
         function mostrar() {
             const cara = caras[indice];
-            const idiomas = ['es', 'en'].filter(l => valida(imagenes[cara]?.[l]));
+            const idiomas = (en ? ['en','es'] : ['es', 'en']).filter(l => valida(imagenes[cara]?.[l]));
             const anterior = mini;
             mini = crear(marco, 'img', 'mini');
             anterior?.remove();
@@ -78,14 +79,14 @@ export default function ({parentElement, data, setTriggerValue}) {
             actual.decoding = 'async';
             marco.disabled = true;
             estado.hidden = false;
-            estado.textContent = 'Cargando…';
+            estado.textContent = (en ? 'Loading…' : 'Cargando…');
             idioma.textContent = '';
             const intentar = () => {
                 if (actual !== mini) return;
                 const lang = idiomas.shift();
                 if (!lang) {
                     actual.hidden = true;
-                    estado.textContent = 'Imagen no disponible';
+                    estado.textContent = (en ? 'Image unavailable' : 'Imagen no disponible');
                     if (dialogo.open) dialogo.close();
                     return;
                 }
@@ -93,7 +94,7 @@ export default function ({parentElement, data, setTriggerValue}) {
                     if (actual !== mini) return;
                     estado.hidden = true;
                     marco.disabled = false;
-                    idioma.textContent = (cara === 'reverso' ? 'Reverso · ' : '') + lang.toUpperCase();
+                    idioma.textContent = (cara === 'reverso' ? (en ? 'Back · ' : 'Reverso · ') : '') + lang.toUpperCase();
                     if (dialogo.open) {
                         ampliada.src = actual.src;
                         ampliada.alt = actual.alt;
@@ -106,18 +107,18 @@ export default function ({parentElement, data, setTriggerValue}) {
         }
         if (caras.length > 1) {
             const voltear = () => { indice = 1 - indice; mostrar(); };
-            boton(acciones, 'voltear', 'Voltear', voltear);
-            boton(cabecera, 'voltear', 'Voltear', voltear);
+            boton(acciones, 'voltear', (en ? 'Flip' : 'Voltear'), voltear);
+            boton(cabecera, 'voltear', (en ? 'Flip' : 'Voltear'), voltear);
         }
         if (data.elegir) {
-            boton(acciones, 'elegir', 'Elegir', () => {
+            boton(acciones, 'elegir', (en ? 'Choose' : 'Elegir'), () => {
                 grid.querySelectorAll('.elegir').forEach(b => { b.disabled = true; });
                 const aviso = crear(grid, 'div', 'continuando', 'Consultando ' + carta.etiqueta + '…');
                 aviso.setAttribute('role', 'status');
                 aviso.scrollIntoView({block: 'center', behavior: 'instant'});
                 setTriggerValue('eleccion', carta.codigo);
             })
-                .setAttribute('aria-label', 'Elegir ' + carta.etiqueta);
+                .setAttribute('aria-label', (en ? 'Choose ' : 'Elegir ') + carta.etiqueta);
         }
         mostrar();
     }

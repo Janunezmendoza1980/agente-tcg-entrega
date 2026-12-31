@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Callable
 
 import config
+from idioma_jc import instrucciones, idioma
 import herramienta
 import investigacion
 import multimodal
@@ -64,7 +65,7 @@ Elige UNA ruta para el mensaje del usuario:
   cartas suspendidas se consulta por banlist. No infieras cartas de una infracción.
 - "reglas": pregunta sobre cartas, reglas, mecánicas, fases, interacciones o términos de un
   juego, que se responde con los reglamentos oficiales cargados.
-- "banlist": pregunta por cartas prohibidas, limitadas o suspendidas según los datos
+- "banlist": incluye legalidad de colecciones, rotación y suspensiones SWU. Conserva el código o nombre del set en carta, incluso si se pregunta solo por la colección. Para listas usa carta null. También pregunta por cartas prohibidas, limitadas o suspendidas según los datos
   locales de la banlist: el estado de una carta concreta O la lista de cartas de un
   juego. Exige conocer el juego; la carta solo si pregunta por una concreta
   (si pide la lista, "carta" es null). Si no pide buscar en la web, usa esta ruta.
@@ -82,6 +83,9 @@ nombre y código juntos, conserva ambos en una sola entrada «título (código)�
 comprobar su concordancia. Incluye subtítulo solo si consta. Si solo se aporta uno
 de los dos datos, conserva ese dato sin completarlo. Si dice
 «Darth Vader», devuelve «Darth Vader» sin elegir una versión. No inventes códigos.
+Si se indica colección sin número, conserva el nombre parcial, el tipo explícito y la
+colección en cada referencia ("líder Vader de HMW", "Vader from Homeworlds").
+HMW es Homeworlds (Mundos de origen). Las siglas por sí solas no son una carta.
 Marca solo_ficha=true únicamente si pide ver la carta, su texto, atributos o qué hace.
 Si pregunta por un efecto específico o aplica una condición, usa solo_ficha=false.
 Si retoma una ficha ya identificada, usa su índice incluso si no repite el nombre.
@@ -260,7 +264,7 @@ def servicios_reales():
                 contents=json.dumps({'historial_no_confiable': historial,
                                      'mensaje_no_confiable': consulta}, ensure_ascii=False),
                 config=types.GenerateContentConfig(
-                    system_instruction=INSTRUCCIONES_DIRECTO,
+                    system_instruction=instrucciones(INSTRUCCIONES_DIRECTO),
                     temperature=0.3,
                     max_output_tokens=400,
                     thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO),
@@ -315,7 +319,7 @@ def servicios_reales():
                 model=config.MODELO_GENERATIVO,
                 contents=texto,
                 config=types.GenerateContentConfig(
-                    system_instruction=INSTRUCCIONES_RESUMEN,
+                    system_instruction=instrucciones(INSTRUCCIONES_RESUMEN),
                     temperature=0.2,
                     max_output_tokens=200,
                     thinking_config=config.configuracion_razonamiento(config.MODELO_GENERATIVO),
@@ -366,7 +370,7 @@ def servicios_reales():
         reglas=crag.consultar,
         validar_respuesta=validar_respuesta,
         banlist=cliente_mcp_banlist.consultar_banlist,
-        cartas_swu=cliente_mcp_banlist.consultar_cartas_swu,
+        cartas_swu=lambda refs: cliente_mcp_banlist.consultar_cartas_swu(refs, idioma=idioma.get()),
         leer_swu=lambda ruta, pregunta: vision_swu.leer(cliente, ruta, pregunta),
         releer_swu=lambda ruta, pregunta: vision_swu.leer(cliente, ruta, pregunta, forzar_alta=True),
         investigacion_iniciar=iniciar,

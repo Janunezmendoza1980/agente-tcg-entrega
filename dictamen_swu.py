@@ -125,6 +125,8 @@ def calcular(operacion, numeros, exigidos=(), aportados=()):
 
 
 def pedir(cliente, tipo, instrucciones, datos, esquema, limite):
+    from idioma_jc import instrucciones as traducir
+    instrucciones = traducir(instrucciones)
     validacion = tipo=='Validación SWU'
     progreso({'Validación SWU':'Verificando la respuesta', 'Corrección SWU':'Revisando la respuesta'}.get(
         tipo, 'Preparando la respuesta'))

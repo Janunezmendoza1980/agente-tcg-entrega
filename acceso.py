@@ -1,4 +1,5 @@
 """Acceso OIDC local y federado."""
+from idioma_jc import tr, selector
 import hmac
 import hashlib
 import os
@@ -71,31 +72,15 @@ def google(usuario, emisor):
 
 
 def privacidad(st):
-    st.title('Privacidad · JudgeCall')
-    st.write('JudgeCall es un proyecto independiente de Jose Antonio Núñez Mendoza. '
-             'Resuelve dudas sobre reglamentos, cartas y eventos. Contacto y solicitudes de datos '
-             'en asistentereglastcg@gmail.com.')
-    st.subheader('Acceso con Google')
-    st.write('Google comunica datos básicos de identidad, perfil y correo a Amazon Cognito. '
-             'Usamos un identificador de cuenta para aislar tus conversaciones y el correo o alias '
-             'para gestionar acceso, soporte y cuotas. No pedimos acceso a mensajes de Gmail, '
-             'contactos ni archivos. No vendemos tus datos ni los usamos para publicidad.')
-    st.subheader('Qué guardamos y con quién lo compartimos')
-    st.write('AWS aloja la aplicación y gestiona la sesión mediante cookies. En Neon guardamos '
-             'el perfil, mensajes, adjuntos, memoria y datos de consumo. Solo el administrador '
-             'tiene audio. El panel de administración muestra cuentas, permisos y estadísticas '
-             'de uso. Las consultas que requieren IA envían el contenido necesario a Google '
-             'Vertex AI. Las ilustraciones del catálogo pueden solicitarse a un CDN externo. '
-             'Las trazas de Langfuse están deshabilitadas para usuarios y colaboradores.')
-    st.subheader('Conservación y control')
-    st.write('El historial se conserva hasta que lo borres con la papelera o solicites la baja. '
-             'Borrar un hilo elimina mensajes, adjuntos y memoria de ese hilo de la base activa. '
-             'Los registros de actividad y cuotas se guardan por separado hasta su depuración. '
-             'Pueden quedar copias de seguridad durante la retención del proveedor. Para acceder, '
-             'rectificar o solicitar el borrado de tus datos escribe desde el correo registrado. '
-             'Revocar la conexión de Google no borra el historial almacenado.')
-    st.markdown('[Gestionar conexiones de Google](https://myaccount.google.com/connections) · '
-                '[Volver al asistente](/)')
+    st.title(tr('Privacidad · JudgeCall', 'Privacy · JudgeCall'))
+    st.write(tr('JudgeCall es un proyecto independiente de Jose Antonio Núñez Mendoza. Resuelve dudas sobre reglamentos, cartas y eventos. Contacto y solicitudes de datos en asistentereglastcg@gmail.com.', 'JudgeCall is an independent project by Jose Antonio Núñez Mendoza for questions about cards, rules and events. Contact and data requests: asistentereglastcg@gmail.com.'))
+    st.subheader(tr('Acceso con Google', 'Sign in with Google'))
+    st.write(tr('Google comunica datos básicos de identidad, perfil y correo a Amazon Cognito. Usamos un identificador de cuenta para aislar tus conversaciones y el correo o alias para gestionar acceso, soporte y cuotas. No pedimos acceso a mensajes de Gmail, contactos ni archivos. No vendemos tus datos ni los usamos para publicidad.', 'Google shares basic identity, profile and email information with Amazon Cognito. An account ID isolates conversations. Email or alias is used for access, support and quotas. We do not request Gmail messages, contacts or files, sell your data or use it for advertising.'))
+    st.subheader(tr('Qué guardamos y con quién lo compartimos', 'Storage and sharing'))
+    st.write(tr('AWS aloja la aplicación y gestiona la sesión mediante cookies. En Neon guardamos el perfil, mensajes, adjuntos, memoria y datos de consumo. Solo el administrador tiene audio. El panel de administración muestra cuentas, permisos y estadísticas de uso. Las consultas que requieren IA envían el contenido necesario a Google Vertex AI. Las ilustraciones del catálogo pueden solicitarse a un CDN externo. Las trazas de Langfuse están deshabilitadas para usuarios y colaboradores.', 'AWS hosts the app and manages sessions with cookies. Neon stores your profile, messages, attachments, memory and usage. Only admins have audio. Admins see accounts, permissions and usage statistics. AI questions send necessary content to Google Vertex AI. Card art may load from an external CDN. Langfuse tracing is disabled for users and collaborators.'))
+    st.subheader(tr('Conservación y control', 'Retention and control'))
+    st.write(tr('El historial se conserva hasta que lo borres con la papelera o solicites la baja. Borrar un hilo elimina mensajes, adjuntos y memoria de ese hilo de la base activa. Los registros de actividad y cuotas se guardan por separado hasta su depuración. Pueden quedar copias de seguridad durante la retención del proveedor. Para acceder, rectificar o solicitar el borrado de tus datos escribe desde el correo registrado. Revocar la conexión de Google no borra el historial almacenado.', 'History is retained until you delete it or request account closure. Deleting a thread removes its messages, attachments and memory from the active database. Activity and quota records are retained separately until cleanup. Provider backups may persist. Email us from your registered address to access, correct or delete your data. Revoking Google access does not delete history.'))
+    st.markdown(tr('[Gestionar conexiones de Google](https://myaccount.google.com/connections) · [Volver al asistente](/)', '[Manage Google connections](https://myaccount.google.com/connections) · [Back to JudgeCall](/?lang=en)'))
 
 
 def proteger_interfaz(st):
@@ -123,21 +108,23 @@ def proteger_interfaz(st):
         st.stop()
     sujetos = [sujeto] + [x.strip() for x in os.getenv('APP_OIDC_SUBJECTS', '').split(',') if x.strip()]
     if not any(autorizar_identidad(st.user, emisor, permitido) for permitido in sujetos) and not google(st.user, emisor):
-        st.error('Esta cuenta no tiene acceso a la aplicación.')
-        if st.button('Cerrar sesión'):
+        st.error(tr('Esta cuenta no tiene acceso a la aplicación.', 'This account does not have access.'))
+        if st.button(tr('Cerrar sesión', 'Sign out')):
             st.logout()
         st.stop()
     return clave_propietario(st.user.get('iss'), st.user.get('sub'))
 
 
 def inicio(st):
-    st.title('Inicia sesión')
-    st.write('Resuelve dudas sobre cartas, reglas y torneos. Retoma tus conversaciones desde cualquier dispositivo.')
+    selector(st)
+    from marca_judgecall import mascota
+    st.markdown('<div class="jc-saludo">' + mascota('parpadeo') + '</div>', unsafe_allow_html=True)
+    st.title(tr('Inicia sesión', 'Sign in'))
+    st.write(tr('Resuelve dudas sobre cartas, reglas y torneos de Star Wars: Unlimited. Retoma tus conversaciones desde cualquier dispositivo.', 'Ask about cards, rules and Star Wars: Unlimited tournaments. Resume your chats on any device.'))
     if 'google' in st.secrets['auth']:
-        if st.button('Continuar con Google', type='primary', width='stretch'):
+        if st.button(tr('Continuar con Google', 'Continue with Google'), type='primary', width='stretch'):
             st.login('google')
-    if st.button('Acceder con usuario y contraseña', width='stretch'):
+    if st.button(tr('Acceder con usuario y contraseña', 'Sign in with username and password'), width='stretch'):
         st.login()
-    st.caption('Usamos tu identidad y correo para proteger el historial y gestionar las cuotas. '
-               'Si ya tienes cuenta, usa el mismo método de acceso para recuperar tus conversaciones.')
-    st.markdown('[Política de privacidad](/?privacidad=1) · [Soporte](mailto:asistentereglastcg@gmail.com)')
+    st.caption(tr('Usamos tu identidad y correo para proteger el historial y gestionar las cuotas. Si ya tienes cuenta, usa el mismo método de acceso para recuperar tus conversaciones.', 'We use your identity and email to protect your history and manage quotas. Use the same sign-in method to keep your history.'))
+    st.markdown(tr('[Política de privacidad](/?privacidad=1) · [Soporte](mailto:asistentereglastcg@gmail.com)', '[Privacy policy](/?privacidad=1&lang=en) · [Support](mailto:asistentereglastcg@gmail.com)'))

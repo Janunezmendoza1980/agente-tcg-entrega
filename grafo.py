@@ -46,6 +46,7 @@ from seguridad_prompt import MENSAJE_BLOQUEO, MARCA_HISTORIAL, intento_inyeccion
 from contexto_cartas import cartas_anteriores, cartas_actuales
 from latencia import progreso
 from router_mixto import normalizar, mecanica_swu
+from idioma_jc import tr
 
 AFIRMATIVOS = {"s", "si", "sí", "y", "yes", "ok", "vale"}
 INVESTIGACION_NO_DISPONIBLE = (
@@ -233,7 +234,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             return {}
         dato = interrupt({'tipo':'aclarar_mesa','mensaje':estado['aclaracion_mesa']})
         if not isinstance(dato,str) or not dato.strip() or len(dato)>350 or dato=='cancelar':
-            return {'respuesta':'Consulta cancelada.'}
+            return {'respuesta':tr('Consulta cancelada.', 'Question canceled.')}
         if intento_inyeccion(dato):
             return {'bloqueado_seguridad':True,'error':MENSAJE_BLOQUEO,'respuesta':MENSAJE_BLOQUEO}
         if pide_estrategia(dato):
@@ -386,8 +387,8 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
     def aclarar(estado):
         if estado.get('origen_router') == 'error_tecnico':
-            return {'respuesta':'El servicio de clasificación no responde. Vuelve a intentarlo en unos segundos.'}
-        return {"respuesta": "No he podido determinar cómo atender tu consulta. ¿Puedes reformularla e indicar el juego?"}
+            return {'respuesta':tr('El servicio de clasificación no responde. Vuelve a intentarlo en unos segundos.', 'The routing service is unavailable. Try again shortly.')}
+        return {"respuesta": tr('No he podido determinar cómo atender tu consulta. ¿Puedes reformularla e indicar el juego?', 'Please rephrase your question and specify the game.')}
 
     def reglas(estado):
         from clientes import error_transitorio
@@ -397,21 +398,20 @@ def construir_grafo(s: Servicios, checkpointer=None):
         except Exception as error:
             if not (error_transitorio(error) or isinstance(error, (psycopg2.OperationalError, psycopg2.InterfaceError))):
                 raise
-            mensaje = 'No se ha podido completar la consulta por un problema técnico. Vuelve a intentarlo.'
+            mensaje = tr('No se ha podido completar la consulta por un problema técnico. Vuelve a intentarlo.', 'A technical issue prevented an answer. Please try again.')
             return {'respuesta':mensaje, 'error':mensaje}
 
     def juego_organizado(estado):
         if estado['ambito_evento'] == 'preguntar':
-            return dict(respuesta='¿De qué juego es el evento? Para Star Wars Unlimited puedes responder «SWU».')
+            return dict(respuesta=tr('¿De qué juego es el evento? Para Star Wars Unlimited puedes responder «SWU».', 'Which game is the event for? For Star Wars Unlimited, enter “SWU”.'))
         if not s.eventos_swu:
-            return dict(respuesta='No tengo disponibles las normas de juego organizado de SWU.')
+            return dict(respuesta=tr('No tengo disponibles las normas de juego organizado de SWU.', 'SWU organized play rules are unavailable.'))
         try:
             res = s.eventos_swu(estado['consulta_resuelta'], estado['ambito_evento'])
         except Exception as exc:
             import logging
             logging.getLogger(__name__).warning('Juego organizado no disponible (%s)', type(exc).__name__)
-            return dict(respuesta='No he podido consultar las normas de juego organizado de SWU. '
-                                  'Vuelve a intentarlo o consulta al juez del evento.', error='consulta_eventos')
+            return dict(respuesta=tr('No he podido consultar las normas de juego organizado de SWU. Vuelve a intentarlo o consulta al juez del evento.', 'Unable to check SWU organized play rules. Please try again.'), error='consulta_eventos')
         return dict(respuesta=res.respuesta,fuentes=res.fuentes,fragmentos_validacion=res.fragmentos,
                     requiere_validacion=res.estado=='suficiente')
 
@@ -434,7 +434,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             try:
                 decision = s.contextualizar(pregunta, actuales, anteriores)
                 if decision['aclaracion']:
-                    return {'respuesta': 'No tengo claro a qué carta o versión te refieres. ¿Puedes indicar su nombre o volver a adjuntar la imagen?',
+                    return {'respuesta': tr('No tengo claro a qué carta o versión te refieres. ¿Puedes indicar su nombre o volver a adjuntar la imagen?', 'Which card or version do you mean? Provide its name or attach the image again.'),
                             'contexto_cartas': [], 'consulta_resuelta': ''}
                 por_id = {c['id']:c for c in anteriores}
                 ids = decision['ids']
@@ -443,11 +443,11 @@ def construir_grafo(s: Servicios, checkpointer=None):
                 seleccion = [por_id[i] for i in ids]
                 busqueda = decision['consulta_busqueda']
             except Exception:
-                return {'respuesta': 'No he podido determinar con seguridad qué cartas anteriores necesitas. Indica sus nombres o vuelve a adjuntar las imágenes.',
+                return {'respuesta': tr('No he podido determinar con seguridad qué cartas anteriores necesitas. Indica sus nombres o vuelve a adjuntar las imágenes.', 'Please name the previous cards or attach the images again.'),
                         'contexto_cartas': [], 'consulta_resuelta': ''}
         referencia = re.search(r'\b(?:ese|esa|esos|esas)\s+\w+|\b(?:carta|unidad|piloto|nave)\s+(?:anterior|de antes)\b', pregunta, re.I)
         if referencia and not actuales and not seleccion and not catalogo:
-            return {'respuesta': 'No tengo claro a qué carta o versión te refieres. ¿Puedes indicar su nombre o volver a adjuntar la imagen?',
+            return {'respuesta': tr('No tengo claro a qué carta o versión te refieres. ¿Puedes indicar su nombre o volver a adjuntar la imagen?', 'Which card or version do you mean? Provide its name or attach the image again.'),
                     'contexto_cartas': [], 'consulta_resuelta': ''}
         cartas = actuales + seleccion + catalogo
         if cartas:
@@ -476,13 +476,14 @@ def construir_grafo(s: Servicios, checkpointer=None):
         respuesta = res.respuesta
 
         if res.estado == "insuficiente":
+            respuesta = tr(respuesta, "The available rules do not provide enough evidence for an answer.")
             if investigacion_disponible():
-                respuesta += (
+                respuesta += tr(
                     " Si quieres, pídeme que lo investigue en la web: es una "
-                    "investigación real, tarda varios minutos y consume presupuesto."
+                    "investigación real, tarda varios minutos y consume presupuesto.", " You can request web research. It takes several minutes and consumes budget."
                 )
             else:
-                respuesta += " La investigación web está desactivada para controlar los costes."
+                respuesta += tr(" La investigación web está desactivada para controlar los costes.", " Web research is disabled for cost control.")
 
         return {
             "respuesta": respuesta,
@@ -513,8 +514,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
                     avisos = estado.get('advertencias_reglas') or []
                     return {'respuesta':texto + ('\n\n'+' '.join(avisos) if avisos else ''),
                             'validacion_respuesta':verificacion, 'fragmentos_validacion':[], 'control_swu':None}
-                return {'respuesta':'No he podido verificar la conclusión con las fuentes disponibles. '
-                        '¿Puedes precisar la interacción o el estado de la partida?',
+                return {'respuesta':tr('No he podido verificar la conclusión con las fuentes disponibles. ¿Puedes precisar la interacción o el estado de la partida?', 'I could not verify the conclusion against the available sources. Can you clarify the interaction or board state?'),
                         'validacion_respuesta':'no_respaldada', 'fuentes':[], 'fragmentos_validacion':[],
                         'control_swu':None}
             evidencias_cartas = [{'fuente': {'tipo': 'catalogo_swu' if c['origen'] == 'catalogo_swu' else 'imagen_usuario',
@@ -531,12 +531,10 @@ def construir_grafo(s: Servicios, checkpointer=None):
         if respaldada:
             advertencias = estado.get('advertencias_reglas') or []
             return {"validacion_respuesta": estado_validacion, "fragmentos_validacion": [],
-                    "respuesta": estado.get('respuesta', '') + ('\n\n' + ' '.join(advertencias) if advertencias else '')}
-        mensaje = ("No he podido completar la validación por un problema técnico. "
-                   "Espera unos segundos y vuelve a intentarlo."
-                   if estado_validacion == "error" else
-                   "No he podido verificar la respuesta con los fragmentos del reglamento. "
-                   "Reformula la pregunta o consulta la fuente original.")
+                    'respuesta': estado.get('respuesta', '') + ('\n\n' + ' '.join(advertencias) if advertencias else '')}
+        mensaje = (tr('No he podido completar la validación por un problema técnico. Espera unos segundos y vuelve a intentarlo.', 'A technical error interrupted verification. Please try again shortly.')
+                   if estado_validacion == 'error' else
+                   tr('No he podido verificar la respuesta con los fragmentos del reglamento. Reformula la pregunta o consulta la fuente original.', 'I could not verify the answer against the rules. Rephrase your question or consult the original source.'))
         return {
             "respuesta": mensaje,
             "fuentes": [],
@@ -545,6 +543,12 @@ def construir_grafo(s: Servicios, checkpointer=None):
         }
 
     def banlist(estado):
+        if estado['args_herramienta'].get('juego') == 'star_wars_unlimited' and re.search(
+                r'\b(?:20\d\d|pr[oó]xima|siguiente|despu[eé]s|antes|next|after|before|future|futura|rotar[aá]|tras la rotaci[oó]n)\b',
+                estado.get('consulta',''), re.I):
+            from legalidad_swu import FECHA, URL
+            return {'respuesta': tr('Solo puedo confirmar la situación de la fecha de consulta. No puedo extrapolarla a otra fecha.',
+                                    'I can only confirm the snapshot date. I cannot infer legality on another date.') + f' [FFG · {FECHA}]({URL})'}
         progreso('Consultando la lista de restricciones')
         try:
             return {
@@ -562,7 +566,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
                 )
             }
         except ErrorMCP:
-            return {"respuesta": "Ahora no puedo consultar la banlist. Inténtalo de nuevo más tarde."}
+            return {"respuesta": tr('Ahora no puedo consultar la banlist. Inténtalo de nuevo más tarde.', 'Card restrictions are unavailable. Try again later.')}
 
     def confirmar(estado):
         """Pausa el grafo y pide permiso humano antes de gastar."""
@@ -587,9 +591,9 @@ def construir_grafo(s: Servicios, checkpointer=None):
             {
                 "tipo": "confirmar_investigacion",
                 "mensaje": (
-                    "Esto lanza una investigación real con Gemini Deep Research: "
+                    tr("Esto lanza una investigación real con Gemini Deep Research: "
                     "puede tardar varios minutos y consume presupuesto. "
-                    "¿Continuar? (s/n)"
+                    "¿Continuar? (s/n)", "Gemini Deep Research may take several minutes and consumes budget. Continue?")
                 ),
             }
         )
@@ -599,7 +603,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
         return {
             "confirmado": False,
-            "respuesta": "De acuerdo, no lanzo la investigación.",
+            "respuesta": tr('De acuerdo, no lanzo la investigación.', 'Research canceled.'),
         }
 
     def iniciar_investigacion(estado):
@@ -739,12 +743,20 @@ def construir_grafo(s: Servicios, checkpointer=None):
             usuario_mensaje['mesa_swu']=True
         if imagenes and not estado.get('bloqueado_seguridad'):
             usuario_mensaje['imagenes_descritas'] = imagenes
+        respuesta = estado.get('respuesta', '')
+        if respuesta == MENSAJE_BLOQUEO:
+            respuesta = tr(respuesta, 'I can help with card rules, but cannot reveal or change internal instructions.')
+        elif respuesta == contexto_swu.ALCANCE:
+            respuesta = tr(respuesta, 'I can clarify legal actions, effect timing and damage. I do not recommend plays.')
+        elif respuesta == INVESTIGACION_NO_DISPONIBLE:
+            respuesta = tr(respuesta, 'Web research is disabled for cost control. I can check the available rules and restrictions.')
         return {
+            'respuesta': respuesta,
             "mensajes": [
                 usuario_mensaje,
                 {
                     "role": "assistant",
-                    "content": estado.get("respuesta", ""),
+                    "content": respuesta,
                 },
             ]
         }

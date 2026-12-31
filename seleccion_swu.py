@@ -1,4 +1,5 @@
 """Selección explícita de cartas antes de resolver una duda de SWU."""
+from idioma_jc import tr
 from langgraph.types import interrupt
 
 from cartas_swu_db import TIPOS
@@ -15,15 +16,15 @@ def titulo(c):
 
 
 def etiqueta(c):
-    partes = [titulo(c), TIPOS.get(c['tipo'], c['tipo'])]
+    partes = [titulo(c), tr(TIPOS.get(c['tipo'], c['tipo']), c['tipo'])]
     if c.get('coste') is not None:
-        partes.append(f"coste {c['coste']}")
+        partes.append(tr("coste ", "cost ") + str(c['coste']))
     return ' · '.join(partes + [c['codigo_ref']])
 
 
 def visual(c):
     return {'codigo': c['codigo_ref'], 'etiqueta': etiqueta(c), 'nombre': c['nombre'],
-            'subtitulo': c.get('subtitulo'), 'tipo': TIPOS.get(c['tipo'], c['tipo']),
+            'subtitulo': c.get('subtitulo'), 'tipo': tr(TIPOS.get(c['tipo'], c['tipo']), c['tipo']),
             'coste': c.get('coste'), 'imagenes': c.get('imagenes') or {},
             'corregida': any(z.get('corregido') for z in c.get('textos', {}).values())}
 
@@ -82,18 +83,18 @@ def buscar(estado, servicio, releer=None):
                                    consulta=estado['consulta'].replace(estado['textos_imagenes'][0], texto))
                     return {**cambios, **buscar({**estado, **cambios}, servicio)}
             if r['estado'] == 'incompatible':
-                return {'respuesta': f'El nombre y el código de «{ref}» no coinciden en el catálogo. '
-                                     '¿Puedes confirmar el título, el subtítulo o el código correcto?'}
+                return {'respuesta': tr(f'El nombre y el código de «{ref}» no coinciden en el catálogo. '
+                                     '¿Puedes confirmar el título, el subtítulo o el código correcto?', f'The name and code for “{ref}” do not match. Please confirm the title, subtitle or code.')}
             if r['estado'] == 'conflicto':
                 return {'respuesta':'Los datos que leo en la foto y la ficha recuperada no coinciden. '
                                     '¿Puedes confirmar el código, la cara y el subtítulo de la carta?'}
             if r['estado'] == 'sin_coincidencia':
                 if estado.get('textos_imagenes') and not estado.get('observadas_swu'):
                     continue
-                return {'respuesta': f'No he encontrado «{ref}» en el catálogo. '
-                                     'Indica el nombre y subtítulo o solicita transcribir el texto impreso.'}
+                return {'respuesta': tr(f'No he encontrado «{ref}» en el catálogo. '
+                                     'Indica el nombre y subtítulo o solicita transcribir el texto impreso.', f'No match for “{ref}”. Specify the name and subtitle or ask to transcribe the printed text.')}
     except ErrorMCP:
-        return {'respuesta': ERROR}
+        return {'respuesta': tr(ERROR, 'The Star Wars Unlimited inventory is unavailable. Try again shortly.')}
     return {'lote_swu': lote}
 
 
@@ -109,14 +110,14 @@ def elegir(estado, servicio):
             continue
         opciones = r['candidatas']
         ref = estado['referencias_swu'][pos]
-        mensaje = f'¿A qué carta te refieres con «{ref}»?'
+        mensaje = tr(f'¿A qué carta te refieres con «{ref}»?', f'Which card do you mean by “{ref}”?')
         if len(opciones) < r['total']:
             mensaje += f" Se muestran {len(opciones)} de {r['total']}. Si falta, precisa el nombre."
         while True:
             respuesta = interrupt({'tipo': 'elegir_swu', 'mensaje': mensaje, 'pos': pos,
                                     'opciones': [visual(c) for c in opciones]})
             if respuesta in ('0', 'cancelar'):
-                return {'respuesta': 'Consulta cancelada. Puedes indicar el nombre completo o el código de la carta.',
+                return {'respuesta': tr('Consulta cancelada. Puedes indicar el nombre completo o el código de la carta.', 'Question canceled. Enter the full name or card code.'),
                         'lote_swu': {}}
             elegida = next((c for i, c in enumerate(opciones, 1)
                             if respuesta in (str(i), c['codigo_ref'])), None)
@@ -130,9 +131,9 @@ def elegir(estado, servicio):
         try:
             fichas.update(servicio(faltan)['fichas'])
         except ErrorMCP:
-            return {'respuesta': ERROR, 'lote_swu': {}}
+            return {'respuesta': tr(ERROR, 'The Star Wars Unlimited inventory is unavailable. Try again shortly.'), 'lote_swu': {}}
     if any(uid not in fichas for uid in ids):
-        return {'respuesta': ERROR, 'lote_swu': {}}
+        return {'respuesta': tr(ERROR, 'The Star Wars Unlimited inventory is unavailable. Try again shortly.'), 'lote_swu': {}}
     elegidas = [fichas[uid] for uid in dict.fromkeys(ids)]
     # Mantener las rutas de imágenes fuera de las evidencias del modelo y del validador.
     cambios = {'copias_swu':guardar(estado, ids, fichas),
@@ -153,22 +154,23 @@ def fuentes(cartas):
 
 def formatear(c):
     partes = ['**' + etiqueta(c) + '**']
-    valores = [f"{nombre} {c[k]}" for k, nombre in
+    valores = [f"{tr(nombre, {'fuerza':'Power','vida':'HP','fuerza_mejora':'Upgrade power','vida_mejora':'Upgrade HP'}[k])} {c[k]}" for k, nombre in
                [('fuerza','Fuerza'), ('vida','Vida'), ('fuerza_mejora','Fuerza de mejora'),
                 ('vida_mejora','Vida de mejora')] if c.get(k) is not None]
     if not c.get('caras'):
-        valores += [f'{ASPECTOS.get(nombre, nombre)} ×{cantidad}' for nombre, cantidad in c['aspectos'].items()]
+        valores += [f'{tr(ASPECTOS.get(nombre, nombre), nombre)} ×{cantidad}' for nombre, cantidad in c['aspectos'].items()]
     if valores:
         partes.append(' · '.join(valores))
     for lado, cara in c.get('caras', {}).items():
         iconos = cara['aspectos']
-        texto = ('aspectos sin verificar' if iconos is None else
-                 ' + '.join(ASPECTOS.get(a,a) for a in iconos) or 'sin aspectos')
-        partes.append(f"{lado.capitalize()} · {cara['nombre']} · {texto}")
+        texto = (tr('aspectos sin verificar','unverified aspects') if iconos is None else
+                 ' + '.join(tr(ASPECTOS.get(a,a),a) for a in iconos) or tr('sin aspectos','no aspects'))
+        partes.append(f"{tr(lado.capitalize(), 'Front' if lado=='anverso' else 'Back')} · {cara['nombre']} · {texto}")
     for k, zona in c['textos'].items():
         nombre = {'anverso':'Anverso', 'reverso':'Reverso', 'despliegue':'Despliegue',
                   'accion_epica':'Acción épica o pilotaje'}[k]
-        aviso = ' · corregido' if zona['corregido'] else ''
+        nombre = tr(nombre, {'anverso':'Front','reverso':'Back','despliegue':'Deploy','accion_epica':'Epic action or piloting'}[k])
+        aviso = tr(' · corregido',' · corrected') if zona['corregido'] else ''
         partes.append(f"**{nombre}{aviso}**  \n{zona['texto']}")
     for nota in c['notas']:
         if nota.get('zona') == 'terminologia':

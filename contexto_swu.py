@@ -44,6 +44,7 @@ def resolver(estado, decision, previas):
     if not refs and not explicitas and decision.get('carta'):
         explicitas = [decision['carta']]
     pregunta = normalizar((estado.get('pregunta') or '')+' '+(estado.get('texto_audio') or ''))
+    from colecciones_swu import recuperar_filtro
     for nombre in explicitas:
         clave = normalizar(nombre)
         if not clave or clave in [normalizar(r) for r in refs]:
@@ -52,7 +53,7 @@ def resolver(estado, decision, previas):
                 c.get('nombre','')+' '+c.get('subtitulo','')+' '+c.get('previa',{}).get('titulo',''))
                 for c in copias)):
             continue
-        refs.append(nombre)
+        refs.append(recuperar_filtro(nombre, estado.get('pregunta') or estado.get('texto_audio') or ''))
         copias.append({})
     if len(refs)>12:
         return {'ruta':'error','respuesta':'Acota la duda a un máximo de doce cartas por consulta.'}

@@ -90,6 +90,12 @@ def consultar_banlist(args):
 
 def formatear_banlist(resultado):
     """Los formatos enumerados no implican legalidad en los demás."""
+    from idioma_jc import idioma
+    if idioma.get() == 'en':
+        from legalidad_swu import english
+        return english(resultado)
+    if resultado.get("dictamen_swu"):
+        return resultado["dictamen_swu"]
     aviso = "Selección parcial; consulta la fuente oficial para confirmar su vigencia."
     if resultado.get('ambigua'):
         return f"La carta «{resultado['carta']}» es ambigua; indica su código: " + ', '.join(resultado['candidatas']) + '. ' + aviso

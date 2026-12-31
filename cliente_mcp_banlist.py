@@ -133,10 +133,10 @@ def listar_juegos():
     return llamar('listar_juegos_banlist')['juegos']
 
 
-def buscar_cartas_swu(consulta, idioma='es', tipo=None, limite=8):
+def buscar_cartas_swu(consulta, idioma='es', tipo=None, limite=8, coleccion=None):
     with observacion('mcp_buscar_cartas_swu', 'tool') as span:
         datos = llamar('buscar_cartas_swu', dict(consulta=consulta, idioma=idioma,
-                                                tipo=tipo, limite=limite))
+                                                tipo=tipo, limite=limite, **({'coleccion': coleccion} if coleccion else {})))
         actualizar(span, metadata={'estado': datos['estado'], 'total': datos['total']})
         return datos
 
