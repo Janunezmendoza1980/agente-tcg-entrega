@@ -5,7 +5,7 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent / 'assets'
 ICONO = str(ASSETS / 'judgecall-icono.png')
-BANNER = str(ASSETS / 'judgecall-banner.png')
+BANNER = b64encode((ASSETS / 'judgecall-banner.png').read_bytes()).decode('ascii')
 LEMA = 'JudgeCall · Tus dudas sobre TCGs, carta por carta.'
 BUHO = b64encode((ASSETS / 'judgecall-buho.png').read_bytes()).decode('ascii')
 ESTILO = (ASSETS / 'judgecall.css').read_text(encoding='utf8')
@@ -13,7 +13,13 @@ ESTILO = (ASSETS / 'judgecall.css').read_text(encoding='utf8')
 
 def cabecera(st):
     with st.container(key='cabecera_tcg'):
-        st.image(BANNER, width='stretch', alt=LEMA)
+        # Una sola ilustración para las tres capas.
+        st.html(f"""
+        <div class="jc-velocidad" role="img" aria-label="{LEMA}"
+             style="--jc-art:url(data:image/png;base64,{BANNER})">
+          <div class="jc-art"><i></i><b></b><em></em><span></span></div>
+        </div>
+        """)
 
 
 def lateral(st):

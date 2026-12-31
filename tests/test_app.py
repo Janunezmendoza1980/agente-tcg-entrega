@@ -85,11 +85,17 @@ def escribir(at, texto):
 
 
 def test_cabecera_se_mantiene_y_no_duplica_el_borrador(entorno):
+    def comprobar_cabecera():
+        cabeceras = [e.proto.body for e in at.get('html') if 'class="jc-velocidad"' in e.proto.body]
+        assert len(cabeceras) == 1
+        assert 'role="img" aria-label="JudgeCall' in cabeceras[0]
+        assert 'data:image/png;base64,' in cabeceras[0]
+
     at = entorno.abrir()
-    assert len(at.get('image')) == 1
+    comprobar_cabecera()
     assert not any(b.key == 'abrir_borrador' for b in at.button)
     escribir(at, 'Pregunta de prueba')
-    assert len(at.get('image')) == 1
+    comprobar_cabecera()
     assert not any(b.key == 'abrir_borrador' for b in at.button)
 
 
