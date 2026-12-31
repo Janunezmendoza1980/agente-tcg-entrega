@@ -13,12 +13,13 @@ ESTILO = (ASSETS / 'judgecall.css').read_text(encoding='utf8')
 
 
 def cabecera(st):
+    lema = tr(LEMA, 'JudgeCall · Your TCG questions, answered card by card.')
     with st.container(key='cabecera_tcg'):
         # Una sola ilustración para las tres capas.
         st.html(f"""
-        <div class="jc-velocidad" role="img" aria-label="{tr(LEMA, 'JudgeCall · Your TCG questions, answered card by card.')}"
+        <div class="jc-velocidad" role="img" aria-label="{lema}"
              style="--jc-art:url(data:image/png;base64,{BANNER})">
-          <div class="jc-art"><i></i><b></b><em></em>{tr('', '<strong>Your TCG questions, answered card by card.</strong>')}<span></span></div>
+          <div class="jc-art"><i></i><b></b><em></em><strong>{lema.partition(' · ')[2]}</strong><span></span></div>
         </div>
         """)
 
