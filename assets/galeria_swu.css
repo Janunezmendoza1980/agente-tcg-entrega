@@ -44,8 +44,8 @@ button:focus-visible { outline:3px solid #50deef; outline-offset:2px; }
 @media(max-width:550px){.coleccion:not(.individual) {grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
   .carta {padding:7px} .nombre {font-size:14px} .acciones button {flex-basis:100%} .individual {margin-inline:auto}}
 
-.coleccion.enlaces {display:flex;flex-direction:column;gap:4px;max-width:none;margin:0}
+.coleccion.enlaces {display:flex;flex-flow:row wrap;gap:2px 18px;max-width:none;margin:0;font-size:13px}
 .enlaces .carta {padding:0;background:none;border:0}
-.referencia {background:none;border:0;text-align:left;padding:5px 2px;color:#50deef;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.referencia {background:none;border:0;text-align:left;padding:3px 1px;color:#61baff;font-weight:400;text-decoration:underline;text-underline-offset:3px}
 .referencia:hover,.referencia:focus-visible {color:#ff8949;background:none}
 .referencia:disabled {color:#bdc7dc;text-decoration:none}

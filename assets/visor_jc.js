@@ -43,11 +43,11 @@ export default function ({parentElement,data}) {
     i=n; const x=items[i]; body.replaceChildren();
     prev.disabled=i===0;next.disabled=i===items.length-1;
     count.textContent=[i+1,items.length].join(t(' de ',' of '));
-    add(body,'div','meta',x.doc+(x.version?' · v'+x.version:'')+t(' · pág. ',' · p. ')+x.pagina);
+    add(body,'div','meta',x.doc+t(' · pág. ',' · p. ')+x.pagina);
     add(body,'h2','',x.ref?'§ '+x.ref:t('Fragmento ','Excerpt ')+(i+1));
     if(x.ruta)add(body,'p','route',x.ruta);
     const tools=add(body,'div','tools');
-    const quote=add(body,'blockquote','',x.texto);
+    const quote=add(body,'blockquote','',x.sub?x.texto:(x.contexto||x.texto));
     quote.lang='en';
     const status=add(body,'small','',t('Texto original','Original text'));
     let translated='', active=false;
@@ -70,11 +70,11 @@ export default function ({parentElement,data}) {
       });
     }
     if(x.es && !en)tools.lastElementChild.click();
-    const related=items.map((y,j)=>({y,j})).filter(({y,j})=>j!==i&&y.doc===x.doc);
+    const related=items.map((y,j)=>({y,j})).filter(({y,j})=>j!==i&&y.original===x.original&&y.revision===x.revision&&y.version===x.version);
     if(x.contexto||related.length){
       const ctx=add(body,'details','');
       add(ctx,'summary','',t('Ver contexto','Show context'));
-      if(x.contexto){
+      if(x.contexto && x.sub){
         const full=add(ctx,'p','context');
         const index=x.contexto.indexOf(x.texto);
         full.append(x.contexto.slice(0,index));
@@ -103,9 +103,19 @@ export default function ({parentElement,data}) {
     chat.jcClick=e=>{
       const a=e.target.closest('a');
       if(!a || !a.hash.startsWith(data.prefijo))return;
-      const n=Number(a.hash.slice(data.prefijo.length));
-      if(!Number.isInteger(n) || !items[n])return;
-      e.preventDefault();e.stopPropagation();opener=a;show(n);
+      const ids=a.hash.slice(data.prefijo.length).split(',').map(Number);
+      if(!ids.every(n=>Number.isInteger(n)&&items[n]))return;
+      e.preventDefault();e.stopPropagation();opener=a;
+      if(ids.length===1){show(ids[0]);return}
+      body.replaceChildren();
+      add(body,'h2','',t('Reglas de esta página','Rules on this page'));
+      for(const n of ids){
+        const x=items[n];
+        button(body,(x.ref?'§ '+x.ref:x.doc)+' · '+x.texto.slice(0,90)+'…',()=>show(n),'related');
+      }
+      prev.disabled=next.disabled=true;
+      count.textContent=a.textContent;
+      d.showModal();close.focus({preventScroll:true});
     };
     chat.addEventListener('click',chat.jcClick,true);
   }

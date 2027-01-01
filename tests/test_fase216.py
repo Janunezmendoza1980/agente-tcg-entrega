@@ -78,7 +78,8 @@ def test_fuentes_unificadas():
     assert agrupar([fuente,regla,regla],[carta,carta])==([carta],[],[regla],[])
     for texto in ('«Each player shuffles their deck»','“regla 5.2.1”','§ 5.2.1',
                   'SWH_Comp_Rules_v9_0, pág. 22 · § 5.2.1'):
-        assert enlazar(texto,[regla],'abc')==f'[{texto}](#jc-regla-abc-0)'
+        label = '§ 5.2.1' if texto.startswith('SWH_') else texto
+        assert enlazar(texto,[regla],'abc')==f'[{label}](#jc-regla-abc-0)'
     for texto in ('§ 5.2.10','§ 5.2.1.a','“Data Vault”','[§ 5.2.1](https://example.org)'):
         assert enlazar(texto,[regla],'abc')==texto
     assert enlazar('§ 5.2.1',[regla,dict(regla,paginas='23')],'abc')=='§ 5.2.1'

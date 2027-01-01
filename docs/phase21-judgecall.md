@@ -29,3 +29,9 @@ La consulta general agrupa las cartas por formato. El grafo solicita al catálog
 Se utiliza la última lista completa incorporada por formato. Premier y Eternal usan la instantánea del 31 de diciembre de 2026. Twin Suns usa la sección TR 9.3.1 de la guía 1.6 del 20 de noviembre de 2026. Las actualizaciones requieren incorporar nuevas fuentes. Una lista vacía posterior sustituye a la anterior solo para su formato.
 
 Se superaron 532 pruebas locales. En la reproducción en español e inglés con Neon y MCP, la consulta general devolvió cinco imágenes de Premier y una de Eternal. Data Vault resultó legal en Twin Suns y suspendida en Eternal. Se verificaron los enlaces del visor y la ampliación de imágenes en Edge con anchos de 390 y 1400 píxeles.
+
+## Fase 21.7 · Referencias compactas
+
+El visor reúne las referencias por documento, edición y regla. Enlaza la regla principal y sus apartados en una fila. Los fragmentos consecutivos de una misma regla se ordenan antes de separar los apartados. Las citas de varias páginas generan enlaces independientes. Si una página contiene varias reglas recuperadas, el visor ofrece las candidatas. La lógica se aplica al presentar el mensaje y conserva las fuentes y respuestas originales.
+
+Pruebas locales. Pasaron 535 pruebas. Para el caso de Darth Sion y Director Krennic se comprobaron los fragmentos de Neon de las reglas 8.11.1, 7.6.14 y 6.3.5. La continuación de la página 27 contiene el apartado e de 6.3.5. En una vista de prueba con Streamlit y Edge, los doce enlaces de reglas quedaron en tres filas. El índice de reglas midió 100 px de alto a 1400 px de ancho de pantalla y 107 px a 390 px, sin desbordamiento horizontal. También se probó una página con dos posibles destinos.
