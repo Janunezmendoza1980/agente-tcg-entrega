@@ -1,11 +1,11 @@
 .refs{font:14px/1.5 system-ui,sans-serif;color:#c1d0ea}
-.links,.tools,header,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.tools,header,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .label{margin-right:5px}
 button,a,summary{font:inherit;color:#40e4ff;cursor:pointer}
 button{background:transparent;border:none;border-radius:9px;padding:7px 10px}
 button:hover,a:hover,summary:hover{color:#fff2df;background:#213059}
 button:disabled{opacity:.4;cursor:default}
-.ref,.tools button{background:#121d3c;border:1px solid #293655}
+.tools button{background:#121d3c;border:1px solid #293655}
 .reader{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(460px,42vw);height:100dvh;max-height:100dvh;max-width:100%;border:0;border-left:1px solid #303d63;color:#fbfaff;background:#0b112b;box-shadow:-14px 0 52px #0005;font:16px/1.6 system-ui,sans-serif}
 .reader[open]{display:flex;flex-direction:column}
 .reader::backdrop{background:#02061935}

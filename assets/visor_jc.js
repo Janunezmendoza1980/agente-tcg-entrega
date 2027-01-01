@@ -1,4 +1,4 @@
-export default function ({parentElement,data,setTriggerValue}) {
+export default function ({parentElement,data}) {
   const root=parentElement.querySelector('.refs'), sig=JSON.stringify(data);
   if(root.sig===sig)return;
   root.querySelector('dialog')?.close();
@@ -12,8 +12,7 @@ export default function ({parentElement,data,setTriggerValue}) {
   function button(p,label,fn,cls=''){
     const b=add(p,'button',cls,label); b.type='button'; b.onclick=fn; return b;
   }
-  const nav=add(root,'div','links');
-  add(nav,'span','label',t('Reglas consultadas','Rules consulted'));
+
   const d=add(root,'dialog','reader');
   d.setAttribute('aria-label',t('Visor de reglas','Rule viewer'));
   const head=add(d,'header','');
@@ -53,13 +52,6 @@ export default function ({parentElement,data,setTriggerValue}) {
     const status=add(body,'small','',t('Texto original','Original text'));
     let translated='', active=false;
     const target=en?'en':'es', source=en?'es':'en';
-    if(!en && !x.es && data.ia){
-      const remote=button(tools,'Traducir con IA · 1 consulta',()=>{
-        remote.disabled=true;
-        d.close();
-        setTriggerValue('traducir',n);
-      });
-    }
     if(!en && (x.es || 'Translator' in window)){
       translated=x.es||'';
       const translate=button(tools,x.es?'Español':'Traducir en este dispositivo',async()=>{
@@ -71,7 +63,7 @@ export default function ({parentElement,data,setTriggerValue}) {
             const tr=await Translator.create({sourceLanguage:source,targetLanguage:target});
             try{translated=await tr.translate(x.texto)}finally{tr.destroy()}
           }
-          quote.textContent=translated;quote.lang='es'; status.textContent=x.es&&!x.automatica?'Traducción orientativa · no oficial':'Traducción automática no oficial';
+          quote.textContent=translated;quote.lang='es'; status.textContent=x.es?'Traducción orientativa · no oficial':'Traducción automática no oficial';
           translate.textContent=t('Ver original','View original');active=true;
         }catch{status.textContent=t('Traducción local no disponible. Se muestra el original.','Translation unavailable. Showing original.')}
         finally{translate.disabled=false}
@@ -104,9 +96,17 @@ export default function ({parentElement,data,setTriggerValue}) {
     }
     body.scrollTop=0;close.focus({preventScroll:true});
   }
-  items.forEach((x,n)=>{
-    const b=button(nav,'['+(n+1)+'] '+(x.ref?'§ '+x.ref:t('pág. ','p. ')+x.pagina),()=>{opener=b;show(n)},'ref');
-    b.title=x.doc+' · '+x.texto.slice(0,100);b.setAttribute('aria-haspopup','dialog');
-  });
-  if(Number.isInteger(data.abrir)&&items[data.abrir])show(data.abrir);
+  const host=root.getRootNode().host || root;
+  const chat=host.closest('[data-testid="stChatMessage"]') || host.parentElement;
+  if(chat && data.prefijo){
+    if(chat.jcClick)chat.removeEventListener('click',chat.jcClick,true);
+    chat.jcClick=e=>{
+      const a=e.target.closest('a');
+      if(!a || !a.hash.startsWith(data.prefijo))return;
+      const n=Number(a.hash.slice(data.prefijo.length));
+      if(!Number.isInteger(n) || !items[n])return;
+      e.preventDefault();e.stopPropagation();opener=a;show(n);
+    };
+    chat.addEventListener('click',chat.jcClick,true);
+  }
 }

@@ -320,7 +320,13 @@ def construir_grafo(s: Servicios, checkpointer=None):
         if estado.get('mesa_swu'):
             previas = []
         local = decidir_por_reglas(consulta, juegos)
-        if local and local.get('solo_ficha'):
+        if not local and estado.get('juego_actual') == seleccion_swu.JUEGO and not textos_imagenes:
+            # Reutilizar el reconocimiento del router cuando el hilo ya identifica el juego.
+            if re.search(r'(?i)\b(?:en|in) Twin Suns[? ]*$', consulta):
+                contextual = decidir_por_reglas('SWU, ' + consulta, juegos)
+                if contextual and contextual.get('ruta') == 'banlist':
+                    local = contextual
+        if local and (local.get('solo_ficha') or local.get('ruta') == 'banlist'):
             decision = local
         elif (not estado.get('mensajes') and not previas and not textos_imagenes
               and not estado.get('texto_audio') and eventos_swu.SWU in juegos
@@ -567,11 +573,29 @@ def construir_grafo(s: Servicios, checkpointer=None):
             fichas = estado.get("fichas_swu") or []
             if args["juego"] == seleccion_swu.JUEGO and fichas:
                 respuestas = []
+                fechas = {}
                 for ficha in fichas:
                     resultado = s.banlist(dict(args, carta=ficha["codigo_ref"]))
+                    fechas.update(resultado.get('fechas_swu', {}))
                     respuestas.append(seleccion_swu.titulo(ficha) + " · " + formatear_banlist(resultado))
-                return dict(respuesta="\n\n".join(respuestas), fuentes=seleccion_swu.fuentes(fichas))
-            return {"respuesta": formatear_banlist(s.banlist(args))}
+                fuentes = seleccion_swu.fuentes(fichas)
+                from legalidad_swu import FECHA_GUIA, TWIN
+                if fechas.get(TWIN) == FECHA_GUIA:
+                    fuentes.extend(eventos_swu.fuente_twin_suns())
+                return dict(respuesta="\n\n".join(respuestas), fuentes=fuentes)
+            resultado = s.banlist(args)
+            salida = {"respuesta": formatear_banlist(resultado)}
+            if args["juego"] == seleccion_swu.JUEGO:
+                from legalidad_swu import FECHA_GUIA, TWIN
+                if resultado.get('fechas_swu', {}).get(TWIN) == FECHA_GUIA:
+                    salida['fuentes'] = eventos_swu.fuente_twin_suns()
+                grupos = resultado.get('suspendidas_swu', {})
+                if grupos:
+                    galeria = seleccion_swu.galeria_suspensiones(grupos, s.cartas_swu)
+                    salida['galeria_swu'] = galeria
+                    if len(galeria) < sum(map(len, grupos.values())):
+                        salida['respuesta'] += tr('\n\nFaltan imágenes del catálogo.', '\n\nSome catalog images are unavailable.')
+            return salida
 
         except ValueError:
             return {

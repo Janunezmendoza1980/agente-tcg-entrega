@@ -43,3 +43,9 @@ button:focus-visible { outline:3px solid #50deef; outline-offset:2px; }
 .grande { display:block; margin:auto; width:min(84vw,82dvh); height:74dvh; max-width:100%; object-fit:contain; }
 @media(max-width:550px){.coleccion:not(.individual) {grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
   .carta {padding:7px} .nombre {font-size:14px} .acciones button {flex-basis:100%} .individual {margin-inline:auto}}
+
+.coleccion.enlaces {display:flex;flex-direction:column;gap:4px;max-width:none;margin:0}
+.enlaces .carta {padding:0;background:none;border:0}
+.referencia {background:none;border:0;text-align:left;padding:5px 2px;color:#50deef;font-weight:400;text-decoration:underline;text-underline-offset:3px}
+.referencia:hover,.referencia:focus-visible {color:#ff8949;background:none}
+.referencia:disabled {color:#bdc7dc;text-decoration:none}

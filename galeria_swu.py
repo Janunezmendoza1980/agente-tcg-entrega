@@ -77,16 +77,16 @@ def indice_erratas(idioma='es'):
     return {f['codigo_ref']: correcciones(f) for f in fichas_con_errata(idioma)}
 
 
-def galeria(cartas, clave, elegir=False):
+def galeria(cartas, clave, elegir=False, *, enlaces=False):
     eventos = {'on_eleccion_change': lambda: None} if elegir else {}
     try:
         from idioma_jc import idioma
-        indice = indice_erratas(idioma.get())
+        indice = {} if enlaces else indice_erratas(idioma.get())
         cartas = [dict(c, erratas=indice.get(c['codigo'], [])) for c in cartas]
     except RuntimeError:
         from idioma_jc import tr
         st.caption(tr('No se pudieron comprobar las erratas del catálogo.', 'Could not check catalog errata.'))
-    resultado = _galeria(data={'cartas': cartas, 'elegir': elegir, 'idioma': idioma.get()}, key=clave, **eventos)
+    resultado = _galeria(data={'cartas': cartas, 'elegir': elegir, 'enlaces': enlaces, 'idioma': idioma.get()}, key=clave, **eventos)
     if elegir and resultado.eleccion in {c['codigo'] for c in cartas}:
         return resultado.eleccion
     return None

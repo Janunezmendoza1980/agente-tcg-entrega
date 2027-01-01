@@ -940,10 +940,17 @@ def mostrar_mensaje(mensaje, indice):
         cartas = mensaje.get("galeria_swu") if es_asistente else None
         contenido = mensaje.get("content") or ""
         if es_asistente:
-            contenido = formato_respuesta_swu(contenido)
+            contenido = visor_jc.enlazar(formato_respuesta_swu(contenido), mensaje.get('fuentes') or [],
+                                           f"{st.session_state.thread_id}_{indice}")
         if cartas:
             clave = f"figuras_{st.session_state.thread_id}_{indice}"
-            if len(cartas) <= 2:
+            if cartas[0].get('formato_swu'):
+                st.markdown(contenido)
+                for formato in dict.fromkeys(c['formato_swu'] for c in cartas):
+                    grupo = [c for c in cartas if c['formato_swu'] == formato]
+                    st.markdown(f"**{formato} · {tr('Suspendidas', 'Suspended cards')} ({len(grupo)})**")
+                    galeria(grupo, clave + '_' + formato)
+            elif len(cartas) <= 2:
                 visual, texto = st.columns([1, 3] if len(cartas) == 1 else [2, 3])
                 with visual:
                     galeria(cartas, clave)
@@ -994,32 +1001,8 @@ def mostrar_mensaje(mensaje, indice):
             with st.expander(tr('Transcripción del audio', 'Audio transcript')):
                 st.write(mensaje["texto_audio"])
 
-        fuentes = mensaje.get("fuentes") or []
-
-        if fuentes:
-            visor_jc.mostrar(st, fuentes, f"{st.session_state.thread_id}_{indice}", visor_reglas, PROPIETARIO)
-            fuentes = [f for f in fuentes if not (f.get('documento') and f.get('extracto'))]
-        if fuentes:
-            with st.expander(tr("Fuentes consultadas", "Sources") + f" ({len(fuentes)})", icon=":material/menu_book:"):
-                for fuente in fuentes:
-                    if "documento" in fuente:
-                        st.write(
-                            f"📄 {fuente['documento']} "
-                            + (f"· § {fuente['referencia']} · {tr('pág.', 'p.')} {fuente['paginas']}"
-                               if fuente.get('referencia') else f"({tr('pág.','p.')} {fuente['paginas']}, chunk {fuente['chunk']})")
-                        )
-                    else:
-                        titulo = fuente.get("titulo") or tr("Fuente", "Source")
-                        url = fuente.get("url")
-
-                        if fuente.get("tipo") == "catalogo_swu" or any(
-                            host in str(url).lower() for host in ("api.swu-db.com", "api.swuapi.com", "/api/cards")
-                        ):
-                            st.text(tr("Catálogo SWU", "SWU catalog") + " · " + titulo)
-                        elif url:
-                            st.markdown(f"- [{titulo}]({url})")
-                        else:
-                            st.write(titulo)
+        visor_jc.fuentes_chat(st, mensaje.get("fuentes") or [], cartas or [],
+                              f"{st.session_state.thread_id}_{indice}", visor_reglas, galeria)
 
         if mensaje.get("ruta_resultado"):
             st.info(tr('Informe guardado en ', 'Report saved to ') + str(mensaje['ruta_resultado']))

@@ -195,3 +195,22 @@ def consultar(motor, pregunta, ambito):
         return insuficiente()
     texto = f"**{conclusion}**\n\n{r['explicacion'].strip()}\n\n{citas}"
     return ResultadoReglas('suficiente',juego=SWU,respuesta=texto,fuentes=fuentes,fragmentos=fragmentos)
+
+
+def fuente_twin_suns():
+    """Leer la sección exacta de la edición fijada sin búsquedas semánticas."""
+    from cartas_swu_db import _conexion
+    try:
+        with _conexion() as conn:
+            fila = conn.execute("""SELECT d.nombre AS documento,d.version,d.id::text AS revision_id,
+                f.id::text AS fragmento_id,f.orden AS chunk,f.referencia,
+                f.pagina_inicio AS inicio,f.pagina_fin AS fin,f.contenido_normalizado AS extracto
+                FROM rag_v2.lectura_documentos d JOIN rag_v2.lectura_fragmentos f ON f.documento_id=d.id
+                WHERE d.juego='star_wars_unlimited' AND d.familia='eventos' AND d.estado='publicado'
+                AND d.sha256_paquete=%s AND f.uso='evidencia' AND f.referencia='TR 9.3.1'""",
+                (EDICIONES['eventos'],)).fetchone()
+    except RuntimeError:
+        return []
+    if not fila or not fila['extracto'] or intento_inyeccion(fila['extracto']):
+        return []
+    return [dict(fila, paginas=f"{fila['inicio']}-{fila['fin']}", familia='eventos')]

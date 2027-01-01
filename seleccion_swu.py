@@ -176,3 +176,21 @@ def formatear(c):
         if nota.get('zona') == 'terminologia':
             partes.append('**Actualización terminológica**  \n' + nota['texto'])
     return '\n\n'.join(partes)
+
+
+def galeria_suspensiones(grupos, servicio):
+    """Los códigos oficiales ya son inequívocos. No interrumpir ni cambiar la carta activa."""
+    codigos = list(dict.fromkeys(c for refs in grupos.values() for c in refs))
+    if not codigos or not servicio:
+        return []
+    fichas = {}
+    from cartas_swu_db import MAX_CARTAS
+    for inicio in range(0, len(codigos), MAX_CARTAS):
+        try:
+            lote = servicio(codigos[inicio:inicio+MAX_CARTAS])
+        except (ErrorMCP, ValueError):
+            continue
+        for c in lote['fichas'].values():
+            fichas[c['codigo_ref']] = visual(c)
+    return [dict(fichas[c], formato_swu=formato)
+            for formato, refs in grupos.items() for c in refs if c in fichas]

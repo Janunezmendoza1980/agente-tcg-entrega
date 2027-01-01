@@ -139,3 +139,6 @@ section[data-testid="stSidebar"]{background:var(--jc-navy);border-right:1px soli
   html.jc-reading [data-testid="stMain"]{margin-right:min(460px,42vw)}
   html.jc-reading [data-testid="stMainBlockContainer"]{max-width:100%;padding-inline:1.2rem}
 }
+
+[data-testid="stChatMessage"] a[href*="#jc-regla-"]{color:#61baff!important;text-decoration:underline;text-underline-offset:3px}
+[data-testid="stChatMessage"] a[href*="#jc-regla-"]:hover{color:#a5dbff!important}

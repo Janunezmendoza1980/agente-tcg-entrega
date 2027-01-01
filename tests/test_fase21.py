@@ -94,15 +94,17 @@ def test_sin_traduccion_para_otra_redaccion():
     assert entradas([f])[0]['es'] is None
 
 
-def test_traduccion_solo_texto_con_cuota(monkeypatch):
-    from contextlib import nullcontext
-    import clientes, control_tcg, dictamen_swu, visor_jc
-    usos=[]
-    monkeypatch.setattr(control_tcg,'iniciar',lambda uid:usos.append(uid))
-    monkeypatch.setattr(clientes,'cliente_general',lambda:nullcontext(None))
-    def pedir(c,t,ins,datos,*args):
-        assert datos=={'fragmento':'Draw a card.'}
-        return {'texto':'Roba una carta.'}
-    monkeypatch.setattr(dictamen_swu,'pedir',pedir)
-    assert visor_jc.traducir('usuario','Draw a card.')=='Roba una carta.'
-    assert usos==['usuario']
+def test_visor_sin_traduccion_remota():
+    import visor_jc
+    from unittest.mock import Mock
+    componente = Mock()
+    from unittest.mock import MagicMock
+    st = MagicMock()
+    visor_jc.fuentes_chat(st, [dict(documento='Reglas', paginas='1', extracto='Draw a card.')],
+                     [], 'ejemplo', componente, Mock())
+    componente.assert_called_once()
+    params = componente.call_args.kwargs
+    assert set(params)=={'key', 'data'}
+    assert set(params['data'])=={'items','en','prefijo'}
+    assert params['data']['items'][0]['texto']=='Draw a card.'
+    assert not hasattr(visor_jc, 'traducir')

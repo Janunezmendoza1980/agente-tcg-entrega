@@ -98,11 +98,11 @@ def _swu(consulta):
                  normalizar(limpia)) or pide_estrategia(limpia):
         return None
     if prefijo:
-        legal = re.fullmatch(r'(?:es|est[áa]) (.{2,80}?) (?:legal|suspendid[ao]) en (Premier|Eternal)', limpia, re.I)
-        legal = legal or re.fullmatch(r'is (.{2,80}?) (?:legal|suspended|banned) in (Premier|Eternal)', limpia, re.I)
+        legal = re.fullmatch(r'(?:es|est[áa]) (.{2,80}?) (?:legal|suspendid[ao]) en (Premier|Twin Suns|Eternal)', limpia, re.I)
+        legal = legal or re.fullmatch(r'is (.{2,80}?) (?:legal|suspended|banned) in (Premier|Twin Suns|Eternal)', limpia, re.I)
         if legal:
             return dict(ruta='banlist', juego=_SWU, carta=legal[1], formato=legal[2], origen='reglas')
-    ban = re.fullmatch(r'est[áa] (?:banead[ao]|prohibid[ao]) (.{2,80}?) en (Premier|Twin Suns|Eternal)', limpia, re.I)
+    ban = re.fullmatch(r'est[áa] (?:banead[ao]|prohibid[ao]|suspendid[ao]) (.{2,80}?) en (Premier|Twin Suns|Eternal)', limpia, re.I)
     if prefijo and ban and not re.search(r'\b(?:y|o)\b|[?¿]',ban[1],re.I):
         return dict(ruta='banlist',juego=_SWU,carta=ban[1],formato=ban[2],origen='reglas')
     if re.search(r'\b(?:prohibid\w*|banead\w*|banlist|legal|permitid\w*|magic|lorcana|pokemon|digimon)\b',
@@ -133,6 +133,11 @@ def decidir_por_reglas(consulta, juegos):
                 'cartas_swu': [ficha[1].strip()], 'solo_ficha': True}
 
     if _SWU in juegos:
+        lista_swu = re.fullmatch(
+            r'(?:que cartas (?:estan )?suspendidas(?: hay)? en|(?:which|what) cards are suspended in) '
+            r'(?:swu|star wars unlimited)(?: (?:en|in) (premier|eternal|twin suns))?', texto)
+        if lista_swu:
+            return dict(ruta='banlist', juego=_SWU, carta=None, formato=lista_swu[1], origen='reglas')
         local = _swu(consulta)
         if local:
             return local
