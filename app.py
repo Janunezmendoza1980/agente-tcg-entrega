@@ -1005,7 +1005,11 @@ def mostrar_mensaje(mensaje, indice):
                         titulo = fuente.get("titulo") or tr("Fuente", "Source")
                         url = fuente.get("url")
 
-                        if url:
+                        if fuente.get("tipo") == "catalogo_swu" or any(
+                            host in str(url).lower() for host in ("api.swu-db.com", "api.swuapi.com", "/api/cards")
+                        ):
+                            st.text(tr("Catálogo SWU", "SWU catalog") + " · " + titulo)
+                        elif url:
                             st.markdown(f"- [{titulo}]({url})")
                         else:
                             st.write(titulo)

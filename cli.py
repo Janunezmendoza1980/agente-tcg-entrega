@@ -48,7 +48,7 @@ def mostrar(resultado):
             ref = '§ '+f['referencia'] if f.get('referencia') else f"chunk {f['chunk']}"
             print(f"  · {f['documento']} (pág. {f['paginas']}, {ref})")
         else:
-            print(f"  · {f.get('titulo') or ''} {f['url']}")
+            print(f"  · {f.get('titulo') or ''} {f.get('url', '')}")
 
     if resultado.get("ruta_resultado"):
         print(f"\nInforme guardado en: {resultado['ruta_resultado']}")

@@ -32,7 +32,7 @@ def administradores():
     from acceso import propietario_heredado, clave_propietario
     if not web():
         return set()
-    ids = {propietario_heredado()}
+    ids = set()
     extra = os.getenv('APP_OIDC_ADMIN_SUBJECT', '').strip()
     if extra:
         ids.add(clave_propietario(os.environ['APP_OIDC_ISSUER'].strip(), extra))

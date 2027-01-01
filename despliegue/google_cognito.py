@@ -45,8 +45,6 @@ def main():
     previo=leer()
     omitidos={"ClientSecret","LastModifiedDate","CreationDate","ClientType"}
     parametros={k:v for k,v in previo.items() if k not in omitidos}
-    if "COGNITO" not in parametros["SupportedIdentityProviders"]:
-        raise SystemExit("Se esperaba acceso local habilitado.")
     proveedores=aws("cognito-idp","list-identity-providers",*base)["Providers"]
     if any(p["ProviderName"]=="Google" for p in proveedores):
         actual=aws("cognito-idp","describe-identity-provider",*base,"--provider-name","Google")
@@ -57,14 +55,14 @@ def main():
                  ProviderType="Google",ProviderDetails=dict(client_id=cred["client_id"],
                  client_secret=cred["client_secret"],authorize_scopes="openid email profile"),
                  AttributeMapping={"email":"email","email_verified":"email_verified"}))
-    if "Google" not in parametros["SupportedIdentityProviders"]:
-        parametros["SupportedIdentityProviders"] = [*parametros["SupportedIdentityProviders"],"Google"]
+    parametros.update(SupportedIdentityProviders=["Google"], ExplicitAuthFlows=["ALLOW_REFRESH_TOKEN_AUTH"])
+    if any(previo.get(k)!=v for k,v in parametros.items()):
         escribir("update-user-pool-client",parametros)
     final=leer()
     for k,v in parametros.items():
         if final.get(k)!=v and not (isinstance(v,list) and sorted(final[k])==sorted(v)):
             raise SystemExit("Revisar atributo "+k)
-    print("Cognito verificado. Acceso local y Google habilitados.")
+    print("Cognito verificado. Solo Google.")
 
 
 if __name__=="__main__":

@@ -109,8 +109,7 @@ def proteger_interfaz(st):
         with st.container(key='acceso_jc'):
             inicio(st)
         st.stop()
-    sujetos = [sujeto] + [x.strip() for x in os.getenv('APP_OIDC_SUBJECTS', '').split(',') if x.strip()]
-    if not any(autorizar_identidad(st.user, emisor, permitido) for permitido in sujetos) and not google(st.user, emisor):
+    if not google(st.user, emisor):
         st.error(tr('Esta cuenta no tiene acceso a la aplicación.', 'This account does not have access.'))
         if st.button(tr('Cerrar sesión', 'Sign out')):
             st.logout()
@@ -127,7 +126,5 @@ def inicio(st):
     if 'google' in st.secrets['auth']:
         if st.button(tr('Continuar con Google', 'Continue with Google'), type='primary', width='stretch'):
             st.login('google')
-    if st.button(tr('Acceder con usuario y contraseña', 'Sign in with username and password'), width='stretch'):
-        st.login()
     st.caption(tr('Usamos tu identidad y correo para proteger el historial y gestionar las cuotas. Si ya tienes cuenta, usa el mismo método de acceso para recuperar tus conversaciones.', 'We use your identity and email to protect your history and manage quotas. Use the same sign-in method to keep your history.'))
     st.markdown(tr('[Política de privacidad](/?privacidad=1) · [Soporte](mailto:asistentereglastcg@gmail.com)', '[Privacy policy](/?privacidad=1&lang=en) · [Support](mailto:asistentereglastcg@gmail.com)'))

@@ -10,6 +10,7 @@ def web(monkeypatch):
     monkeypatch.setenv('APP_AUTH_MODE','oidc')
     monkeypatch.setenv('APP_OIDC_ISSUER','issuer')
     monkeypatch.setenv('APP_OIDC_SUBJECT','owner')
+    monkeypatch.setenv('APP_OIDC_ADMIN_SUBJECT','owner')
     return acceso.propietario_heredado()
 
 
@@ -32,13 +33,12 @@ def test_panel_con_decimales_postgres(web,monkeypatch):
 def test_admin_adicional_por_sujeto(web,monkeypatch):
     monkeypatch.setenv('APP_OIDC_ADMIN_SUBJECT','extra')
     segundo = acceso.clave_propietario('issuer','extra')
-    assert t.administradores()=={web,segundo}
+    assert t.administradores()=={segundo}
     assert acceso.propietario_heredado()==web
     assert not t.administrador(acceso.clave_propietario('otro','extra'))
     with pytest.raises(t.Limite):
         t.cambiar(web,segundo,False,True)
-    with pytest.raises(t.Limite):
-        t.cambiar(segundo,web,True,False)
+    assert not t.administrador(web)
 
 
 def test_media_por_periodo():

@@ -2,9 +2,29 @@
 from base64 import b64encode
 from pathlib import Path
 from starlette.requests import Request
-from starlette.responses import HTMLResponse, RedirectResponse
+from starlette.responses import FileResponse, JSONResponse, Response, HTMLResponse, RedirectResponse
 
 ICON = 'data:image/png;base64,' + b64encode((Path(__file__).parent/'assets/judgecall-icono.png').read_bytes()).decode()
+INSTALL = """<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="JudgeCall">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#060a21">"""
+ICONS = {'/apple-touch-icon.png':180, '/apple-touch-icon-precomposed.png':180,
+         '/jc-192.png':192, '/jc-512.png':512}
+
+
+def instalar_cabecera():
+    """Añadir los metadatos al HTML de Streamlit al construir el contenedor."""
+    import streamlit
+    path = Path(streamlit.__file__).parent / 'static/index.html'
+    html = path.read_text('utf8')
+    if INSTALL not in html:
+        if '</head>' not in html:
+            raise RuntimeError('No se encuentra la cabecera de Streamlit')
+        path.write_text(html.replace('</head>', INSTALL + '</head>', 1), 'utf8')
+
+
 MAIL = 'asistentereglastcg@gmail.com'
 STYLE = """
 *{box-sizing:border-box}body{margin:0;color:#fffbef;background:#060a21;font:17px/1.6 system-ui,sans-serif}
@@ -64,10 +84,9 @@ def pagina(lang, privacy):
             f'<h2>{h}</h2><p>{p.format(contact=contact,google=google)}</p>' for h,p in POLICY[lang])
     else:
         content += '<a class="cta" href="/entrar/google">' + ('Continue with Google' if en else 'Continuar con Google') + '</a>'
-        content += '<a href="/entrar/local">' + ('Sign in with username and password' if en else 'Acceder con usuario y contraseña') + '</a>'
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>JudgeCall · {label if privacy else ('TCG rules' if en else 'Reglas de TCG')}</title>
-<link rel="icon" href="{ICON}"><style>{STYLE}</style></head><body><main>
+<link rel="icon" href="{ICON}">{INSTALL}<style>{STYLE}</style></head><body><main>
 <header><a href="/?lang={lang}"><img width="48" height="48" alt="" src="{ICON}">Judge<b>Call</b></a>
 <a href="/?{'privacidad=1&amp;' if privacy else ''}lang={other}">{switch}</a></header>
 {content}<footer><a href="/?privacidad=1{'&amp;lang=en' if en else ''}">{label}</a>{contact}</footer>
@@ -79,10 +98,24 @@ class Portada:
         self.app = app
 
     async def __call__(self, scope, receive, send):
-        if scope['type'] == 'http' and scope['method'] == 'GET' and scope['path'] in ('/entrar/google','/entrar/local'):
+        if scope['type'] == 'http' and scope['method'] in ('GET','HEAD'):
+            path = scope['path']
+            if path in ICONS:
+                icon = Path(__file__).parent / 'assets' / f'jc-{ICONS[path]}.png'
+                return await FileResponse(icon, media_type='image/png')(scope, receive, send)
+            if path == '/manifest.webmanifest':
+                manifest = dict(name='JudgeCall', short_name='JudgeCall', start_url='/', scope='/',
+                                display='standalone', theme_color='#060a21', background_color='#060a21',
+                                icons=[dict(src=url, sizes=f'{size}x{size}', type='image/png')
+                                       for url,size in ICONS.items() if size >= 192])
+                response = JSONResponse(manifest, media_type='application/manifest+json')
+                return await response(scope, receive, send)
+            if path == '/entrar/local':
+                return await Response(status_code=410)(scope, receive, send)
+        if scope['type'] == 'http' and scope['method'] == 'GET' and scope['path'] == '/entrar/google':
             from streamlit.user_info import generate_login_redirect_url
             from streamlit.auth_util import validate_auth_credentials
-            provider = 'google' if scope['path'] == '/entrar/google' else 'default'
+            provider = 'google'
             validate_auth_credentials(provider)
             response = RedirectResponse(generate_login_redirect_url(provider), status_code=302,
                                         headers={'Cache-Control':'private, no-store'})
@@ -96,6 +129,6 @@ class Portada:
                            not any(k.startswith('_streamlit_user') for k in request.cookies)):
                 body = pagina('en' if params.get('lang') == 'en' else 'es', privacy)
                 response = HTMLResponse(body, headers={'Cache-Control':'private, no-store',
-                    'Content-Security-Policy':"default-src 'none'; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'"})
+                    'Content-Security-Policy':"default-src 'none'; img-src data: 'self'; manifest-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'"})
                 return await response(scope, receive, send)
         return await self.app(scope, receive, send)

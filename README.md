@@ -1,5 +1,13 @@
 # Agente conversacional para juegos de cartas
 
+### JudgeCall · fase 20
+
+La web pública admite únicamente Google mediante Cognito. El administrador se identifica por el emisor y `APP_OIDC_ADMIN_SUBJECT`. El propietario histórico solo sirve para aislar registros antiguos. El modo local de desarrollo queda fuera del acceso público. En Cognito el cliente de producción debe conservar sus URL de retorno y admitir solo Google y la renovación de sesión.
+
+Para instalar desde Safari, abre la portada y selecciona Compartir → Añadir a pantalla de inicio. La portada y el chat incluyen el icono de 180 px y el manifiesto. Pendiente de comprobación en un iPhone físico.
+
+Las fichas muestran el catálogo, el nombre y la referencia de la carta. Se ocultan las direcciones técnicas también en el historial.
+
 Proyecto final basado en la práctica 12. Combina un grafo LangGraph, memoria PostgreSQL, recuperación CRAG, una banlist expuesta por MCP, observabilidad en Langfuse y entrada y salida multimodal. La documentación y las evidencias del trabajo están en [`docs/00-hoja-de-ruta.md`](docs/00-hoja-de-ruta.md).
 
 **Estado:** demostración desplegada en [AWS](https://d3q15r9f33zw25.cloudfront.net/) con acceso mediante Cognito. Se han probado inicio y cierre de sesión, una consulta MCP de banlist y una consulta de reglamento. El aislamiento de conversaciones por identidad se ha comprobado con dos cuentas Cognito reales y datos sintéticos. La [fase 13](docs/fase-13.md) incorpora la federación con Google, las cuotas, la voz exclusiva para administración y el presupuesto global de IA. Las credenciales locales son privadas.

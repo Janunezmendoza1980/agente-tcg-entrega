@@ -69,7 +69,8 @@ def test_web_carga_archivos_referenciados_desde_repositorio(tmp_path, monkeypatc
     monkeypatch.setenv('APP_AUTH_MODE', modo)
     if modo == 'oidc':
         monkeypatch.setattr(acceso, 'proteger_interfaz', lambda _st: 'usuario-prueba')
-        monkeypatch.setattr(acceso, 'propietario_heredado', lambda: 'usuario-prueba')
+        monkeypatch.setattr(acceso, 'propietario_heredado', lambda: 'anterior')
+        monkeypatch.setattr('control_tcg.administradores', lambda: {'usuario-prueba'})
         monkeypatch.setattr('control_tcg.registrar', lambda *_: dict(suspendido=False, consentimiento=True))
     monkeypatch.setattr(config, 'MEMORIA_DATABASE_URL', 'sin-red')
     monkeypatch.setattr(config, 'RUTA_CHECKPOINTS', tmp_path / 'estado' / 'cp.sqlite')

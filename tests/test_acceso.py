@@ -45,8 +45,25 @@ def test_identidad_autorizada_no_dibuja_salida_antes_del_menu(monkeypatch):
     class Usuario(dict):
         is_logged_in = True
     class St:
-        user = Usuario(is_logged_in=True, iss='https://idp', sub='alice')
+        user = Usuario(is_logged_in=True, iss='https://idp', sub='alice', identities=[dict(providerName='Google',providerType='Google',userId='42')], **{'cognito:username':'Google_42'})
     monkeypatch.setenv('APP_AUTH_MODE', 'oidc')
     monkeypatch.setenv('APP_OIDC_ISSUER', 'https://idp')
     monkeypatch.setenv('APP_OIDC_SUBJECT', 'alice')
     assert proteger_interfaz(St()) == clave_propietario('https://idp', 'alice')
+
+
+def test_rechazar_sesion_antigua(monkeypatch):
+    from acceso import proteger_interfaz
+    import pytest
+    class Usuario(dict):
+        is_logged_in = True
+    class St:
+        user = Usuario(is_logged_in=True, iss='https://idp', sub='alice')
+        def error(self, msg): pass
+        def button(self, msg): return False
+        def stop(self): raise PermissionError
+    monkeypatch.setenv('APP_AUTH_MODE', 'oidc')
+    monkeypatch.setenv('APP_OIDC_ISSUER', 'https://idp')
+    monkeypatch.setenv('APP_OIDC_SUBJECT', 'alice')
+    with pytest.raises(PermissionError):
+        proteger_interfaz(St())

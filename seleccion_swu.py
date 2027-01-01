@@ -149,7 +149,7 @@ def elegir(estado, servicio):
 
 
 def fuentes(cartas):
-    return [{'titulo': titulo(c) + ' · ' + c['codigo_ref'], 'url': c['fuente']} for c in cartas]
+    return [{'titulo': titulo(c) + ' · ' + c['codigo_ref'], 'tipo': 'catalogo_swu'} for c in cartas]
 
 
 def formatear(c):
