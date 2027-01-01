@@ -77,8 +77,10 @@ Elige UNA ruta para el mensaje del usuario:
 
 Devuelve también "juego" (una de las claves permitidas, o null si no se menciona o
 no estás seguro) y "carta" (nombre de la carta si la hay, o null). Para la banlist extrae también "formato" si se menciona; si no, null.
-Para reglas de Star Wars Unlimited usa juego star_wars_unlimited y cartas_swu con las
-referencias explícitas del mensaje o los adjuntos, en orden (máximo 12). Si se dan
+Para reglas y banlist de Star Wars Unlimited usa juego star_wars_unlimited y cartas_swu con las
+referencias explícitas del mensaje o los adjuntos, en orden (máximo 12). Para banlist
+de una colección o una lista general, deja cartas_swu e indices_swu vacíos. Para varias
+cartas distintas, separa sus nombres en cartas_swu y conserva el formato. Si se dan
 nombre y código juntos, conserva ambos en una sola entrada «título (código)» para
 comprobar su concordancia. Incluye subtítulo solo si consta. Si solo se aporta uno
 de los dos datos, conserva ese dato sin completarlo. Si dice

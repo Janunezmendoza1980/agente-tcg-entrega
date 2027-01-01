@@ -1,0 +1,27 @@
+.refs{font:14px/1.5 system-ui,sans-serif;color:#c1d0ea}
+.links,.tools,header,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.label{margin-right:5px}
+button,a,summary{font:inherit;color:#40e4ff;cursor:pointer}
+button{background:transparent;border:none;border-radius:9px;padding:7px 10px}
+button:hover,a:hover,summary:hover{color:#fff2df;background:#213059}
+button:disabled{opacity:.4;cursor:default}
+.ref,.tools button{background:#121d3c;border:1px solid #293655}
+.reader{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(460px,42vw);height:100dvh;max-height:100dvh;max-width:100%;border:0;border-left:1px solid #303d63;color:#fbfaff;background:#0b112b;box-shadow:-14px 0 52px #0005;font:16px/1.6 system-ui,sans-serif}
+.reader[open]{display:flex;flex-direction:column}
+.reader::backdrop{background:#02061935}
+header,footer{justify-content:space-between;padding:14px 20px;border-bottom:1px solid #293655}
+header{font-size:19px;touch-action:none}
+.close{font-size:28px;line-height:1}
+footer{border:0;border-top:1px solid #293655;font-size:14px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.scroll{padding:24px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.meta,small,.route,footer span{font-size:13px;color:#aabedc}
+h2{color:#ff792c;margin:12px 0 6px;font-size:23px}
+.route{margin:0 0 16px}
+blockquote{background:#151f3e;border-left:4px solid #ff701d;border-radius:0 12px 12px 0;padding:16px;margin:12px 0;white-space:pre-wrap}
+details,.pdf{display:block;margin:20px 0}
+.related{display:block;text-align:left;font-size:14px}
+.context{white-space:pre-wrap;font-size:15px}
+@media(max-width:800px){.reader{inset:auto 0 0;width:100%;height:78dvh;border-radius:22px 22px 0 0;border:none}.reader::backdrop{background:#020619ad}
+header{padding-top:22px}header:before{content:"";position:absolute;top:8px;left:45%;width:10%;height:4px;border-radius:4px;background:#627197}
+.scroll{padding:18px}footer{padding-inline:8px;gap:2px}}
+mark{background:#71371e;color:#fff4db;border-radius:3px}

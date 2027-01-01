@@ -31,6 +31,7 @@ from langgraph.types import interrupt
 
 import config as ajustes
 import seleccion_swu
+from visor_jc import documentar
 import contexto_swu
 import vision_swu
 import eventos_swu
@@ -341,8 +342,9 @@ def construir_grafo(s: Servicios, checkpointer=None):
             return organizado(True) or dict(consulta=consulta,ruta='aclarar',origen_router='modelo')
         if ruta == 'alcance':
             return {'ruta':'alcance','consulta':consulta,'respuesta':contexto_swu.ALCANCE}
-        if (estado.get('observadas_swu') or (previas and decision.get('indices_swu'))) and ruta in ('reglas','directo'):
-            ruta = 'reglas'
+        if (estado.get('observadas_swu') or (previas and decision.get('indices_swu'))) and ruta in ('reglas','directo','banlist') and decision.get('juego') in (None, seleccion_swu.JUEGO):
+            if ruta != 'banlist':
+                ruta = 'reglas'
             decision['juego'] = seleccion_swu.JUEGO
 
         if ruta not in (*RUTAS, "aclarar"):
@@ -363,9 +365,19 @@ def construir_grafo(s: Servicios, checkpointer=None):
         if juego in juegos:
             cambios["juego_actual"] = juego
 
-        if (ruta == 'reglas' and s.cartas_swu and
+        if (ruta in ('reglas','banlist') and s.cartas_swu and
                 (juego or estado.get('juego_actual')) == seleccion_swu.JUEGO):
-            cambios.update(contexto_swu.resolver(estado,decision,previas))
+            es_coleccion = False
+            if ruta == 'banlist':
+                decision = dict(decision, solo_ficha=False)
+                from colecciones_swu import coleccion
+                try:
+                    codigo_set = coleccion(decision.get('carta'))
+                    es_coleccion = all(coleccion(ref) == codigo_set for ref in decision.get('cartas_swu') or [])
+                except ValueError:
+                    pass
+            if not es_coleccion:
+                cambios.update(contexto_swu.resolver(estado,decision,previas))
 
         if ruta == "banlist":
             cambios["args_herramienta"] = {
@@ -412,7 +424,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
             import logging
             logging.getLogger(__name__).warning('Juego organizado no disponible (%s)', type(exc).__name__)
             return dict(respuesta=tr('No he podido consultar las normas de juego organizado de SWU. Vuelve a intentarlo o consulta al juez del evento.', 'Unable to check SWU organized play rules. Please try again.'), error='consulta_eventos')
-        return dict(respuesta=res.respuesta,fuentes=res.fuentes,fragmentos_validacion=res.fragmentos,
+        return dict(respuesta=res.respuesta,fuentes=documentar(res),fragmentos_validacion=res.fragmentos,
                     requiere_validacion=res.estado=='suficiente')
 
     def resolver_reglas(estado):
@@ -487,7 +499,7 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
         return {
             "respuesta": respuesta,
-            "fuentes": res.fuentes + seleccion_swu.fuentes(fichas),
+            "fuentes": documentar(res) + seleccion_swu.fuentes(fichas),
             "fragmentos_validacion": res.fragmentos,
             "control_swu": res.control_swu,
             "requiere_validacion": res.estado in ("suficiente", "parcial"),
@@ -551,11 +563,15 @@ def construir_grafo(s: Servicios, checkpointer=None):
                                     'I can only confirm the snapshot date. I cannot infer legality on another date.') + f' [FFG · {FECHA}]({URL})'}
         progreso('Consultando la lista de restricciones')
         try:
-            return {
-                "respuesta": formatear_banlist(
-                    s.banlist(estado["args_herramienta"])
-                )
-            }
+            args = estado["args_herramienta"]
+            fichas = estado.get("fichas_swu") or []
+            if args["juego"] == seleccion_swu.JUEGO and fichas:
+                respuestas = []
+                for ficha in fichas:
+                    resultado = s.banlist(dict(args, carta=ficha["codigo_ref"]))
+                    respuestas.append(seleccion_swu.titulo(ficha) + " · " + formatear_banlist(resultado))
+                return dict(respuesta="\n\n".join(respuestas), fuentes=seleccion_swu.fuentes(fichas))
+            return {"respuesta": formatear_banlist(s.banlist(args))}
 
         except ValueError:
             return {
@@ -873,8 +889,8 @@ def construir_grafo(s: Servicios, checkpointer=None):
 
     g.add_conditional_edges("buscar_swu", lambda e: "voz" if e["respuesta"] else "elegir_swu",
                             ["voz", "elegir_swu"])
-    g.add_conditional_edges("elegir_swu", lambda e: "voz" if e["respuesta"] else "reglas",
-                            ["voz", "reglas"])
+    g.add_conditional_edges("elegir_swu", lambda e: "voz" if e["respuesta"] else e["ruta"],
+                            ["voz", "reglas", "banlist"])
     g.add_edge("reglas", "validar_respuesta")
     g.add_edge("eventos_swu", "validar_respuesta")
     g.add_edge("validar_respuesta", "voz")

@@ -49,6 +49,7 @@ from memoria import abrir_memoria
 from observabilidad import invocar as invocar_con_traza
 from historial_web import RepositorioWebPostgres, crear_adjunto, referencia_adjunto
 from servicios import servicios_reales
+import visor_jc
 from galeria_swu import formato_respuesta_swu, galeria, seguir_seleccion
 from version_app import version
 from latencia import avisar
@@ -926,6 +927,9 @@ def mostrar_adjunto_privado(contenido, tipo):
         st.markdown(f'<audio controls src="data:audio/wav;base64,{src}"></audio>', unsafe_allow_html=True)
 
 
+visor_reglas = visor_jc.registrar(st)
+
+
 def mostrar_mensaje(mensaje, indice):
     es_asistente = mensaje["role"] == "assistant"
 
@@ -992,6 +996,9 @@ def mostrar_mensaje(mensaje, indice):
 
         fuentes = mensaje.get("fuentes") or []
 
+        if fuentes:
+            visor_jc.mostrar(st, fuentes, f"{st.session_state.thread_id}_{indice}", visor_reglas, PROPIETARIO)
+            fuentes = [f for f in fuentes if not (f.get('documento') and f.get('extracto'))]
         if fuentes:
             with st.expander(tr("Fuentes consultadas", "Sources") + f" ({len(fuentes)})", icon=":material/menu_book:"):
                 for fuente in fuentes:

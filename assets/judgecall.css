@@ -133,3 +133,9 @@ section[data-testid="stSidebar"]{background:var(--jc-navy);border-right:1px soli
  .st-key-bienvenida_jc .jc-saludo img{grid-row:1;width:54px}
  .st-key-bienvenida_jc .jc-saludo p{grid-column:1/-1}
 }
+
+/* El visor reserva su espacio sin tapar la respuesta en monitores grandes. */
+@media(min-width:1100px){
+  html.jc-reading [data-testid="stMain"]{margin-right:min(460px,42vw)}
+  html.jc-reading [data-testid="stMainBlockContainer"]{max-width:100%;padding-inline:1.2rem}
+}

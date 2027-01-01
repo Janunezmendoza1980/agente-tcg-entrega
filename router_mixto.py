@@ -172,14 +172,14 @@ def validar_decision_modelo(decision, juegos):
         if valor is not None and (not isinstance(valor, str) or not 2 <= len(valor.strip()) <= 80):
             return {'ruta': 'aclarar', 'origen': 'error_modelo'}
         resultado[campo] = valor.strip() if valor is not None else None
-    if resultado['ruta'] == 'reglas' and juego in ('star_wars_unlimited', None):
+    if resultado['ruta'] in ('reglas', 'banlist') and juego in ('star_wars_unlimited', None):
         refs = decision.get('cartas_swu') or []
         if not isinstance(refs, list) or len(refs) > 12 or any(
                 not isinstance(r, str) or not r.isprintable() or not 2 <= len(r.strip()) <= 120
                 for r in refs):
             return {'ruta': 'aclarar', 'origen': 'error_modelo'}
         resultado['cartas_swu'] = [r.strip() for r in refs]
-        resultado['solo_ficha'] = decision.get('solo_ficha') is True
+        resultado['solo_ficha'] = resultado['ruta'] == 'reglas' and decision.get('solo_ficha') is True
         indices = decision.get('indices_swu') or []
         if not isinstance(indices, list) or len(indices)>12 or any(
                 type(i) is not int or not 1 <= i <= 12 for i in indices):
