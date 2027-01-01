@@ -37,3 +37,10 @@ def test_no_mezclar_ediciones_ni_fragmentos_ausentes():
     assert len(entradas([a,dict(a,chunk=3,revision_id='otra')]))==2
     assert len(entradas([a,dict(a,chunk=5)]))==2
     assert '<script>' not in tabla(entradas([dict(a,documento='<script>')]),'#jc-')
+
+
+def test_orden_natural_conserva_destinos():
+    fuentes=[regla('10.2','51',4,'Ten'),regla('6.10','33',3,'Second'),regla('6.3','31',2,'First')]
+    html=tabla(entradas(fuentes),'#jc-')
+    assert html.index('§ 6.3') < html.index('§ 6.10') < html.index('§ 10.2')
+    assert 'href="#jc-2">§ 6.3' in html

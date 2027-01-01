@@ -146,6 +146,7 @@ section[data-testid="stSidebar"]{background:var(--jc-navy);border-right:1px soli
 [class*="st-key-indice_jc_"] [data-testid="stExpander"] [data-testid="stVerticalBlock"]{gap:4px}
 [class*="st-key-indice_jc_"] [data-testid="stExpander"] p{font-size:13px;line-height:1.35;margin:0}
 [class*="st-key-indice_jc_"] strong{color:#ff8949}
+[class*="st-key-indice_jc_"] [data-testid="stMarkdownContainer"] p:has(> strong){padding-bottom:8px}
 .jc-indice{font:13px/1.35 system-ui,sans-serif;max-width:560px}
 .jc-doc{color:#adbfdb;margin:4px 0;overflow-wrap:anywhere}
 .jc-fila{display:grid;grid-template-columns:minmax(85px,auto) 1fr auto;align-items:center;gap:8px;min-height:26px}

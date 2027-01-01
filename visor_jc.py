@@ -101,10 +101,14 @@ def tabla(items,prefijo):
     def enlace(i,label):
         return f'<a href="{escape(prefijo)}{i}">{escape(label)}</a>'
     html = []
+    def orden(filas):
+        x = filas[0][1]
+        return [int(t) if t.isdigit() else t.casefold()
+                for t in re.split(r'(\d+)',x['ref'] or x['pagina'])]
     for grupos in documentos.values():
         ejemplo = next(iter(grupos.values()))[0][1]
         html.append('<div class="jc-doc">'+escape(ejemplo['doc'])+'</div>')
-        for filas in grupos.values():
+        for filas in sorted(grupos.values(),key=orden):
             i,x = filas[0]
             ref = '§ '+x['ref'] if x['ref'] else tr('Fragmento ','Excerpt ')+str(i+1)
             sub = ''.join(enlace(j,y['ref'].split('.')[-1]) for j,y in filas[1:])

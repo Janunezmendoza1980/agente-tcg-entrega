@@ -12,7 +12,7 @@ Cada botón numerado identifica un extracto consultado. El panel lateral cambia 
 
 El grafo conserva en las fuentes el texto asociado a la evidencia, separado del historial que recibe el modelo. Si falla la validación se retiran las fuentes. Para conversaciones anteriores se solicita el texto bajo demanda por revisión e identificador o, en el catálogo antiguo, por documento, fragmento y páginas. El catálogo antiguo carece de garantía de inmutabilidad. Cuando falta el texto se conserva la referencia.
 
-En español hay dos traducciones integradas de la preparación de partida para el texto exacto de la edición 9.0. Para otros extractos, los navegadores compatibles ofrecen traducción local. Consultar o traducir las reglas desde el visor no consume cuota de JudgeCall. Las traducciones son orientativas. La respuesta y su validación usan el original.
+En español hay dos traducciones integradas de la preparación de partida para el texto exacto de la edición 9.0. Los demás extractos muestran el original. Se ha retirado el botón de traducción del dispositivo. Consultar el visor no consume cuota de JudgeCall. Las traducciones son orientativas. La respuesta y su validación usan el original.
 
 ## Pruebas
 
@@ -35,3 +35,7 @@ Se superaron 532 pruebas locales. En la reproducción en español e inglés con 
 El visor reúne las referencias por documento, edición y regla. Enlaza la regla principal y sus apartados en una fila. Los fragmentos consecutivos de una misma regla se ordenan antes de separar los apartados. Las citas de varias páginas generan enlaces independientes. Si una página contiene varias reglas recuperadas, el visor ofrece las candidatas. La lógica se aplica al presentar el mensaje y conserva las fuentes y respuestas originales.
 
 Pruebas locales. Pasaron 535 pruebas. Para el caso de Darth Sion y Director Krennic se comprobaron los fragmentos de Neon de las reglas 8.11.1, 7.6.14 y 6.3.5. La continuación de la página 27 contiene el apartado e de 6.3.5. En una vista de prueba con Streamlit y Edge, los doce enlaces de reglas quedaron en tres filas. El índice de reglas midió 100 px de alto a 1400 px de ancho de pantalla y 107 px a 390 px, sin desbordamiento horizontal. También se probó una página con dos posibles destinos.
+
+### Ajustes de lectura
+
+El índice ordena las reglas numéricamente por documento. El visor usa texto de 15 px y separa los apartados en párrafos. «Ver regla completa» resalta el apartado elegido y «Otras reglas consultadas» permite consultar las demás referencias de esa edición. Pasaron 536 pruebas locales. En Edge a 1400 y 390 px se comprobó la navegación por las reglas 6.3.5, 7.6.14 y 8.11.1, los cinco apartados de 6.3.5, el resaltado y el selector de citas ambiguas.

@@ -6,7 +6,7 @@ button{background:transparent;border:none;border-radius:9px;padding:7px 10px}
 button:hover,a:hover,summary:hover{color:#fff2df;background:#213059}
 button:disabled{opacity:.4;cursor:default}
 .tools button{background:#121d3c;border:1px solid #293655}
-.reader{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(460px,42vw);height:100dvh;max-height:100dvh;max-width:100%;border:0;border-left:1px solid #303d63;color:#fbfaff;background:#0b112b;box-shadow:-14px 0 52px #0005;font:16px/1.6 system-ui,sans-serif}
+.reader{box-sizing:border-box;position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(460px,42vw);height:100dvh;max-height:100dvh;max-width:100%;border:0;border-left:1px solid #303d63;color:#fbfaff;background:#0b112b;box-shadow:-14px 0 52px #0005;font:15px/1.5 system-ui,sans-serif}
 .reader[open]{display:flex;flex-direction:column}
 .reader::backdrop{background:#02061935}
 header,footer{justify-content:space-between;padding:14px 20px;border-bottom:1px solid #293655}
@@ -24,4 +24,8 @@ details,.pdf{display:block;margin:20px 0}
 @media(max-width:800px){.reader{inset:auto 0 0;width:100%;height:78dvh;border-radius:22px 22px 0 0;border:none}.reader::backdrop{background:#020619ad}
 header{padding-top:22px}header:before{content:"";position:absolute;top:8px;left:45%;width:10%;height:4px;border-radius:4px;background:#627197}
 .scroll{padding:18px}footer{padding-inline:8px;gap:2px}}
-mark{background:#71371e;color:#fff4db;border-radius:3px}
+.point{display:grid;grid-template-columns:1.4em 1fr;margin-top:.7em}
+.point:first-child{margin-top:0}
+.letter{color:#ff995f}
+.context{margin-top:12px}
+.selected{background:#57321f;color:#fff4db;border-radius:5px;padding:6px}
