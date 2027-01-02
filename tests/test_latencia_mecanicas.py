@@ -62,7 +62,7 @@ def test_revision_breve_no_omite_errores(monkeypatch):
     vistos=[]
     def pedir(cliente,tipo,prompt,*args):
         vistos.append((tipo,prompt))
-        return dict(estado='contradiccion',detalle='Invertir la conclusión')
+        return dict(estado='contradiccion',fallos=['coherencia'],inversion=False,detalle='Invertir la conclusión')
     monkeypatch.setattr(dictamen_swu,'pedir',pedir)
     frag=[dict(fuente=dict(documento='Doc',paginas='1'),contenido='Texto')]
     error=dictamen_swu.revisar(None,Q,'Respuesta',frag,[],dict(mecanica=True))

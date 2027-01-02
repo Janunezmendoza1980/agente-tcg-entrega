@@ -35,7 +35,7 @@ def test_aclaracion_de_combate_antes_de_validar(monkeypatch):
         if tipo == 'Generación SWU':
             return dict(estado='aclarar', conclusion=pregunta)
         assert tipo == 'Validación SWU' and 'daño acumulado' in datos['respuesta']
-        return dict(estado='ok', detalle='')
+        return dict(estado='ok',fallos=[],inversion=False, detalle='')
     monkeypatch.setattr(dictamen_swu, 'pedir', pedir)
     prueba = [dict(contenido='Regla', fuente=dict(documento='Doc', paginas='1'))]
     texto, control = dictamen_swu.generar(None, duda, prueba, [])

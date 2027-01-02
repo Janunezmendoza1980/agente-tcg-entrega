@@ -120,10 +120,12 @@ def test_regla_externa_necesita_evidencia(monkeypatch):
 
 @pytest.mark.parametrize('ultimo,esperado',[('ok','corregida'),('contradiccion','no_respaldada')])
 def test_contradiccion_revalida_y_corta(monkeypatch,ultimo,esperado):
-    respuestas=iter([dict(estado='contradiccion',detalle='Invierte conclusión'),OK,
-                     dict(estado=ultimo,detalle='')])
+    respuestas=iter([dict(estado='contradiccion',fallos=['coherencia'],inversion=False,detalle='Invierte conclusión'),OK,
+                     dict(estado=ultimo,detalle='',fallos=[] if ultimo=='ok' else ['coherencia'],inversion=True),
+                     dict(eleccion='correccion',fuente='F1',extracto='The limit is inclusive.')])
     monkeypatch.setattr(d,'pedir',lambda *_:next(respuestas))
-    t,v=d.validar(None,'¿Se incluye?','No. Se incluye.',[],CARTAS,{})
+    t,v=d.validar(None,'¿Se incluye?','No. Se incluye.',
+                  [dict(contenido='The limit is inclusive.',fuente=dict(documento='D',paginas='1'))],CARTAS,{})
     assert v==esperado and bool(t)==(ultimo=='ok')
     assert next(respuestas,None) is None
 

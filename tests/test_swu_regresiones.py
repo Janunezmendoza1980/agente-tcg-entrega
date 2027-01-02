@@ -36,7 +36,7 @@ def generar(monkeypatch, ids, fragmentos=(), cartas=FICHA):
 
 
 def test_titulo_con_numeros_pasa_por_revision(monkeypatch):
-    monkeypatch.setattr(d,'pedir',lambda *_:dict(estado='ok',detalle=''))
+    monkeypatch.setattr(d,'pedir',lambda *_:dict(estado='ok',fallos=[],inversion=False,detalle=''))
     assert not d.revisar(None,'P','ARC-170 habilidoso (JTL-114)',[],FICHA,{})
     assert d.revisar(None,'P','ARC-170 habilidoso (JTL-115)',[],FICHA,{})
 
@@ -94,7 +94,7 @@ def test_peticion_de_dato_se_valida_con_o_sin_interrogacion(monkeypatch,texto):
             assert 'dato concreto' in instrucciones
             estados=args[1]['properties']['estado']['enum']
             assert 'ok' in estados and 'aclaracion' not in estados
-            return dict(estado='ok',detalle='')
+            return dict(estado='ok',fallos=[],inversion=False,detalle='')
         return dict(estado='aclarar',conclusion=texto,calculos=[],fundamentos=[])
     monkeypatch.setattr(d,'pedir',modelo)
     salida,control=d.generar(None,'P',[FRAGMENTO],[])
