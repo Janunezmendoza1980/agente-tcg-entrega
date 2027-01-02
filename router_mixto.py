@@ -79,6 +79,11 @@ def mecanica_swu(consulta):
     if not re.search(r'\b(swu|star wars unlimited)\b', texto) or pide_estrategia(consulta):
         return False
     palabras = {p for p in texto.split() if not p.isdecimal()}
+    if 'impresa' in palabras and 'fuerza' in palabras:
+        from glosario_swu import detectar
+        if any(re.search(r'\b(?:con|sin) ' + re.escape(nombre) + r'\b', texto)
+               for nombre, _ in detectar(consulta)):
+            palabras.discard('impresa')
     return bool(palabras & _MECANICAS) and palabras <= _GENERICAS
 
 _FICHA = re.compile(

@@ -319,6 +319,12 @@ def construir_grafo(s: Servicios, checkpointer=None):
         previas = contexto_swu.anteriores(estado.get('mensajes')) if s.cartas_swu else []
         if estado.get('mesa_swu'):
             previas = []
+        if seleccion_swu.JUEGO in juegos and not textos_imagenes and not estado.get('mesa_swu'):
+            from glosario_swu import equivalencia
+            termino = equivalencia(consulta, hilo_swu=estado.get('juego_actual') == seleccion_swu.JUEGO)
+            if termino:
+                return dict(consulta=consulta, ruta='glosario', origen_router='reglas',
+                            respuesta=termino, juego_actual=seleccion_swu.JUEGO)
         local = decidir_por_reglas(consulta, juegos)
         if not local and estado.get('juego_actual') == seleccion_swu.JUEGO and not textos_imagenes:
             # Reutilizar el reconocimiento del router cuando el hilo ya identifica el juego.

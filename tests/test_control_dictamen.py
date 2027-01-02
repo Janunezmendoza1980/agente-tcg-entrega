@@ -94,7 +94,7 @@ def test_controles_de_operandos():
 
 
 def test_duda_sin_fallo():
-    assert 'terminos' not in d.datos('¿Qué hace Emboscada?',F,[])
+    assert d.datos('¿Qué hace Emboscada?',F,[])['terminos'] == {'Emboscada':'ambush'}
 
 
 def test_cambio_cantidad_sin_operacion(monkeypatch):

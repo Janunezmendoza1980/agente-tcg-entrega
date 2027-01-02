@@ -5,6 +5,7 @@ import os
 import re
 import unicodedata
 import config
+import glosario_swu
 from seguridad_prompt import intento_inyeccion
 
 SWU='star_wars_unlimited'
@@ -63,9 +64,7 @@ VOCABULARIO={
  'danos':'damage','dano':'damage','curar':'heal','cura':'heal','vida':'hp','fuerza':'power',
  'coste':'cost','costes':'cost','penalizacion':'penalties','aspecto':'aspect','aspectos':'aspect',
  'recursos':'resources','recurso':'resource','lider':'leader','lideres':'leaders','desplegar':'deploy',
- 'escudo':'shield','escudos':'shield','escudado':'shielded','sabotaje':'saboteur','centinela':'sentinel',
- 'incursion':'raid','recuperacion':'restore','emboscada':'ambush','teson':'grit','arrollar':'overwhelm',
- 'formidable':'overwhelm','ficha':'token','fichas':'tokens','mejora':'upgrade','mejoras':'upgrades',
+ 'escudo':'shield','escudos':'shield','ficha':'token','fichas':'tokens','mejora':'upgrade','mejoras':'upgrades',
  'robo':'draw','robar':'draw','roba':'draw','descartar':'discard','vacio':'empty','unica':'unique',
  'unico':'unique','agotada':'exhausted','preparada':'ready','derrotado':'defeated','derrotada':'defeated',
  'inicial':'starting','sellado':'sealed','sobres':'packs','copias':'copies','experiencia':'experience',
@@ -76,8 +75,9 @@ CONSERVAR=set(VOCABULARIO.values()) | set('arena base mulligan premier eternal d
 
 def terminos(texto):
     palabras=re.findall('[a-z]+',unicodedata.normalize('NFKD',texto.casefold()).encode('ascii','ignore').decode())
-    return ' | '.join(dict.fromkeys(VOCABULARIO.get(t,t) for t in palabras[:80]
-                                     if t in VOCABULARIO or t in CONSERVAR))
+    claves = {t:c.en.lower() for t,c in glosario_swu.detectar(texto)}
+    return ' | '.join(dict.fromkeys(claves.get(t,VOCABULARIO.get(t,t)) for t in palabras[:80]
+                                     if t in claves or t in VOCABULARIO or t in CONSERVAR))
 
 
 SQL="""WITH candidatos AS MATERIALIZED (

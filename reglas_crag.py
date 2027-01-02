@@ -28,6 +28,7 @@ from pgvector.psycopg2 import register_vector
 import config
 from idioma_jc import instrucciones
 import rag_documental as documental
+import glosario_swu
 from presupuesto import protegido
 from clientes import cliente_general, llamar_gemini, opciones_http_general, limite_inicial
 from latencia import CachePublica, progreso
@@ -567,7 +568,8 @@ class ReglasCRAG:
             texto, control = generar(self.cliente, pregunta, [], cartas)
             if texto is not None:
                 return ResultadoReglas('suficiente', juego=SWU, respuesta=texto, control_swu=control)
-        busqueda = consulta_busqueda or pregunta
+        conceptos = glosario_swu.conceptos(pregunta, cartas) if juego == SWU else ()
+        busqueda = glosario_swu.ampliar(consulta_busqueda or pregunta, conceptos)
         if juego == SWU and re.search(r'\b(?:pagar|pago|costes?|cuesta|recursos?)\b', pregunta, re.I) \
                 and re.search(r'\b(?:alcanza\w*|suficiente\w*|basta\w*|pagar|jugar\w*|cuesta)\b', pregunta, re.I):
             busqueda += '\nCoste al jugar, recursos, penalizaciones de aspecto del líder y la base, modificadores.'
@@ -664,6 +666,7 @@ class ReglasCRAG:
                 for consulta in consultas:
                     if n_relevantes() >= config.MIN_FRAGMENTOS_VALIDOS:
                         break
+                    consulta = glosario_swu.ampliar(consulta, conceptos)
                     e = self._embeddings([consulta])[0]
                     candidatos = buscar(e,consulta,estado.keys())
                     if not candidatos:

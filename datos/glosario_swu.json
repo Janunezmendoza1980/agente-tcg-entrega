@@ -1,0 +1,125 @@
+{
+  "juego": "star_wars_unlimited",
+  "version": "9.0",
+  "conceptos": [
+    {
+      "id": "K-003",
+      "es": "Emboscada",
+      "en": "Ambush",
+      "carta": "6abb956a233693041526a405",
+      "regla": "7.5.5"
+    },
+    {
+      "id": "K-004",
+      "es": "Tesón",
+      "en": "Grit",
+      "carta": "6abb9a88ec4dc2579c28441a",
+      "regla": "7.5.6"
+    },
+    {
+      "id": "K-006",
+      "es": "Formidable",
+      "en": "Overwhelm",
+      "carta": "6abb96f1a4b56e95f90d7b7a",
+      "regla": "7.5.7"
+    },
+    {
+      "id": "K-008",
+      "es": "Incursión",
+      "en": "Raid",
+      "carta": "6abb9a86ec4dc2579c2843ad",
+      "regla": "7.5.8"
+    },
+    {
+      "id": "K-007",
+      "es": "Recuperación",
+      "en": "Restore",
+      "carta": "6abb9a86ec4dc2579c2843ad",
+      "regla": "7.5.9"
+    },
+    {
+      "id": "K-001",
+      "es": "Sabotaje",
+      "en": "Saboteur",
+      "carta": "6abb98944b54e70cc2cd415f",
+      "regla": "7.5.10"
+    },
+    {
+      "id": "K-002",
+      "es": "Centinela",
+      "en": "Sentinel",
+      "carta": "6abb92d9d0061eb813d1d89b",
+      "regla": "7.5.11"
+    },
+    {
+      "id": "K-005",
+      "es": "Escudado",
+      "en": "Shielded",
+      "carta": "6abb98e6c1eff338ba71acd8",
+      "regla": "7.5.12"
+    },
+    {
+      "id": "K-009",
+      "es": "Recompensa",
+      "en": "Bounty",
+      "carta": "6abb8d789894c4b08907eaf1",
+      "regla": "7.5.13"
+    },
+    {
+      "id": "K-010",
+      "es": "Contrabando",
+      "en": "Smuggle",
+      "carta": "6abb8ed23f79e0e2f7a87707",
+      "regla": "7.5.14"
+    },
+    {
+      "id": "K-012",
+      "es": "Coordinación",
+      "en": "Coordinate",
+      "carta": "6abb8f7f5fc2bdcc8cb56597",
+      "regla": "7.5.15"
+    },
+    {
+      "id": "K-011",
+      "es": "Sacrificio",
+      "en": "Exploit",
+      "carta": "6abb8f44f9999e5654430dc8",
+      "regla": "7.5.16"
+    },
+    {
+      "id": "K-013",
+      "es": "Pilotaje",
+      "en": "Piloting",
+      "carta": "6abb910ae6b805dd258b78c6",
+      "regla": "7.5.17"
+    },
+    {
+      "id": "K-014",
+      "es": "Ocultación",
+      "en": "Hidden",
+      "carta": "6abb987259cb8ab1c46bfc9d",
+      "regla": "7.5.18"
+    },
+    {
+      "id": "K-015",
+      "es": "Treta",
+      "en": "Plot",
+      "carta": "6abb9563233693041526a041",
+      "regla": "7.5.19"
+    },
+    {
+      "id": "K-016",
+      "es": "Apoyo",
+      "en": "Support",
+      "carta": "6abb9912ae3314cdc86a3e4e",
+      "regla": "7.5.20"
+    },
+    {
+      "id": "K-017",
+      "es": "Fortificar",
+      "en": "Fortify",
+      "carta": "6abb9a87ec4dc2579c2843f2",
+      "regla": "7.5.21"
+    }
+  ]
+}
